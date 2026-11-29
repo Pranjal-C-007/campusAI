@@ -156,14 +156,14 @@ const LostFoundPage = () => {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 text-xs font-semibold mb-2">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-600 dark:text-indigo-400 text-xs font-semibold mb-2">
             <Sparkles className="w-3.5 h-3.5" />
             AI Multi-Factor Matching Algorithm
           </div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
             AI Campus Lost & Found
           </h1>
-          <p className="text-xs sm:text-sm text-slate-400 mt-0.5">
+          <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">
             Report lost items or turned-in belongings. AI automatically calculates similarity scores.
           </p>
         </div>
@@ -187,17 +187,17 @@ const LostFoundPage = () => {
       </div>
 
       {successMsg && (
-        <div className="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-between text-emerald-300 text-xs">
+        <div className="p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/30 flex items-center justify-between text-emerald-800 dark:text-emerald-300 text-xs">
           <div className="flex items-center gap-2">
-            <Check className="w-4 h-4 text-emerald-400" />
+            <Check className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
             <span>{successMsg}</span>
           </div>
-          <button onClick={() => setSuccessMsg('')} className="text-emerald-400 hover:text-white">✕</button>
+          <button onClick={() => setSuccessMsg('')} className="text-emerald-600 dark:text-emerald-400 hover:text-emerald-800 dark:hover:text-white">✕</button>
         </div>
       )}
 
       {/* Tabs and Filters */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-800 pb-4">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-4">
         {/* Navigation Tabs */}
         <div className="flex items-center gap-2">
           <button
@@ -205,7 +205,7 @@ const LostFoundPage = () => {
             className={`px-4 py-2 rounded-xl text-xs font-bold transition-all ${
               activeTab === 'lost'
                 ? 'bg-indigo-600 text-white shadow-glow-sm'
-                : 'bg-slate-900 text-slate-400 hover:text-white hover:bg-slate-800'
+                : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-800 hover:text-slate-900 dark:hover:text-white hover:bg-slate-50 dark:hover:bg-slate-800'
             }`}
           >
             Lost Items ({lostItems.length})
@@ -215,7 +215,7 @@ const LostFoundPage = () => {
             className={`px-4 py-2 rounded-xl text-xs font-bold transition-all ${
               activeTab === 'found'
                 ? 'bg-indigo-600 text-white shadow-glow-sm'
-                : 'bg-slate-900 text-slate-400 hover:text-white hover:bg-slate-800'
+                : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-800 hover:text-slate-900 dark:hover:text-white hover:bg-slate-50 dark:hover:bg-slate-800'
             }`}
           >
             Found Items ({foundItems.length})
@@ -225,10 +225,10 @@ const LostFoundPage = () => {
             className={`px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all ${
               activeTab === 'matches'
                 ? 'bg-purple-600 text-white shadow-glow-sm'
-                : 'bg-slate-900 text-purple-300 hover:text-white hover:bg-slate-800'
+                : 'bg-purple-50 dark:bg-slate-900 text-purple-700 dark:text-purple-300 border border-purple-200 dark:border-slate-800 hover:bg-purple-100 dark:hover:text-white dark:hover:bg-slate-800'
             }`}
           >
-            <Sparkles className="w-3.5 h-3.5 text-purple-300" />
+            <Sparkles className={`w-3.5 h-3.5 ${activeTab === 'matches' ? 'text-white' : 'text-purple-600 dark:text-purple-300'}`} />
             AI Matches ({matches.length})
           </button>
         </div>
@@ -236,20 +236,20 @@ const LostFoundPage = () => {
         {/* Filter & Search */}
         <div className="flex items-center gap-3">
           <div className="relative">
-            <Search className="w-3.5 h-3.5 text-slate-500 absolute left-3 top-3" />
+            <Search className="w-3.5 h-3.5 text-slate-400 dark:text-slate-500 absolute left-3 top-2.5" />
             <input
               type="text"
               placeholder="Search items, places..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="pl-8 pr-3 py-1.5 bg-slate-900 border border-slate-800 rounded-xl text-xs text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500"
+              className="pl-8 pr-3 py-1.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl text-xs text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-indigo-500"
             />
           </div>
 
           <select
             value={categoryFilter}
             onChange={(e) => setCategoryFilter(e.target.value)}
-            className="px-3 py-1.5 bg-slate-900 border border-slate-800 rounded-xl text-xs text-slate-300 focus:outline-none focus:border-indigo-500"
+            className="px-3 py-1.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl text-xs text-slate-700 dark:text-slate-300 focus:outline-none focus:border-indigo-500"
           >
             {categories.map((c) => (
               <option key={c} value={c}>{c === 'ALL' ? 'All Categories' : c}</option>
@@ -274,11 +274,11 @@ const LostFoundPage = () => {
             matches.map((m) => (
               <div
                 key={m.match_id}
-                className="glass-panel p-6 rounded-3xl border border-indigo-500/30 bg-slate-900/90 shadow-glow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-6"
+                className="glass-panel p-6 rounded-3xl border border-indigo-200 dark:border-indigo-500/30 bg-white dark:bg-slate-900/90 shadow-glow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-6"
               >
                 <div className="space-y-3 flex-1">
                   <div className="flex items-center gap-3">
-                    <span className="px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 flex items-center gap-1.5">
+                    <span className="px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-50 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-500/30 flex items-center gap-1.5">
                       <Sparkles className="w-3.5 h-3.5" />
                       {m.score}% AI Match Confidence
                     </span>
@@ -286,21 +286,21 @@ const LostFoundPage = () => {
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
-                    <div className="p-3.5 rounded-2xl bg-slate-950/60 border border-slate-800">
-                      <p className="text-[10px] uppercase font-bold text-rose-400 mb-1">Lost Item</p>
-                      <h4 className="text-sm font-bold text-white">{m.lost_item?.title}</h4>
-                      <p className="text-xs text-slate-400 mt-1">{m.lost_item?.description}</p>
-                      <div className="flex items-center gap-3 mt-2 text-[11px] text-slate-400">
+                    <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800">
+                      <p className="text-[10px] uppercase font-bold text-rose-600 dark:text-rose-400 mb-1">Lost Item</p>
+                      <h4 className="text-sm font-bold text-slate-900 dark:text-white">{m.lost_item?.title}</h4>
+                      <p className="text-xs text-slate-600 dark:text-slate-400 mt-1">{m.lost_item?.description}</p>
+                      <div className="flex items-center gap-3 mt-2 text-[11px] text-slate-500 dark:text-slate-400">
                         <span>📍 {m.lost_item?.location}</span>
                         <span>🏷️ {m.lost_item?.category}</span>
                       </div>
                     </div>
 
-                    <div className="p-3.5 rounded-2xl bg-slate-950/60 border border-slate-800">
-                      <p className="text-[10px] uppercase font-bold text-indigo-400 mb-1">Found Item</p>
-                      <h4 className="text-sm font-bold text-white">{m.found_item?.title}</h4>
-                      <p className="text-xs text-slate-400 mt-1">{m.found_item?.description}</p>
-                      <div className="flex items-center gap-3 mt-2 text-[11px] text-slate-400">
+                    <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800">
+                      <p className="text-[10px] uppercase font-bold text-indigo-600 dark:text-indigo-400 mb-1">Found Item</p>
+                      <h4 className="text-sm font-bold text-slate-900 dark:text-white">{m.found_item?.title}</h4>
+                      <p className="text-xs text-slate-600 dark:text-slate-400 mt-1">{m.found_item?.description}</p>
+                      <div className="flex items-center gap-3 mt-2 text-[11px] text-slate-500 dark:text-slate-400">
                         <span>📍 {m.found_item?.location}</span>
                         <span>🏷️ {m.found_item?.category}</span>
                       </div>
@@ -308,9 +308,9 @@ const LostFoundPage = () => {
                   </div>
 
                   {/* Why it matched */}
-                  <div className="p-3 rounded-xl bg-indigo-950/20 border border-indigo-500/20 text-xs">
-                    <strong className="text-indigo-300 block mb-1">Why this matched:</strong>
-                    <ul className="list-disc list-inside space-y-0.5 text-slate-300 text-[11px]">
+                  <div className="p-3 rounded-xl bg-indigo-50/70 dark:bg-indigo-950/20 border border-indigo-100 dark:border-indigo-500/20 text-xs">
+                    <strong className="text-indigo-700 dark:text-indigo-300 block mb-1">Why this matched:</strong>
+                    <ul className="list-disc list-inside space-y-0.5 text-slate-700 dark:text-slate-300 text-[11px]">
                       {m.reasons?.map((reason, i) => (
                         <li key={i}>{reason}</li>
                       ))}
@@ -328,7 +328,7 @@ const LostFoundPage = () => {
                       Confirm & Claim
                     </button>
                   ) : (
-                    <div className="text-emerald-400 text-xs font-bold flex items-center gap-1.5 p-2 bg-emerald-500/10 rounded-xl">
+                    <div className="text-emerald-700 dark:text-emerald-400 text-xs font-bold flex items-center gap-1.5 p-2 bg-emerald-50 dark:bg-emerald-500/10 rounded-xl border border-emerald-200 dark:border-transparent">
                       <CheckCircle className="w-4 h-4" />
                       Resolved & Claimed
                     </div>
@@ -357,31 +357,31 @@ const LostFoundPage = () => {
             (activeTab === 'lost' ? lostItems : foundItems).map((item) => (
               <div
                 key={item.id}
-                className="glass-panel glass-panel-hover p-6 rounded-3xl border border-slate-800 flex flex-col justify-between space-y-4"
+                className="glass-panel glass-panel-hover p-6 rounded-3xl border border-slate-200 dark:border-slate-800 flex flex-col justify-between space-y-4"
               >
                 <div>
                   <div className="flex items-start justify-between gap-2 mb-2">
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-indigo-400 bg-indigo-500/10 px-2.5 py-0.5 rounded-full border border-indigo-500/20">
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 bg-indigo-500/10 px-2.5 py-0.5 rounded-full border border-indigo-500/20">
                       {item.category}
                     </span>
                     <StatusBadge status={item.status} />
                   </div>
 
-                  <h3 className="text-base font-bold text-white leading-snug">{item.title}</h3>
-                  <p className="text-xs text-slate-400 mt-2 line-clamp-2">{item.description}</p>
+                  <h3 className="text-base font-bold text-slate-900 dark:text-white leading-snug">{item.title}</h3>
+                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-2 line-clamp-2">{item.description}</p>
                 </div>
 
-                <div className="pt-3 border-t border-slate-800/80 space-y-1.5 text-xs text-slate-400">
+                <div className="pt-3 border-t border-slate-100 dark:border-slate-800/80 space-y-1.5 text-xs text-slate-500 dark:text-slate-400">
                   <div className="flex items-center gap-2">
-                    <MapPin className="w-3.5 h-3.5 text-slate-500" />
+                    <MapPin className="w-3.5 h-3.5 text-slate-400 dark:text-slate-500" />
                     <span>{item.location}</span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <Calendar className="w-3.5 h-3.5 text-slate-500" />
+                    <Calendar className="w-3.5 h-3.5 text-slate-400 dark:text-slate-500" />
                     <span>{item.date_lost || item.date_found || 'Today'}</span>
                   </div>
                   {item.current_storage_location && (
-                    <div className="text-[11px] text-amber-300 font-medium">
+                    <div className="text-[11px] text-amber-600 dark:text-amber-300 font-medium">
                       Holding at: {item.current_storage_location}
                     </div>
                   )}
@@ -400,24 +400,24 @@ const LostFoundPage = () => {
       >
         <form onSubmit={handleReportLost} className="space-y-4">
           <div>
-            <label className="block text-xs font-semibold text-slate-300 mb-1">Item Title</label>
+            <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Item Title</label>
             <input
               type="text"
               required
               value={lostForm.title}
               onChange={(e) => setLostForm({ ...lostForm, title: e.target.value })}
               placeholder="e.g., Black Leather Tommy Hilfiger Wallet"
-              className="w-full px-3 py-2 bg-slate-950 border border-slate-800 rounded-xl text-sm text-white focus:outline-none focus:border-indigo-500"
+              className="w-full px-3 py-2 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-sm text-slate-900 dark:text-white focus:outline-none focus:border-indigo-500"
             />
           </div>
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="block text-xs font-semibold text-slate-300 mb-1">Category</label>
+              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Category</label>
               <select
                 value={lostForm.category}
                 onChange={(e) => setLostForm({ ...lostForm, category: e.target.value })}
-                className="w-full px-3 py-2 bg-slate-950 border border-slate-800 rounded-xl text-sm text-white focus:outline-none focus:border-indigo-500"
+                className="w-full px-3 py-2 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-sm text-slate-900 dark:text-white focus:outline-none focus:border-indigo-500"
               >
                 {categories.filter((c) => c !== 'ALL').map((c) => (
                   <option key={c} value={c}>{c}</option>
@@ -425,49 +425,49 @@ const LostFoundPage = () => {
               </select>
             </div>
             <div>
-              <label className="block text-xs font-semibold text-slate-300 mb-1">Color</label>
+              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Color</label>
               <input
                 type="text"
                 value={lostForm.color}
                 onChange={(e) => setLostForm({ ...lostForm, color: e.target.value })}
                 placeholder="e.g., Black / Blue"
-                className="w-full px-3 py-2 bg-slate-950 border border-slate-800 rounded-xl text-sm text-white focus:outline-none focus:border-indigo-500"
+                className="w-full px-3 py-2 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-sm text-slate-900 dark:text-white focus:outline-none focus:border-indigo-500"
               />
             </div>
           </div>
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="block text-xs font-semibold text-slate-300 mb-1">Last Seen Location</label>
+              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Last Seen Location</label>
               <input
                 type="text"
                 required
                 value={lostForm.location}
                 onChange={(e) => setLostForm({ ...lostForm, location: e.target.value })}
                 placeholder="e.g., Central Library 2nd Floor"
-                className="w-full px-3 py-2 bg-slate-950 border border-slate-800 rounded-xl text-sm text-white focus:outline-none focus:border-indigo-500"
+                className="w-full px-3 py-2 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-sm text-slate-900 dark:text-white focus:outline-none focus:border-indigo-500"
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-slate-300 mb-1">Date Lost</label>
+              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Date Lost</label>
               <input
                 type="date"
                 value={lostForm.date_lost}
                 onChange={(e) => setLostForm({ ...lostForm, date_lost: e.target.value })}
-                className="w-full px-3 py-2 bg-slate-950 border border-slate-800 rounded-xl text-sm text-white focus:outline-none focus:border-indigo-500"
+                className="w-full px-3 py-2 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-sm text-slate-900 dark:text-white focus:outline-none focus:border-indigo-500"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-300 mb-1">Detailed Description</label>
+            <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Detailed Description</label>
             <textarea
               required
               rows={3}
               value={lostForm.description}
               onChange={(e) => setLostForm({ ...lostForm, description: e.target.value })}
               placeholder="Provide distinctive marks, contents, branding, or stickers..."
-              className="w-full px-3 py-2 bg-slate-950 border border-slate-800 rounded-xl text-sm text-white focus:outline-none focus:border-indigo-500"
+              className="w-full px-3 py-2 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-sm text-slate-900 dark:text-white focus:outline-none focus:border-indigo-500"
             />
           </div>
 
@@ -489,24 +489,24 @@ const LostFoundPage = () => {
       >
         <form onSubmit={handleReportFound} className="space-y-4">
           <div>
-            <label className="block text-xs font-semibold text-slate-300 mb-1">Item Title</label>
+            <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Item Title</label>
             <input
               type="text"
               required
               value={foundForm.title}
               onChange={(e) => setFoundForm({ ...foundForm, title: e.target.value })}
               placeholder="e.g., HP 65W Laptop Charger"
-              className="w-full px-3 py-2 bg-slate-950 border border-slate-800 rounded-xl text-sm text-white focus:outline-none focus:border-indigo-500"
+              className="w-full px-3 py-2 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-sm text-slate-900 dark:text-white focus:outline-none focus:border-indigo-500"
             />
           </div>
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="block text-xs font-semibold text-slate-300 mb-1">Category</label>
+              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Category</label>
               <select
                 value={foundForm.category}
                 onChange={(e) => setFoundForm({ ...foundForm, category: e.target.value })}
-                className="w-full px-3 py-2 bg-slate-950 border border-slate-800 rounded-xl text-sm text-white focus:outline-none focus:border-indigo-500"
+                className="w-full px-3 py-2 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-sm text-slate-900 dark:text-white focus:outline-none focus:border-indigo-500"
               >
                 {categories.filter((c) => c !== 'ALL').map((c) => (
                   <option key={c} value={c}>{c}</option>
@@ -514,39 +514,39 @@ const LostFoundPage = () => {
               </select>
             </div>
             <div>
-              <label className="block text-xs font-semibold text-slate-300 mb-1">Found Location</label>
+              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Found Location</label>
               <input
                 type="text"
                 required
                 value={foundForm.location}
                 onChange={(e) => setFoundForm({ ...foundForm, location: e.target.value })}
                 placeholder="e.g., Cafeteria Counter Table 4"
-                className="w-full px-3 py-2 bg-slate-950 border border-slate-800 rounded-xl text-sm text-white focus:outline-none focus:border-indigo-500"
+                className="w-full px-3 py-2 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-sm text-slate-900 dark:text-white focus:outline-none focus:border-indigo-500"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-300 mb-1">Current Storage Desk</label>
+            <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Current Storage Desk</label>
             <input
               type="text"
               required
               value={foundForm.current_storage_location}
               onChange={(e) => setFoundForm({ ...foundForm, current_storage_location: e.target.value })}
               placeholder="e.g., Security Desk Gate 1 / Library Reception"
-              className="w-full px-3 py-2 bg-slate-950 border border-slate-800 rounded-xl text-sm text-white focus:outline-none focus:border-indigo-500"
+              className="w-full px-3 py-2 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-sm text-slate-900 dark:text-white focus:outline-none focus:border-indigo-500"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-300 mb-1">Description</label>
+            <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Description</label>
             <textarea
               required
               rows={3}
               value={foundForm.description}
               onChange={(e) => setFoundForm({ ...foundForm, description: e.target.value })}
               placeholder="Describe condition, color, and location where found..."
-              className="w-full px-3 py-2 bg-slate-950 border border-slate-800 rounded-xl text-sm text-white focus:outline-none focus:border-indigo-500"
+              className="w-full px-3 py-2 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-sm text-slate-900 dark:text-white focus:outline-none focus:border-indigo-500"
             />
           </div>
 

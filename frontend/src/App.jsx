@@ -21,6 +21,7 @@ import BusesPage from './pages/student/BusesPage';
 import StudySpotsPage from './pages/student/StudySpotsPage';
 import SOSPage from './pages/student/SOSPage';
 import ProfilePage from './pages/student/ProfilePage';
+import SmartMaintenancePage from './pages/student/SmartMaintenancePage';
 
 // Faculty Pages
 import FacultyDashboard from './pages/faculty/FacultyDashboard';
@@ -68,6 +69,7 @@ function App() {
         <Route path="study-spots" element={<StudySpotsPage />} />
         <Route path="sos" element={<SOSPage />} />
         <Route path="profile" element={<ProfilePage />} />
+        <Route path="maintenance" element={<SmartMaintenancePage />} />
       </Route>
 
       {/* Faculty Routes */}
@@ -83,6 +85,7 @@ function App() {
         <Route path="notices" element={<NoticesPage />} />
         <Route path="notices/create" element={<CreateNoticePage />} />
         <Route path="rooms" element={<ClassroomsPage />} />
+        <Route path="maintenance" element={<SmartMaintenancePage />} />
       </Route>
 
       {/* Admin Routes */}
@@ -103,6 +106,7 @@ function App() {
         <Route path="buses" element={<BusesPage />} />
         <Route path="study-spots" element={<StudySpotsPage />} />
         <Route path="emergency" element={<SOSPage />} />
+        <Route path="maintenance" element={<SmartMaintenancePage />} />
       </Route>
 
       {/* Fallback */}

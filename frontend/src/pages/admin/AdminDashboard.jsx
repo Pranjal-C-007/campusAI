@@ -64,16 +64,16 @@ const AdminDashboard = () => {
   return (
     <div className="space-y-8 pb-12">
       {/* Header */}
-      <div className="glass-panel p-6 sm:p-8 rounded-3xl border border-rose-500/20 bg-gradient-to-r from-slate-900 via-rose-950/20 to-slate-900">
+      <div className="glass-panel p-6 sm:p-8 rounded-3xl border border-rose-200 dark:border-rose-500/20 bg-gradient-to-r from-rose-50/80 via-white to-rose-50/40 dark:from-slate-900 dark:via-rose-950/20 dark:to-slate-900">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs font-semibold mb-3">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-500/10 border border-rose-500/30 text-rose-600 dark:text-rose-300 text-xs font-semibold mb-3">
               Campus Central Control & Governance
             </div>
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+            <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
               Administrative Command Center
             </h1>
-            <p className="text-sm text-slate-300 mt-1">
+            <p className="text-sm text-slate-600 dark:text-slate-300 mt-1">
               Real-time monitoring across student activity, classroom allocation, and incident response.
             </p>
           </div>
@@ -81,7 +81,7 @@ const AdminDashboard = () => {
           <div className="flex items-center gap-3">
             <Link
               to="/admin/users"
-              className="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-semibold text-xs transition-all"
+              className="px-4 py-2.5 rounded-xl bg-white hover:bg-slate-50 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-white border border-slate-200 dark:border-slate-700 font-semibold text-xs transition-all shadow-sm"
             >
               Manage Users
             </Link>
@@ -135,9 +135,9 @@ const AdminDashboard = () => {
       {/* Analytics Charts Row */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Room Status Breakdown */}
-        <div className="glass-panel p-6 rounded-3xl border border-slate-800 space-y-4">
-          <h3 className="font-bold text-base text-white flex items-center gap-2">
-            <DoorOpen className="w-4 h-4 text-emerald-400" />
+        <div className="glass-panel p-6 rounded-3xl border border-slate-200 dark:border-slate-800 space-y-4">
+          <h3 className="font-bold text-base text-slate-900 dark:text-white flex items-center gap-2">
+            <DoorOpen className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
             Classroom Occupancy Status
           </h3>
           <div className="h-64 w-full">
@@ -146,7 +146,7 @@ const AdminDashboard = () => {
                 <XAxis dataKey="name" stroke="#94a3b8" fontSize={11} />
                 <YAxis stroke="#94a3b8" fontSize={11} allowDecimals={false} />
                 <Tooltip
-                  contentStyle={{ backgroundColor: '#0f172a', borderColor: '#334155', borderRadius: '12px', fontSize: '12px' }}
+                  contentStyle={{ backgroundColor: '#0f172a', borderColor: '#334155', borderRadius: '12px', color: '#fff', fontSize: '12px' }}
                 />
                 <Bar dataKey="value" fill="#6366f1" radius={[8, 8, 0, 0]} />
               </BarChart>
@@ -155,9 +155,9 @@ const AdminDashboard = () => {
         </div>
 
         {/* Lost & Found by Category */}
-        <div className="glass-panel p-6 rounded-3xl border border-slate-800 space-y-4">
-          <h3 className="font-bold text-base text-white flex items-center gap-2">
-            <HelpCircle className="w-4 h-4 text-rose-400" />
+        <div className="glass-panel p-6 rounded-3xl border border-slate-200 dark:border-slate-800 space-y-4">
+          <h3 className="font-bold text-base text-slate-900 dark:text-white flex items-center gap-2">
+            <HelpCircle className="w-4 h-4 text-rose-600 dark:text-rose-400" />
             Lost & Found Categories Distribution
           </h3>
           <div className="h-64 w-full">
@@ -177,9 +177,9 @@ const AdminDashboard = () => {
                   ))}
                 </Pie>
                 <Tooltip
-                  contentStyle={{ backgroundColor: '#0f172a', borderColor: '#334155', borderRadius: '12px', fontSize: '12px' }}
+                  contentStyle={{ backgroundColor: '#0f172a', borderColor: '#334155', borderRadius: '12px', color: '#fff', fontSize: '12px' }}
                 />
-                <Legend wrapperStyle={{ fontSize: '11px', color: '#cbd5e1' }} />
+                <Legend wrapperStyle={{ fontSize: '11px' }} />
               </PieChart>
             </ResponsiveContainer>
           </div>
@@ -187,9 +187,9 @@ const AdminDashboard = () => {
       </div>
 
       {/* Recent Campus Activity */}
-      <div className="glass-panel p-6 rounded-3xl border border-slate-800 space-y-4">
-        <h3 className="font-bold text-base text-white flex items-center gap-2">
-          <Activity className="w-4 h-4 text-indigo-400" />
+      <div className="glass-panel p-6 rounded-3xl border border-slate-200 dark:border-slate-800 space-y-4">
+        <h3 className="font-bold text-base text-slate-900 dark:text-white flex items-center gap-2">
+          <Activity className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
           Recent Real-Time Activity Feed
         </h3>
 
@@ -197,11 +197,11 @@ const AdminDashboard = () => {
           {stats?.recent_activity?.map((act, idx) => (
             <div
               key={idx}
-              className="p-3.5 rounded-2xl bg-slate-900 border border-slate-800 flex items-center justify-between text-xs"
+              className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-between text-xs"
             >
               <div className="flex items-center gap-3">
                 <span className="w-2 h-2 rounded-full bg-indigo-500"></span>
-                <span className="text-slate-200 font-medium">{act.title}</span>
+                <span className="text-slate-800 dark:text-slate-200 font-medium">{act.title}</span>
               </div>
               <span className="text-slate-500">{act.time}</span>
             </div>

@@ -94,37 +94,37 @@ const ClassroomsPage = () => {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-semibold mb-2">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-xs font-semibold mb-2">
             <DoorOpen className="w-3.5 h-3.5" />
             Timetable-Driven Real-Time Availability
           </div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
             Classroom & Lab Availability
           </h1>
-          <p className="text-xs sm:text-sm text-slate-400 mt-0.5">
+          <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">
             Computed dynamically from academic timetables, schedules, and active bookings.
           </p>
         </div>
       </div>
 
       {resSuccess && (
-        <div className="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-between text-emerald-300 text-xs">
+        <div className="p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/30 flex items-center justify-between text-emerald-800 dark:text-emerald-300 text-xs">
           <span>{resSuccess}</span>
-          <button onClick={() => setResSuccess('')} className="text-emerald-400">✕</button>
+          <button onClick={() => setResSuccess('')} className="text-emerald-600 dark:text-emerald-400">✕</button>
         </div>
       )}
 
       {/* Filter Toolbar */}
-      <div className="glass-panel p-4 rounded-2xl border border-slate-800 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+      <div className="glass-panel p-4 rounded-2xl border border-slate-200 dark:border-slate-800 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
         {/* Search */}
         <div className="col-span-2 sm:col-span-1 relative">
-          <Search className="w-3.5 h-3.5 text-slate-500 absolute left-3 top-3" />
+          <Search className="w-3.5 h-3.5 text-slate-400 dark:text-slate-500 absolute left-3 top-3" />
           <input
             type="text"
             placeholder="Room number or lab..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full pl-8 pr-3 py-2 bg-slate-900 border border-slate-800 rounded-xl text-xs text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500"
+            className="w-full pl-8 pr-3 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl text-xs text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-indigo-500"
           />
         </div>
 
@@ -132,7 +132,7 @@ const ClassroomsPage = () => {
         <select
           value={buildingFilter}
           onChange={(e) => setBuildingFilter(e.target.value)}
-          className="px-3 py-2 bg-slate-900 border border-slate-800 rounded-xl text-xs text-slate-300 focus:outline-none focus:border-indigo-500"
+          className="px-3 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl text-xs text-slate-700 dark:text-slate-300 focus:outline-none focus:border-indigo-500"
         >
           <option value="">All Buildings</option>
           {buildings.map((b) => (
@@ -144,7 +144,7 @@ const ClassroomsPage = () => {
         <select
           value={floorFilter}
           onChange={(e) => setFloorFilter(e.target.value)}
-          className="px-3 py-2 bg-slate-900 border border-slate-800 rounded-xl text-xs text-slate-300 focus:outline-none focus:border-indigo-500"
+          className="px-3 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl text-xs text-slate-700 dark:text-slate-300 focus:outline-none focus:border-indigo-500"
         >
           <option value="">All Floors</option>
           <option value="0">Ground Floor (0)</option>
@@ -157,7 +157,7 @@ const ClassroomsPage = () => {
         <select
           value={typeFilter}
           onChange={(e) => setTypeFilter(e.target.value)}
-          className="px-3 py-2 bg-slate-900 border border-slate-800 rounded-xl text-xs text-slate-300 focus:outline-none focus:border-indigo-500"
+          className="px-3 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl text-xs text-slate-700 dark:text-slate-300 focus:outline-none focus:border-indigo-500"
         >
           <option value="ALL">All Room Types</option>
           <option value="Classroom">Classroom</option>
@@ -170,7 +170,7 @@ const ClassroomsPage = () => {
         <select
           value={statusFilter}
           onChange={(e) => setStatusFilter(e.target.value)}
-          className="px-3 py-2 bg-slate-900 border border-slate-800 rounded-xl text-xs text-slate-300 focus:outline-none focus:border-indigo-500"
+          className="px-3 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl text-xs text-slate-700 dark:text-slate-300 focus:outline-none focus:border-indigo-500"
         >
           <option value="ALL">All Statuses</option>
           <option value="AVAILABLE">Available Now</option>
@@ -193,66 +193,66 @@ const ClassroomsPage = () => {
           {rooms.map((room) => (
             <div
               key={room.id}
-              className="glass-panel glass-panel-hover p-6 rounded-3xl border border-slate-800 flex flex-col justify-between space-y-4"
+              className="glass-panel glass-panel-hover p-6 rounded-3xl border border-slate-200 dark:border-slate-800 flex flex-col justify-between space-y-4"
             >
               <div>
                 <div className="flex items-start justify-between gap-2 mb-2">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 bg-slate-800/80 px-2.5 py-0.5 rounded-full">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 bg-slate-100 dark:bg-slate-800/80 px-2.5 py-0.5 rounded-full">
                     {room.room_type}
                   </span>
                   <StatusBadge status={room.status} />
                 </div>
 
                 <div className="flex items-baseline gap-2">
-                  <h3 className="text-xl font-extrabold text-white">{room.room_number}</h3>
+                  <h3 className="text-xl font-extrabold text-slate-900 dark:text-white">{room.room_number}</h3>
                   {room.name && (
-                    <span className="text-xs text-indigo-400 font-medium truncate">
+                    <span className="text-xs text-indigo-600 dark:text-indigo-400 font-medium truncate">
                       • {room.name}
                     </span>
                   )}
                 </div>
 
-                <p className="text-xs text-slate-400 mt-1">
+                <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
                   {room.building_name} • Floor {room.floor_number}
                 </p>
 
                 {/* Status occupant note */}
-                <div className="mt-3 p-3 rounded-2xl bg-slate-950/60 border border-slate-800/80 text-xs">
+                <div className="mt-3 p-3 rounded-2xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/80 dark:border-slate-800/80 text-xs">
                   {room.current_occupant ? (
                     <div>
-                      <span className="text-rose-400 font-bold block mb-0.5">Currently Occupied</span>
-                      <p className="text-slate-300">{room.current_occupant}</p>
+                      <span className="text-rose-600 dark:text-rose-400 font-bold block mb-0.5">Currently Occupied</span>
+                      <p className="text-slate-700 dark:text-slate-300">{room.current_occupant}</p>
                       <p className="text-[11px] text-slate-500 mt-1">{room.next_occupied_period}</p>
                     </div>
                   ) : (
                     <div>
-                      <span className="text-emerald-400 font-bold block mb-0.5">Available for Use</span>
-                      <p className="text-slate-300 text-[11px]">{room.next_occupied_period}</p>
+                      <span className="text-emerald-600 dark:text-emerald-400 font-bold block mb-0.5">Available for Use</span>
+                      <p className="text-slate-600 dark:text-slate-300 text-[11px]">{room.next_occupied_period}</p>
                     </div>
                   )}
                 </div>
 
                 {/* Amenities */}
-                <div className="flex items-center gap-3 mt-3 text-xs text-slate-400">
+                <div className="flex items-center gap-3 mt-3 text-xs text-slate-500 dark:text-slate-400">
                   <div className="flex items-center gap-1">
-                    <Users className="w-3.5 h-3.5 text-slate-500" />
+                    <Users className="w-3.5 h-3.5 text-slate-400 dark:text-slate-500" />
                     <span>Cap: {room.capacity}</span>
                   </div>
                   {room.has_projector && (
-                    <div className="flex items-center gap-1 text-slate-300" title="Projector available">
-                      <Tv className="w-3.5 h-3.5 text-indigo-400" />
+                    <div className="flex items-center gap-1 text-slate-700 dark:text-slate-300" title="Projector available">
+                      <Tv className="w-3.5 h-3.5 text-indigo-500 dark:text-indigo-400" />
                       <span>Projector</span>
                     </div>
                   )}
                   {room.has_ac && (
-                    <div className="flex items-center gap-1 text-slate-300" title="AC equipped">
-                      <Wind className="w-3.5 h-3.5 text-cyan-400" />
+                    <div className="flex items-center gap-1 text-slate-700 dark:text-slate-300" title="AC equipped">
+                      <Wind className="w-3.5 h-3.5 text-cyan-500 dark:text-cyan-400" />
                       <span>AC</span>
                     </div>
                   )}
                   {room.has_computers && (
-                    <div className="flex items-center gap-1 text-slate-300" title="Workstations">
-                      <Laptop className="w-3.5 h-3.5 text-purple-400" />
+                    <div className="flex items-center gap-1 text-slate-700 dark:text-slate-300" title="Workstations">
+                      <Laptop className="w-3.5 h-3.5 text-purple-500 dark:text-purple-400" />
                       <span>PCs</span>
                     </div>
                   )}
@@ -260,12 +260,12 @@ const ClassroomsPage = () => {
               </div>
 
               {/* Actions: Navigate + Reserve */}
-              <div className="pt-3 border-t border-slate-800 flex items-center gap-2">
+              <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center gap-2">
                 <button
                   onClick={() => navigate(`/student/navigation?dest=${encodeURIComponent(room.room_number)}`)}
-                  className="flex-1 py-2 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold transition-all flex items-center justify-center gap-1.5"
+                  className="flex-1 py-2 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold transition-all flex items-center justify-center gap-1.5"
                 >
-                  <MapPin className="w-3.5 h-3.5 text-indigo-400" />
+                  <MapPin className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
                   NAVIGATE
                 </button>
 
@@ -297,41 +297,41 @@ const ClassroomsPage = () => {
         title={`Reserve Room ${selectedRoom?.room_number}`}
       >
         <form onSubmit={handleReserve} className="space-y-4">
-          <p className="text-xs text-slate-400">
+          <p className="text-xs text-slate-500 dark:text-slate-400">
             Reserving {selectedRoom?.room_number} ({selectedRoom?.building_name}, Floor {selectedRoom?.floor_number}).
           </p>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-300 mb-1">Purpose / Session Name</label>
+            <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Purpose / Session Name</label>
             <input
               type="text"
               required
               value={resPurpose}
               onChange={(e) => setResPurpose(e.target.value)}
               placeholder="e.g., Capstone Project Group Study / Hackathon Prep"
-              className="w-full px-3 py-2 bg-slate-950 border border-slate-800 rounded-xl text-sm text-white focus:outline-none focus:border-indigo-500"
+              className="w-full px-3 py-2 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-sm text-slate-900 dark:text-white focus:outline-none focus:border-indigo-500"
             />
           </div>
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="block text-xs font-semibold text-slate-300 mb-1">Start Time</label>
+              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Start Time</label>
               <input
                 type="datetime-local"
                 required
                 value={resStart}
                 onChange={(e) => setResStart(e.target.value)}
-                className="w-full px-3 py-2 bg-slate-950 border border-slate-800 rounded-xl text-sm text-white focus:outline-none focus:border-indigo-500"
+                className="w-full px-3 py-2 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-sm text-slate-900 dark:text-white focus:outline-none focus:border-indigo-500"
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-slate-300 mb-1">End Time</label>
+              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">End Time</label>
               <input
                 type="datetime-local"
                 required
                 value={resEnd}
                 onChange={(e) => setResEnd(e.target.value)}
-                className="w-full px-3 py-2 bg-slate-950 border border-slate-800 rounded-xl text-sm text-white focus:outline-none focus:border-indigo-500"
+                className="w-full px-3 py-2 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-sm text-slate-900 dark:text-white focus:outline-none focus:border-indigo-500"
               />
             </div>
           </div>

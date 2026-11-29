@@ -21,6 +21,7 @@ from app.routes.emergency import router as emergency_router
 from app.routes.notifications import router as notifications_router
 from app.routes.search import router as search_router
 from app.routes.admin import router as admin_router
+from app.routes.maintenance import router as maintenance_router
 
 # Create all database tables
 Base.metadata.create_all(bind=engine)
@@ -58,6 +59,7 @@ app.include_router(emergency_router, prefix="/api")
 app.include_router(notifications_router, prefix="/api")
 app.include_router(search_router, prefix="/api")
 app.include_router(admin_router, prefix="/api")
+app.include_router(maintenance_router, prefix="/api")
 
 
 @app.get("/")

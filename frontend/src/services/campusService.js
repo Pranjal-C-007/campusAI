@@ -200,3 +200,46 @@ export const adminService = {
     return res.data;
   }
 };
+
+export const maintenanceService = {
+  getAnalytics: async () => {
+    const res = await api.get('/maintenance/analytics');
+    return res.data;
+  },
+  getAssets: async (params) => {
+    const res = await api.get('/maintenance/assets', { params });
+    return res.data;
+  },
+  getAssetById: async (assetId) => {
+    const res = await api.get(`/maintenance/assets/${assetId}`);
+    return res.data;
+  },
+  registerAsset: async (data) => {
+    const res = await api.post('/maintenance/assets', data);
+    return res.data;
+  },
+  addMaintenanceLog: async (assetId, data) => {
+    const res = await api.post(`/maintenance/assets/${assetId}/logs`, data);
+    return res.data;
+  },
+  getComplaints: async (params) => {
+    const res = await api.get('/maintenance/complaints', { params });
+    return res.data;
+  },
+  getComplaintByTicket: async (ticketId) => {
+    const res = await api.get(`/maintenance/complaints/${ticketId}`);
+    return res.data;
+  },
+  reportComplaint: async (data) => {
+    const res = await api.post('/maintenance/complaints', data);
+    return res.data;
+  },
+  updateComplaintStatus: async (ticketId, data) => {
+    const res = await api.patch(`/maintenance/complaints/${ticketId}/status`, data);
+    return res.data;
+  },
+  aiSuggest: async (data) => {
+    const res = await api.post('/maintenance/ai/suggest', data);
+    return res.data;
+  }
+};
