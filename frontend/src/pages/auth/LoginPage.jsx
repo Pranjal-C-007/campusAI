@@ -1,26 +1,77 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Compass, Lock, Mail, ArrowRight, AlertCircle, Shield, GraduationCap, Briefcase } from 'lucide-react';
+import { Compass, Lock, Mail, ArrowRight, AlertCircle, KeyRound, CheckCircle2 } from 'lucide-react';
 import { useAuth } from '../../contexts/AuthContext';
+import api from '../../services/api';
 
 const LoginPage = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
+  const [infoMsg, setInfoMsg] = useState('');
   const [loading, setLoading] = useState(false);
-  const { login } = useAuth();
+  const [forgotMode, setForgotMode] = useState('none'); // 'none' | 'request' | 'reset'
+  const [resetOtp, setResetOtp] = useState('');
+  const [newPassword, setNewPassword] = useState('');
+  const googleBtnRef = useRef(null);
+  const { login, loginWithGoogle } = useAuth();
   const navigate = useNavigate();
+
+  const navigateByRole = (user) => {
+    if (user.role === 'ADMIN') navigate('/admin/dashboard');
+    else if (user.role === 'FACULTY') navigate('/faculty/dashboard');
+    else navigate('/student/dashboard');
+  };
+
+  useEffect(() => {
+    const clientId = import.meta.env.VITE_GOOGLE_CLIENT_ID;
+    if (!clientId || !googleBtnRef.current) return;
+
+    const initGoogle = () => {
+      if (!window.google?.accounts?.id) return;
+      window.google.accounts.id.initialize({
+        client_id: clientId,
+        callback: async (response) => {
+          setError('');
+          setLoading(true);
+          try {
+            const user = await loginWithGoogle(response.credential);
+            navigateByRole(user);
+          } catch (err) {
+            setError(err.response?.data?.detail || 'Google sign-in failed.');
+          } finally {
+            setLoading(false);
+          }
+        },
+      });
+      window.google.accounts.id.renderButton(googleBtnRef.current, {
+        theme: 'outline',
+        size: 'large',
+        width: '100%',
+      });
+    };
+
+    if (window.google?.accounts?.id) {
+      initGoogle();
+    } else {
+      const script = document.createElement('script');
+      script.src = 'https://accounts.google.com/gsi/client';
+      script.async = true;
+      script.defer = true;
+      script.onload = initGoogle;
+      document.body.appendChild(script);
+    }
+  }, []);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError('');
+    setInfoMsg('');
     setLoading(true);
 
     try {
       const user = await login(email, password);
-      if (user.role === 'ADMIN') navigate('/admin/dashboard');
-      else if (user.role === 'FACULTY') navigate('/faculty/dashboard');
-      else navigate('/student/dashboard');
+      navigateByRole(user);
     } catch (err) {
       setError(err.response?.data?.detail || 'Invalid email or password. Please try again.');
     } finally {
@@ -28,10 +79,42 @@ const LoginPage = () => {
     }
   };
 
-  const handleQuickDemo = (demoEmail, demoPass) => {
-    setEmail(demoEmail);
-    setPassword(demoPass);
+  const handleForgotRequest = async (e) => {
+    e.preventDefault();
     setError('');
+    setInfoMsg('');
+    setLoading(true);
+    try {
+      const { data } = await api.post('/auth/forgot-password', { email });
+      setInfoMsg(data.dev_otp ? `${data.message} (Dev OTP: ${data.dev_otp})` : data.message);
+      setForgotMode('reset');
+    } catch (err) {
+      setError(err.response?.data?.detail || 'Could not initiate password reset.');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleResetPassword = async (e) => {
+    e.preventDefault();
+    setError('');
+    setInfoMsg('');
+    setLoading(true);
+    try {
+      const { data } = await api.post('/auth/reset-password', {
+        email,
+        otp: resetOtp,
+        new_password: newPassword,
+      });
+      setInfoMsg(data.message);
+      setForgotMode('none');
+      setResetOtp('');
+      setNewPassword('');
+    } catch (err) {
+      setError(err.response?.data?.detail || 'Invalid or expired OTP.');
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -116,40 +199,75 @@ const LoginPage = () => {
             </button>
           </form>
 
-          {/* Quick Demo Credentials */}
-          <div className="mt-6 pt-5 border-t border-slate-200 dark:border-slate-800">
-            <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2.5 text-center">
-              Quick One-Click Demo Roles
-            </p>
-            <div className="grid grid-cols-3 gap-2">
-              <button
-                type="button"
-                onClick={() => handleQuickDemo('rahul@campus.edu', 'Student@123')}
-                className="p-2 rounded-xl bg-slate-100 dark:bg-slate-800/80 hover:bg-indigo-600/30 border border-slate-200 dark:border-slate-700/60 hover:border-indigo-500/50 text-left transition-all text-xs flex flex-col items-center gap-1 group"
-              >
-                <GraduationCap className="w-4 h-4 text-indigo-400 group-hover:scale-110 transition-transform" />
-                <span className="font-semibold text-[11px] text-slate-200">Student</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => handleQuickDemo('sharma@campus.edu', 'Faculty@123')}
-                className="p-2 rounded-xl bg-slate-100 dark:bg-slate-800/80 hover:bg-amber-600/30 border border-slate-200 dark:border-slate-700/60 hover:border-amber-500/50 text-left transition-all text-xs flex flex-col items-center gap-1 group"
-              >
-                <Briefcase className="w-4 h-4 text-amber-400 group-hover:scale-110 transition-transform" />
-                <span className="font-semibold text-[11px] text-slate-200">Faculty</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => handleQuickDemo('admin@campus.edu', 'Admin@123')}
-                className="p-2 rounded-xl bg-slate-100 dark:bg-slate-800/80 hover:bg-rose-600/30 border border-slate-200 dark:border-slate-700/60 hover:border-rose-500/50 text-left transition-all text-xs flex flex-col items-center gap-1 group"
-              >
-                <Shield className="w-4 h-4 text-rose-400 group-hover:scale-110 transition-transform" />
-                <span className="font-semibold text-[11px] text-slate-200">Admin</span>
-              </button>
-            </div>
+          {/* Forgot Password & Google Sign-In */}
+          <div className="mt-4 flex items-center justify-between text-xs">
+            <button
+              type="button"
+              onClick={() => {
+                setForgotMode(forgotMode === 'none' ? 'request' : 'none');
+                setError('');
+                setInfoMsg('');
+              }}
+              className="text-indigo-600 dark:text-indigo-400 hover:underline font-medium"
+            >
+              {forgotMode === 'none' ? 'Forgot password?' : 'Back to Sign In'}
+            </button>
           </div>
+
+          {infoMsg && (
+            <div className="mt-3 p-3 rounded-xl bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/30 text-emerald-700 dark:text-emerald-300 text-xs flex items-start gap-2">
+              <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" />
+              <span>{infoMsg}</span>
+            </div>
+          )}
+
+          {forgotMode === 'request' && (
+            <form onSubmit={handleForgotRequest} className="mt-4 pt-4 border-t border-slate-200 dark:border-slate-800 space-y-3">
+              <p className="text-xs text-slate-600 dark:text-slate-400">Enter your campus email to receive a 6-digit reset OTP.</p>
+              <button
+                type="submit"
+                disabled={loading || !email}
+                className="w-full py-2.5 rounded-xl bg-slate-900 dark:bg-slate-800 hover:bg-slate-800 text-white text-xs font-semibold flex items-center justify-center gap-2 disabled:opacity-50"
+              >
+                <KeyRound className="w-3.5 h-3.5" />
+                Send Reset OTP
+              </button>
+            </form>
+          )}
+
+          {forgotMode === 'reset' && (
+            <form onSubmit={handleResetPassword} className="mt-4 pt-4 border-t border-slate-200 dark:border-slate-800 space-y-3">
+              <input
+                type="text"
+                required
+                value={resetOtp}
+                onChange={(e) => setResetOtp(e.target.value)}
+                placeholder="6-digit OTP"
+                className="w-full px-3.5 py-2 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl text-sm text-slate-900 dark:text-white"
+              />
+              <input
+                type="password"
+                required
+                value={newPassword}
+                onChange={(e) => setNewPassword(e.target.value)}
+                placeholder="New password"
+                className="w-full px-3.5 py-2 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl text-sm text-slate-900 dark:text-white"
+              />
+              <button
+                type="submit"
+                disabled={loading}
+                className="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold disabled:opacity-50"
+              >
+                Reset Password
+              </button>
+            </form>
+          )}
+
+          {import.meta.env.VITE_GOOGLE_CLIENT_ID && (
+            <div className="mt-5 pt-4 border-t border-slate-200 dark:border-slate-800">
+              <div ref={googleBtnRef} className="flex justify-center" />
+            </div>
+          )}
         </div>
 
         {/* Footer Link */}

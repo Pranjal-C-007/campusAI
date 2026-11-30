@@ -10,6 +10,7 @@ from app.models.navigation import CampusLocation, NavigationNode, NavigationEdge
 from app.models.emergency import EmergencyContact
 from app.models.notification import Notification
 from app.models.maintenance import CampusAsset, MaintenanceComplaint, MaintenanceHistory, PreventiveMaintenance
+from app.models.auth_tokens import RefreshToken, PasswordResetToken
 
 __all__ = [
     "Base",

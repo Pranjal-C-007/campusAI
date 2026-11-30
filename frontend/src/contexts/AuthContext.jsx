@@ -33,31 +33,43 @@ export const AuthProvider = ({ children }) => {
     verifyAuth();
   }, []);
 
-  const login = async (email, password) => {
-    const res = await authService.login({ email, password });
+  const _saveSession = async (res) => {
     localStorage.setItem('campuspilot_token', res.access_token);
+    if (res.refresh_token) {
+      localStorage.setItem('campuspilot_refresh_token', res.refresh_token);
+    }
     setToken(res.access_token);
-    
-    // Fetch full user profile
     const profile = await authService.getMe();
     setUser(profile);
     localStorage.setItem('campuspilot_user', JSON.stringify(profile));
     return profile;
+  };
+
+  const login = async (email, password) => {
+    const res = await authService.login({ email, password });
+    return _saveSession(res);
   };
 
   const register = async (formData) => {
     const res = await authService.register(formData);
-    localStorage.setItem('campuspilot_token', res.access_token);
-    setToken(res.access_token);
+    return _saveSession(res);
+  };
 
-    const profile = await authService.getMe();
-    setUser(profile);
-    localStorage.setItem('campuspilot_user', JSON.stringify(profile));
-    return profile;
+  const loginWithGoogle = async (idToken) => {
+    const { data } = await (await import('../services/api')).default.post('/auth/google', { id_token: idToken });
+    return _saveSession(data);
   };
 
   const logout = async () => {
-    await authService.logout();
+    const refreshToken = localStorage.getItem('campuspilot_refresh_token');
+    try {
+      await (await import('../services/api')).default.post('/auth/logout', { refresh_token: refreshToken });
+    } catch {
+      // ignore network errors on logout
+    }
+    localStorage.removeItem('campuspilot_token');
+    localStorage.removeItem('campuspilot_refresh_token');
+    localStorage.removeItem('campuspilot_user');
     setToken(null);
     setUser(null);
   };
@@ -73,7 +85,7 @@ export const AuthProvider = ({ children }) => {
   };
 
   return (
-    <AuthContext.Provider value={{ user, token, loading, login, register, logout, refreshUser }}>
+    <AuthContext.Provider value={{ user, token, loading, login, register, loginWithGoogle, logout, refreshUser }}>
       {children}
     </AuthContext.Provider>
   );
