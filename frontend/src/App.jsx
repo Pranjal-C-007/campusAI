@@ -21,6 +21,7 @@ import BusesPage from './pages/student/BusesPage';
 import StudySpotsPage from './pages/student/StudySpotsPage';
 import SOSPage from './pages/student/SOSPage';
 import ProfilePage from './pages/student/ProfilePage';
+import SmartMaintenancePage from './pages/maintenance/SmartMaintenancePage';
 
 // Faculty Pages
 import FacultyDashboard from './pages/faculty/FacultyDashboard';
@@ -36,6 +37,7 @@ const RootRedirect = () => {
   if (!user) return <Navigate to="/login" replace />;
   if (user.role === 'ADMIN') return <Navigate to="/admin/dashboard" replace />;
   if (user.role === 'FACULTY') return <Navigate to="/faculty/dashboard" replace />;
+  if (user.role === 'TECHNICIAN') return <Navigate to="/student/maintenance" replace />;
   return <Navigate to="/student/dashboard" replace />;
 };
 
@@ -53,7 +55,7 @@ function App() {
       <Route
         path="/student"
         element={
-          <ProtectedRoute allowedRoles={['STUDENT', 'FACULTY', 'ADMIN']}>
+          <ProtectedRoute allowedRoles={['STUDENT', 'FACULTY', 'ADMIN', 'TECHNICIAN']}>
             <DashboardLayout />
           </ProtectedRoute>
         }
@@ -67,6 +69,7 @@ function App() {
         <Route path="buses" element={<BusesPage />} />
         <Route path="study-spots" element={<StudySpotsPage />} />
         <Route path="sos" element={<SOSPage />} />
+        <Route path="maintenance" element={<SmartMaintenancePage />} />
         <Route path="profile" element={<ProfilePage />} />
       </Route>
 

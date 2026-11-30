@@ -160,7 +160,7 @@ const LostFoundPage = () => {
             <Sparkles className="w-3.5 h-3.5" />
             AI Multi-Factor Matching Algorithm
           </div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
             AI Campus Lost & Found
           </h1>
           <p className="text-xs sm:text-sm text-slate-400 mt-0.5">
@@ -192,12 +192,12 @@ const LostFoundPage = () => {
             <Check className="w-4 h-4 text-emerald-400" />
             <span>{successMsg}</span>
           </div>
-          <button onClick={() => setSuccessMsg('')} className="text-emerald-400 hover:text-white">✕</button>
+          <button onClick={() => setSuccessMsg('')} className="text-emerald-400 hover:text-slate-900 dark:text-white">✕</button>
         </div>
       )}
 
       {/* Tabs and Filters */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-800 pb-4">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-4">
         {/* Navigation Tabs */}
         <div className="flex items-center gap-2">
           <button
@@ -205,7 +205,7 @@ const LostFoundPage = () => {
             className={`px-4 py-2 rounded-xl text-xs font-bold transition-all ${
               activeTab === 'lost'
                 ? 'bg-indigo-600 text-white shadow-glow-sm'
-                : 'bg-slate-900 text-slate-400 hover:text-white hover:bg-slate-800'
+                : 'bg-white dark:bg-slate-900 text-slate-400 hover:text-slate-900 dark:text-white hover:bg-slate-800'
             }`}
           >
             Lost Items ({lostItems.length})
@@ -215,7 +215,7 @@ const LostFoundPage = () => {
             className={`px-4 py-2 rounded-xl text-xs font-bold transition-all ${
               activeTab === 'found'
                 ? 'bg-indigo-600 text-white shadow-glow-sm'
-                : 'bg-slate-900 text-slate-400 hover:text-white hover:bg-slate-800'
+                : 'bg-white dark:bg-slate-900 text-slate-400 hover:text-slate-900 dark:text-white hover:bg-slate-800'
             }`}
           >
             Found Items ({foundItems.length})
@@ -225,7 +225,7 @@ const LostFoundPage = () => {
             className={`px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all ${
               activeTab === 'matches'
                 ? 'bg-purple-600 text-white shadow-glow-sm'
-                : 'bg-slate-900 text-purple-300 hover:text-white hover:bg-slate-800'
+                : 'bg-white dark:bg-slate-900 text-purple-300 hover:text-slate-900 dark:text-white hover:bg-slate-800'
             }`}
           >
             <Sparkles className="w-3.5 h-3.5 text-purple-300" />
@@ -242,14 +242,14 @@ const LostFoundPage = () => {
               placeholder="Search items, places..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="pl-8 pr-3 py-1.5 bg-slate-900 border border-slate-800 rounded-xl text-xs text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500"
+              className="pl-8 pr-3 py-1.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl text-xs text-slate-900 dark:text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500"
             />
           </div>
 
           <select
             value={categoryFilter}
             onChange={(e) => setCategoryFilter(e.target.value)}
-            className="px-3 py-1.5 bg-slate-900 border border-slate-800 rounded-xl text-xs text-slate-300 focus:outline-none focus:border-indigo-500"
+            className="px-3 py-1.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl text-xs text-slate-300 focus:outline-none focus:border-indigo-500"
           >
             {categories.map((c) => (
               <option key={c} value={c}>{c === 'ALL' ? 'All Categories' : c}</option>
@@ -274,7 +274,7 @@ const LostFoundPage = () => {
             matches.map((m) => (
               <div
                 key={m.match_id}
-                className="glass-panel p-6 rounded-3xl border border-indigo-500/30 bg-slate-900/90 shadow-glow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-6"
+                className="glass-panel p-6 rounded-3xl border border-indigo-500/30 bg-white dark:bg-slate-900/90 shadow-glow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-6"
               >
                 <div className="space-y-3 flex-1">
                   <div className="flex items-center gap-3">
@@ -286,9 +286,9 @@ const LostFoundPage = () => {
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
-                    <div className="p-3.5 rounded-2xl bg-slate-950/60 border border-slate-800">
+                    <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800">
                       <p className="text-[10px] uppercase font-bold text-rose-400 mb-1">Lost Item</p>
-                      <h4 className="text-sm font-bold text-white">{m.lost_item?.title}</h4>
+                      <h4 className="text-sm font-bold text-slate-900 dark:text-white">{m.lost_item?.title}</h4>
                       <p className="text-xs text-slate-400 mt-1">{m.lost_item?.description}</p>
                       <div className="flex items-center gap-3 mt-2 text-[11px] text-slate-400">
                         <span>📍 {m.lost_item?.location}</span>
@@ -296,9 +296,9 @@ const LostFoundPage = () => {
                       </div>
                     </div>
 
-                    <div className="p-3.5 rounded-2xl bg-slate-950/60 border border-slate-800">
+                    <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800">
                       <p className="text-[10px] uppercase font-bold text-indigo-400 mb-1">Found Item</p>
-                      <h4 className="text-sm font-bold text-white">{m.found_item?.title}</h4>
+                      <h4 className="text-sm font-bold text-slate-900 dark:text-white">{m.found_item?.title}</h4>
                       <p className="text-xs text-slate-400 mt-1">{m.found_item?.description}</p>
                       <div className="flex items-center gap-3 mt-2 text-[11px] text-slate-400">
                         <span>📍 {m.found_item?.location}</span>
@@ -357,7 +357,7 @@ const LostFoundPage = () => {
             (activeTab === 'lost' ? lostItems : foundItems).map((item) => (
               <div
                 key={item.id}
-                className="glass-panel glass-panel-hover p-6 rounded-3xl border border-slate-800 flex flex-col justify-between space-y-4"
+                className="glass-panel glass-panel-hover p-6 rounded-3xl border border-slate-200 dark:border-slate-800 flex flex-col justify-between space-y-4"
               >
                 <div>
                   <div className="flex items-start justify-between gap-2 mb-2">
@@ -367,11 +367,11 @@ const LostFoundPage = () => {
                     <StatusBadge status={item.status} />
                   </div>
 
-                  <h3 className="text-base font-bold text-white leading-snug">{item.title}</h3>
+                  <h3 className="text-base font-bold text-slate-900 dark:text-white leading-snug">{item.title}</h3>
                   <p className="text-xs text-slate-400 mt-2 line-clamp-2">{item.description}</p>
                 </div>
 
-                <div className="pt-3 border-t border-slate-800/80 space-y-1.5 text-xs text-slate-400">
+                <div className="pt-3 border-t border-slate-200 dark:border-slate-800/80 space-y-1.5 text-xs text-slate-400">
                   <div className="flex items-center gap-2">
                     <MapPin className="w-3.5 h-3.5 text-slate-500" />
                     <span>{item.location}</span>
@@ -407,7 +407,7 @@ const LostFoundPage = () => {
               value={lostForm.title}
               onChange={(e) => setLostForm({ ...lostForm, title: e.target.value })}
               placeholder="e.g., Black Leather Tommy Hilfiger Wallet"
-              className="w-full px-3 py-2 bg-slate-950 border border-slate-800 rounded-xl text-sm text-white focus:outline-none focus:border-indigo-500"
+              className="w-full px-3 py-2 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-sm text-slate-900 dark:text-white focus:outline-none focus:border-indigo-500"
             />
           </div>
 
@@ -417,7 +417,7 @@ const LostFoundPage = () => {
               <select
                 value={lostForm.category}
                 onChange={(e) => setLostForm({ ...lostForm, category: e.target.value })}
-                className="w-full px-3 py-2 bg-slate-950 border border-slate-800 rounded-xl text-sm text-white focus:outline-none focus:border-indigo-500"
+                className="w-full px-3 py-2 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-sm text-slate-900 dark:text-white focus:outline-none focus:border-indigo-500"
               >
                 {categories.filter((c) => c !== 'ALL').map((c) => (
                   <option key={c} value={c}>{c}</option>
@@ -431,7 +431,7 @@ const LostFoundPage = () => {
                 value={lostForm.color}
                 onChange={(e) => setLostForm({ ...lostForm, color: e.target.value })}
                 placeholder="e.g., Black / Blue"
-                className="w-full px-3 py-2 bg-slate-950 border border-slate-800 rounded-xl text-sm text-white focus:outline-none focus:border-indigo-500"
+                className="w-full px-3 py-2 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-sm text-slate-900 dark:text-white focus:outline-none focus:border-indigo-500"
               />
             </div>
           </div>
@@ -445,7 +445,7 @@ const LostFoundPage = () => {
                 value={lostForm.location}
                 onChange={(e) => setLostForm({ ...lostForm, location: e.target.value })}
                 placeholder="e.g., Central Library 2nd Floor"
-                className="w-full px-3 py-2 bg-slate-950 border border-slate-800 rounded-xl text-sm text-white focus:outline-none focus:border-indigo-500"
+                className="w-full px-3 py-2 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-sm text-slate-900 dark:text-white focus:outline-none focus:border-indigo-500"
               />
             </div>
             <div>
@@ -454,7 +454,7 @@ const LostFoundPage = () => {
                 type="date"
                 value={lostForm.date_lost}
                 onChange={(e) => setLostForm({ ...lostForm, date_lost: e.target.value })}
-                className="w-full px-3 py-2 bg-slate-950 border border-slate-800 rounded-xl text-sm text-white focus:outline-none focus:border-indigo-500"
+                className="w-full px-3 py-2 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-sm text-slate-900 dark:text-white focus:outline-none focus:border-indigo-500"
               />
             </div>
           </div>
@@ -467,7 +467,7 @@ const LostFoundPage = () => {
               value={lostForm.description}
               onChange={(e) => setLostForm({ ...lostForm, description: e.target.value })}
               placeholder="Provide distinctive marks, contents, branding, or stickers..."
-              className="w-full px-3 py-2 bg-slate-950 border border-slate-800 rounded-xl text-sm text-white focus:outline-none focus:border-indigo-500"
+              className="w-full px-3 py-2 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-sm text-slate-900 dark:text-white focus:outline-none focus:border-indigo-500"
             />
           </div>
 
@@ -496,7 +496,7 @@ const LostFoundPage = () => {
               value={foundForm.title}
               onChange={(e) => setFoundForm({ ...foundForm, title: e.target.value })}
               placeholder="e.g., HP 65W Laptop Charger"
-              className="w-full px-3 py-2 bg-slate-950 border border-slate-800 rounded-xl text-sm text-white focus:outline-none focus:border-indigo-500"
+              className="w-full px-3 py-2 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-sm text-slate-900 dark:text-white focus:outline-none focus:border-indigo-500"
             />
           </div>
 
@@ -506,7 +506,7 @@ const LostFoundPage = () => {
               <select
                 value={foundForm.category}
                 onChange={(e) => setFoundForm({ ...foundForm, category: e.target.value })}
-                className="w-full px-3 py-2 bg-slate-950 border border-slate-800 rounded-xl text-sm text-white focus:outline-none focus:border-indigo-500"
+                className="w-full px-3 py-2 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-sm text-slate-900 dark:text-white focus:outline-none focus:border-indigo-500"
               >
                 {categories.filter((c) => c !== 'ALL').map((c) => (
                   <option key={c} value={c}>{c}</option>
@@ -521,7 +521,7 @@ const LostFoundPage = () => {
                 value={foundForm.location}
                 onChange={(e) => setFoundForm({ ...foundForm, location: e.target.value })}
                 placeholder="e.g., Cafeteria Counter Table 4"
-                className="w-full px-3 py-2 bg-slate-950 border border-slate-800 rounded-xl text-sm text-white focus:outline-none focus:border-indigo-500"
+                className="w-full px-3 py-2 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-sm text-slate-900 dark:text-white focus:outline-none focus:border-indigo-500"
               />
             </div>
           </div>
@@ -534,7 +534,7 @@ const LostFoundPage = () => {
               value={foundForm.current_storage_location}
               onChange={(e) => setFoundForm({ ...foundForm, current_storage_location: e.target.value })}
               placeholder="e.g., Security Desk Gate 1 / Library Reception"
-              className="w-full px-3 py-2 bg-slate-950 border border-slate-800 rounded-xl text-sm text-white focus:outline-none focus:border-indigo-500"
+              className="w-full px-3 py-2 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-sm text-slate-900 dark:text-white focus:outline-none focus:border-indigo-500"
             />
           </div>
 
@@ -546,7 +546,7 @@ const LostFoundPage = () => {
               value={foundForm.description}
               onChange={(e) => setFoundForm({ ...foundForm, description: e.target.value })}
               placeholder="Describe condition, color, and location where found..."
-              className="w-full px-3 py-2 bg-slate-950 border border-slate-800 rounded-xl text-sm text-white focus:outline-none focus:border-indigo-500"
+              className="w-full px-3 py-2 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-sm text-slate-900 dark:text-white focus:outline-none focus:border-indigo-500"
             />
           </div>
 

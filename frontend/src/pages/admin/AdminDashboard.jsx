@@ -70,7 +70,7 @@ const AdminDashboard = () => {
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs font-semibold mb-3">
               Campus Central Control & Governance
             </div>
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+            <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
               Administrative Command Center
             </h1>
             <p className="text-sm text-slate-300 mt-1">
@@ -81,7 +81,7 @@ const AdminDashboard = () => {
           <div className="flex items-center gap-3">
             <Link
               to="/admin/users"
-              className="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-semibold text-xs transition-all"
+              className="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-900 dark:text-white font-semibold text-xs transition-all"
             >
               Manage Users
             </Link>
@@ -135,8 +135,8 @@ const AdminDashboard = () => {
       {/* Analytics Charts Row */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Room Status Breakdown */}
-        <div className="glass-panel p-6 rounded-3xl border border-slate-800 space-y-4">
-          <h3 className="font-bold text-base text-white flex items-center gap-2">
+        <div className="glass-panel p-6 rounded-3xl border border-slate-200 dark:border-slate-800 space-y-4">
+          <h3 className="font-bold text-base text-slate-900 dark:text-white flex items-center gap-2">
             <DoorOpen className="w-4 h-4 text-emerald-400" />
             Classroom Occupancy Status
           </h3>
@@ -155,8 +155,8 @@ const AdminDashboard = () => {
         </div>
 
         {/* Lost & Found by Category */}
-        <div className="glass-panel p-6 rounded-3xl border border-slate-800 space-y-4">
-          <h3 className="font-bold text-base text-white flex items-center gap-2">
+        <div className="glass-panel p-6 rounded-3xl border border-slate-200 dark:border-slate-800 space-y-4">
+          <h3 className="font-bold text-base text-slate-900 dark:text-white flex items-center gap-2">
             <HelpCircle className="w-4 h-4 text-rose-400" />
             Lost & Found Categories Distribution
           </h3>
@@ -187,8 +187,8 @@ const AdminDashboard = () => {
       </div>
 
       {/* Recent Campus Activity */}
-      <div className="glass-panel p-6 rounded-3xl border border-slate-800 space-y-4">
-        <h3 className="font-bold text-base text-white flex items-center gap-2">
+      <div className="glass-panel p-6 rounded-3xl border border-slate-200 dark:border-slate-800 space-y-4">
+        <h3 className="font-bold text-base text-slate-900 dark:text-white flex items-center gap-2">
           <Activity className="w-4 h-4 text-indigo-400" />
           Recent Real-Time Activity Feed
         </h3>
@@ -197,7 +197,7 @@ const AdminDashboard = () => {
           {stats?.recent_activity?.map((act, idx) => (
             <div
               key={idx}
-              className="p-3.5 rounded-2xl bg-slate-900 border border-slate-800 flex items-center justify-between text-xs"
+              className="p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-between text-xs"
             >
               <div className="flex items-center gap-3">
                 <span className="w-2 h-2 rounded-full bg-indigo-500"></span>

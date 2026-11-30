@@ -1,12 +1,25 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Compass, Bell, ShieldAlert, LogOut, User as UserIcon, CheckCheck, Menu } from 'lucide-react';
+import {
+  Compass,
+  Bell,
+  ShieldAlert,
+  LogOut,
+  User as UserIcon,
+  CheckCheck,
+  Menu,
+  Sun,
+  Moon,
+  Sparkles
+} from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 import { useNotifications } from '../contexts/NotificationContext';
+import { useTheme } from '../contexts/ThemeContext';
 import SearchBar from './SearchBar';
 
 const Navbar = ({ toggleSidebar }) => {
   const { user, logout } = useAuth();
+  const { theme, toggleTheme } = useTheme();
   const { notifications, unreadCount, markRead, markAllRead } = useNotifications();
   const [notifOpen, setNotifOpen] = useState(false);
   const [userMenuOpen, setUserMenuOpen] = useState(false);
@@ -30,77 +43,99 @@ const Navbar = ({ toggleSidebar }) => {
 
   const getRoleBadge = (role) => {
     switch (role) {
-      case 'ADMIN': return 'bg-rose-500/20 text-rose-300 border-rose-500/30';
-      case 'FACULTY': return 'bg-amber-500/20 text-amber-300 border-amber-500/30';
-      default: return 'bg-indigo-500/20 text-indigo-300 border-indigo-500/30';
+      case 'ADMIN': return 'bg-rose-500/10 text-rose-600 dark:text-rose-300 border-rose-500/20';
+      case 'FACULTY': return 'bg-amber-500/10 text-amber-600 dark:text-amber-300 border-amber-500/20';
+      default: return 'bg-indigo-500/10 text-indigo-600 dark:text-indigo-300 border-indigo-500/20';
     }
   };
 
+  const getUserInitials = (name) => {
+    if (!name) return 'JT';
+    const parts = name.trim().split(' ');
+    if (parts.length >= 2) return `${parts[0][0]}${parts[1][0]}`.toUpperCase();
+    return name.slice(0, 2).toUpperCase();
+  };
+
   return (
-    <header className="sticky top-0 z-40 w-full glass-panel border-b border-slate-800/80 px-4 lg:px-8 py-3 flex items-center justify-between gap-4">
-      {/* Left: Mobile Toggle & Brand */}
-      <div className="flex items-center gap-3">
+    <header className="sticky top-0 z-40 w-full bg-white/85 dark:bg-slate-900/85 backdrop-blur-md border-b border-slate-100 dark:border-slate-800 px-4 lg:px-8 py-2.5 flex items-center justify-between gap-4 transition-colors duration-200 shadow-[0_1px_8px_rgba(0,0,0,0.03)] dark:shadow-none">
+      {/* Left: Mobile Toggle & Brand (Mobile only) */}
+      <div className="flex items-center gap-2 lg:hidden">
         <button
           onClick={toggleSidebar}
-          className="lg:hidden p-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"
+          aria-label="Toggle navigation menu"
+          className="p-2 rounded-xl text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-900 dark:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
         >
           <Menu className="w-5 h-5" />
         </button>
 
-        <Link to="/" className="flex items-center gap-2.5 group">
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 via-indigo-500 to-purple-500 flex items-center justify-center text-white shadow-glow-sm group-hover:scale-105 transition-transform duration-200">
-            <Compass className="w-5 h-5 animate-pulse" />
+        <Link to="/" className="flex items-center gap-2">
+          <div className="w-8 h-8 rounded-xl bg-indigo-600 flex items-center justify-center text-white">
+            <svg viewBox="0 0 24 24" className="w-4 h-4 fill-current" stroke="currentColor" strokeWidth="1.5">
+              <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+              <path d="M6 12v5c3 3 9 3 12 0v-5" fill="none" />
+              <circle cx="12" cy="10" r="1.5" className="fill-white" />
+            </svg>
           </div>
-          <div className="hidden sm:block">
-            <span className="font-extrabold text-lg tracking-tight bg-gradient-to-r from-white via-slate-100 to-indigo-300 bg-clip-text text-transparent">
-              CampusPilot<span className="text-indigo-400">AI</span>
-            </span>
-            <span className="block text-[10px] uppercase font-bold tracking-widest text-indigo-400/90 -mt-1">
-              Smart Companion
-            </span>
-          </div>
+          <span className="font-extrabold text-sm text-slate-900 dark:text-white">CampusPilot</span>
         </Link>
       </div>
 
       {/* Middle: Global Search */}
       <div className="flex-1 max-w-xl hidden md:block">
-        <SearchBar />
+        <SearchBar placeholder="Search anything... (rooms, bus, notices, etc.)" />
       </div>
 
-      {/* Right Actions: SOS, Notifications, User Menu */}
-      <div className="flex items-center gap-3">
+      {/* Right Actions: Theme Toggle, SOS, Notifications, User Menu */}
+      <div className="flex items-center gap-2 sm:gap-3">
+        {/* Light / Dark Mode Toggle */}
+        <button
+          onClick={toggleTheme}
+          aria-label="Toggle light and dark mode"
+          title={theme === 'dark' ? "Switch to Light Mode" : "Switch to Dark Mode"}
+          className="relative flex items-center justify-center w-9 h-9 rounded-xl bg-slate-100/90 hover:bg-slate-200/80 dark:bg-slate-800 dark:hover:bg-slate-700/80 text-slate-600 dark:text-slate-300 border border-slate-200/60 dark:border-slate-700/60 transition-all duration-200 hover:scale-105"
+        >
+          {theme === 'dark' ? (
+            <Sun className="w-4 h-4 text-amber-400 transition-transform duration-300 rotate-0 hover:rotate-45" />
+          ) : (
+            <Moon className="w-4 h-4 text-indigo-600 transition-transform duration-300" />
+          )}
+        </button>
+
         {/* Quick SOS Button */}
         <Link
           to={user?.role === 'STUDENT' ? '/student/sos' : '/admin/emergency'}
-          className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 border border-rose-500/30 text-xs font-bold transition-all duration-200"
+          className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 dark:bg-rose-500/10 dark:hover:bg-rose-500/20 text-rose-600 dark:text-rose-400 border border-rose-200 dark:border-rose-500/30 text-xs font-bold transition-all duration-200"
           title="Emergency Campus SOS"
         >
-          <ShieldAlert className="w-4 h-4 text-rose-400 animate-bounce" />
-          <span className="hidden sm:inline">SOS</span>
+          <ShieldAlert className="w-4 h-4 text-rose-500 dark:text-rose-400 animate-bounce" />
+          <span>SOS</span>
         </Link>
 
         {/* Notifications Bell */}
         <div className="relative" ref={notifRef}>
           <button
             onClick={() => setNotifOpen(!notifOpen)}
-            className="relative p-2 rounded-xl text-slate-300 hover:text-white hover:bg-slate-800 transition-colors"
+            aria-label="View notifications"
+            className="relative p-2 rounded-xl text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-slate-900 dark:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
           >
             <Bell className="w-5 h-5" />
-            {unreadCount > 0 && (
-              <span className="absolute top-1 right-1 w-4 h-4 bg-indigo-500 text-white rounded-full text-[10px] font-bold flex items-center justify-center animate-pulse">
+            {unreadCount > 0 ? (
+              <span className="absolute top-1 right-1 w-4 h-4 bg-rose-500 text-white rounded-full text-[10px] font-bold flex items-center justify-center shadow-sm">
                 {unreadCount > 9 ? '9+' : unreadCount}
               </span>
+            ) : (
+              <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-rose-500 rounded-full"></span>
             )}
           </button>
 
           {/* Notifications Dropdown */}
           {notifOpen && (
-            <div className="absolute right-0 mt-3 w-80 sm:w-96 bg-slate-900 border border-slate-800 rounded-2xl shadow-2xl z-50 p-4">
-              <div className="flex items-center justify-between pb-3 border-b border-slate-800">
+            <div className="absolute right-0 mt-3 w-80 sm:w-96 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-xl z-50 p-4 transition-all">
+              <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
                 <div className="flex items-center gap-2">
-                  <h4 className="font-semibold text-sm text-white">Notifications</h4>
+                  <h4 className="font-semibold text-sm text-slate-900 dark:text-white">Notifications</h4>
                   {unreadCount > 0 && (
-                    <span className="px-2 py-0.5 rounded-full text-[10px] bg-indigo-500/20 text-indigo-400 font-bold">
+                    <span className="px-2 py-0.5 rounded-full text-[10px] bg-indigo-50 dark:bg-indigo-500/20 text-indigo-600 dark:text-indigo-400 font-bold">
                       {unreadCount} new
                     </span>
                   )}
@@ -108,7 +143,7 @@ const Navbar = ({ toggleSidebar }) => {
                 {unreadCount > 0 && (
                   <button
                     onClick={markAllRead}
-                    className="text-xs text-indigo-400 hover:text-indigo-300 flex items-center gap-1"
+                    className="text-xs text-indigo-600 dark:text-indigo-400 hover:underline flex items-center gap-1"
                   >
                     <CheckCheck className="w-3.5 h-3.5" />
                     Mark all read
@@ -116,9 +151,9 @@ const Navbar = ({ toggleSidebar }) => {
                 )}
               </div>
 
-              <div className="max-h-72 overflow-y-auto divide-y divide-slate-800/60 mt-2">
+              <div className="max-h-72 overflow-y-auto divide-y divide-slate-100 dark:divide-slate-800/60 mt-2">
                 {notifications.length === 0 ? (
-                  <p className="text-center text-xs text-slate-500 py-6">No notifications yet.</p>
+                  <p className="text-center text-xs text-slate-400 py-6">No notifications yet.</p>
                 ) : (
                   notifications.map((n) => (
                     <div
@@ -131,18 +166,18 @@ const Navbar = ({ toggleSidebar }) => {
                         }
                       }}
                       className={`py-3 px-2 rounded-xl transition-colors cursor-pointer ${
-                        !n.is_read ? 'bg-indigo-950/20' : 'hover:bg-slate-800/50'
+                        !n.is_read ? 'bg-indigo-50/70 dark:bg-indigo-950/30' : 'hover:bg-slate-50 dark:hover:bg-slate-800/50'
                       }`}
                     >
                       <div className="flex items-start justify-between gap-2">
-                        <p className={`text-xs font-semibold ${!n.is_read ? 'text-indigo-300' : 'text-slate-200'}`}>
+                        <p className={`text-xs font-semibold ${!n.is_read ? 'text-indigo-600 dark:text-indigo-300' : 'text-slate-800 dark:text-slate-200'}`}>
                           {n.title}
                         </p>
                         {!n.is_read && (
                           <span className="w-2 h-2 rounded-full bg-indigo-500 shrink-0 mt-1"></span>
                         )}
                       </div>
-                      <p className="text-[11px] text-slate-400 mt-1 line-clamp-2">{n.message}</p>
+                      <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1 line-clamp-2">{n.message}</p>
                     </div>
                   ))
                 )}
@@ -151,44 +186,48 @@ const Navbar = ({ toggleSidebar }) => {
           )}
         </div>
 
-        {/* User Profile Dropdown */}
+        {/* User Profile Avatar / Dropdown */}
         <div className="relative" ref={userRef}>
           <button
             onClick={() => setUserMenuOpen(!userMenuOpen)}
-            className="flex items-center gap-2.5 p-1 rounded-xl hover:bg-slate-800/80 transition-colors"
+            aria-label="User account menu"
+            className="flex items-center gap-2 p-1 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800/80 transition-colors"
           >
-            <img
-              src={user?.avatar_url || `https://api.dicebear.com/7.x/initials/svg?seed=${user?.full_name || 'User'}`}
-              alt="Profile"
-              className="w-8 h-8 rounded-lg object-cover border border-slate-700"
-            />
-            <div className="hidden lg:block text-left">
-              <p className="text-xs font-semibold text-slate-200 leading-tight">{user?.full_name || 'Campus User'}</p>
-              <span className={`inline-block px-1.5 py-0.2 text-[9px] font-bold rounded uppercase border mt-0.5 ${getRoleBadge(user?.role)}`}>
-                {user?.role}
-              </span>
-            </div>
+            {user?.avatar_url ? (
+              <img
+                src={user.avatar_url}
+                alt="Profile"
+                className="w-8 h-8 rounded-full object-cover border border-slate-200 dark:border-slate-700"
+              />
+            ) : (
+              <div className="w-8 h-8 rounded-full bg-purple-100 dark:bg-purple-950/60 border border-purple-200 dark:border-purple-800 text-purple-700 dark:text-purple-300 font-bold text-xs flex items-center justify-center">
+                {getUserInitials(user?.full_name)}
+              </div>
+            )}
           </button>
 
           {userMenuOpen && (
-            <div className="absolute right-0 mt-3 w-56 bg-slate-900 border border-slate-800 rounded-2xl shadow-2xl z-50 p-2 text-sm">
-              <div className="px-3 py-2 border-b border-slate-800">
-                <p className="font-semibold text-white truncate">{user?.full_name}</p>
-                <p className="text-xs text-slate-400 truncate">{user?.email}</p>
+            <div className="absolute right-0 mt-3 w-56 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-xl z-50 p-2 text-sm transition-all">
+              <div className="px-3 py-2 border-b border-slate-100 dark:border-slate-800">
+                <p className="font-semibold text-slate-900 dark:text-white truncate">{user?.full_name || 'Jagruti Thakare'}</p>
+                <p className="text-xs text-slate-400 truncate">{user?.email || 'student@campus.edu'}</p>
+                <span className={`inline-block px-1.5 py-0.5 text-[9px] font-bold rounded uppercase border mt-1.5 ${getRoleBadge(user?.role)}`}>
+                  {user?.role || 'STUDENT'}
+                </span>
               </div>
 
               <div className="py-1">
                 <Link
                   to="/student/profile"
                   onClick={() => setUserMenuOpen(false)}
-                  className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-slate-300 hover:text-white hover:bg-slate-800 transition-colors"
+                  className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-slate-700 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-slate-900 dark:text-white hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
                 >
-                  <UserIcon className="w-4 h-4 text-indigo-400" />
+                  <UserIcon className="w-4 h-4 text-indigo-500" />
                   Your Profile
                 </Link>
                 <button
                   onClick={handleLogout}
-                  className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-rose-400 hover:bg-rose-950/30 transition-colors text-left"
+                  className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/30 transition-colors text-left"
                 >
                   <LogOut className="w-4 h-4" />
                   Sign Out

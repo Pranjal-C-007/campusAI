@@ -98,7 +98,7 @@ const ClassroomsPage = () => {
             <DoorOpen className="w-3.5 h-3.5" />
             Timetable-Driven Real-Time Availability
           </div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
             Classroom & Lab Availability
           </h1>
           <p className="text-xs sm:text-sm text-slate-400 mt-0.5">
@@ -115,7 +115,7 @@ const ClassroomsPage = () => {
       )}
 
       {/* Filter Toolbar */}
-      <div className="glass-panel p-4 rounded-2xl border border-slate-800 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+      <div className="glass-panel p-4 rounded-2xl border border-slate-200 dark:border-slate-800 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
         {/* Search */}
         <div className="col-span-2 sm:col-span-1 relative">
           <Search className="w-3.5 h-3.5 text-slate-500 absolute left-3 top-3" />
@@ -124,7 +124,7 @@ const ClassroomsPage = () => {
             placeholder="Room number or lab..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full pl-8 pr-3 py-2 bg-slate-900 border border-slate-800 rounded-xl text-xs text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500"
+            className="w-full pl-8 pr-3 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl text-xs text-slate-900 dark:text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500"
           />
         </div>
 
@@ -132,7 +132,7 @@ const ClassroomsPage = () => {
         <select
           value={buildingFilter}
           onChange={(e) => setBuildingFilter(e.target.value)}
-          className="px-3 py-2 bg-slate-900 border border-slate-800 rounded-xl text-xs text-slate-300 focus:outline-none focus:border-indigo-500"
+          className="px-3 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl text-xs text-slate-300 focus:outline-none focus:border-indigo-500"
         >
           <option value="">All Buildings</option>
           {buildings.map((b) => (
@@ -144,7 +144,7 @@ const ClassroomsPage = () => {
         <select
           value={floorFilter}
           onChange={(e) => setFloorFilter(e.target.value)}
-          className="px-3 py-2 bg-slate-900 border border-slate-800 rounded-xl text-xs text-slate-300 focus:outline-none focus:border-indigo-500"
+          className="px-3 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl text-xs text-slate-300 focus:outline-none focus:border-indigo-500"
         >
           <option value="">All Floors</option>
           <option value="0">Ground Floor (0)</option>
@@ -157,7 +157,7 @@ const ClassroomsPage = () => {
         <select
           value={typeFilter}
           onChange={(e) => setTypeFilter(e.target.value)}
-          className="px-3 py-2 bg-slate-900 border border-slate-800 rounded-xl text-xs text-slate-300 focus:outline-none focus:border-indigo-500"
+          className="px-3 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl text-xs text-slate-300 focus:outline-none focus:border-indigo-500"
         >
           <option value="ALL">All Room Types</option>
           <option value="Classroom">Classroom</option>
@@ -170,7 +170,7 @@ const ClassroomsPage = () => {
         <select
           value={statusFilter}
           onChange={(e) => setStatusFilter(e.target.value)}
-          className="px-3 py-2 bg-slate-900 border border-slate-800 rounded-xl text-xs text-slate-300 focus:outline-none focus:border-indigo-500"
+          className="px-3 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl text-xs text-slate-300 focus:outline-none focus:border-indigo-500"
         >
           <option value="ALL">All Statuses</option>
           <option value="AVAILABLE">Available Now</option>
@@ -193,7 +193,7 @@ const ClassroomsPage = () => {
           {rooms.map((room) => (
             <div
               key={room.id}
-              className="glass-panel glass-panel-hover p-6 rounded-3xl border border-slate-800 flex flex-col justify-between space-y-4"
+              className="glass-panel glass-panel-hover p-6 rounded-3xl border border-slate-200 dark:border-slate-800 flex flex-col justify-between space-y-4"
             >
               <div>
                 <div className="flex items-start justify-between gap-2 mb-2">
@@ -204,7 +204,7 @@ const ClassroomsPage = () => {
                 </div>
 
                 <div className="flex items-baseline gap-2">
-                  <h3 className="text-xl font-extrabold text-white">{room.room_number}</h3>
+                  <h3 className="text-xl font-extrabold text-slate-900 dark:text-white">{room.room_number}</h3>
                   {room.name && (
                     <span className="text-xs text-indigo-400 font-medium truncate">
                       • {room.name}
@@ -217,7 +217,7 @@ const ClassroomsPage = () => {
                 </p>
 
                 {/* Status occupant note */}
-                <div className="mt-3 p-3 rounded-2xl bg-slate-950/60 border border-slate-800/80 text-xs">
+                <div className="mt-3 p-3 rounded-2xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800/80 text-xs">
                   {room.current_occupant ? (
                     <div>
                       <span className="text-rose-400 font-bold block mb-0.5">Currently Occupied</span>
@@ -260,7 +260,7 @@ const ClassroomsPage = () => {
               </div>
 
               {/* Actions: Navigate + Reserve */}
-              <div className="pt-3 border-t border-slate-800 flex items-center gap-2">
+              <div className="pt-3 border-t border-slate-200 dark:border-slate-800 flex items-center gap-2">
                 <button
                   onClick={() => navigate(`/student/navigation?dest=${encodeURIComponent(room.room_number)}`)}
                   className="flex-1 py-2 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold transition-all flex items-center justify-center gap-1.5"
@@ -309,7 +309,7 @@ const ClassroomsPage = () => {
               value={resPurpose}
               onChange={(e) => setResPurpose(e.target.value)}
               placeholder="e.g., Capstone Project Group Study / Hackathon Prep"
-              className="w-full px-3 py-2 bg-slate-950 border border-slate-800 rounded-xl text-sm text-white focus:outline-none focus:border-indigo-500"
+              className="w-full px-3 py-2 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-sm text-slate-900 dark:text-white focus:outline-none focus:border-indigo-500"
             />
           </div>
 
@@ -321,7 +321,7 @@ const ClassroomsPage = () => {
                 required
                 value={resStart}
                 onChange={(e) => setResStart(e.target.value)}
-                className="w-full px-3 py-2 bg-slate-950 border border-slate-800 rounded-xl text-sm text-white focus:outline-none focus:border-indigo-500"
+                className="w-full px-3 py-2 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-sm text-slate-900 dark:text-white focus:outline-none focus:border-indigo-500"
               />
             </div>
             <div>
@@ -331,7 +331,7 @@ const ClassroomsPage = () => {
                 required
                 value={resEnd}
                 onChange={(e) => setResEnd(e.target.value)}
-                className="w-full px-3 py-2 bg-slate-950 border border-slate-800 rounded-xl text-sm text-white focus:outline-none focus:border-indigo-500"
+                className="w-full px-3 py-2 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-sm text-slate-900 dark:text-white focus:outline-none focus:border-indigo-500"
               />
             </div>
           </div>

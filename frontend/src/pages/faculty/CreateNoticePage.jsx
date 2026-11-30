@@ -75,7 +75,7 @@ const CreateNoticePage = () => {
           <Sparkles className="w-3.5 h-3.5" />
           AI Notice Summarizer Pipeline
         </div>
-        <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+        <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
           Publish Official Notice & AI Circular
         </h1>
         <p className="text-xs sm:text-sm text-slate-400 mt-0.5">
@@ -91,7 +91,7 @@ const CreateNoticePage = () => {
       )}
 
       {/* Main Publishing Form */}
-      <div className="glass-panel p-6 sm:p-8 rounded-3xl border border-slate-800 space-y-6">
+      <div className="glass-panel p-6 sm:p-8 rounded-3xl border border-slate-200 dark:border-slate-800 space-y-6">
         <form onSubmit={handlePublish} className="space-y-5">
           <div>
             <label className="block text-xs font-semibold text-slate-300 mb-1">Notice Title</label>
@@ -101,7 +101,7 @@ const CreateNoticePage = () => {
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder="e.g., Annual Tech Symposium & Hackathon 2026"
-              className="w-full px-3 py-2.5 bg-slate-900 border border-slate-800 rounded-xl text-sm text-white focus:outline-none focus:border-amber-500"
+              className="w-full px-3 py-2.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl text-sm text-slate-900 dark:text-white focus:outline-none focus:border-amber-500"
             />
           </div>
 
@@ -111,7 +111,7 @@ const CreateNoticePage = () => {
               <select
                 value={targetAudience}
                 onChange={(e) => setTargetAudience(e.target.value)}
-                className="w-full px-3 py-2 bg-slate-900 border border-slate-800 rounded-xl text-sm text-white focus:outline-none focus:border-amber-500"
+                className="w-full px-3 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl text-sm text-slate-900 dark:text-white focus:outline-none focus:border-amber-500"
               >
                 <option value="ALL">All Students & Faculty</option>
                 <option value="Third and Final Year Students">3rd & Final Year Students</option>
@@ -126,7 +126,7 @@ const CreateNoticePage = () => {
               <select
                 value={priority}
                 onChange={(e) => setPriority(e.target.value)}
-                className="w-full px-3 py-2 bg-slate-900 border border-slate-800 rounded-xl text-sm text-white focus:outline-none focus:border-amber-500"
+                className="w-full px-3 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl text-sm text-slate-900 dark:text-white focus:outline-none focus:border-amber-500"
               >
                 <option value="NORMAL">Normal</option>
                 <option value="IMPORTANT">Important</option>
@@ -156,7 +156,7 @@ const CreateNoticePage = () => {
               value={content}
               onChange={(e) => setContent(e.target.value)}
               placeholder="Paste announcement body. Mention event date, timings, venue, and deadline for the AI to extract automatically..."
-              className="w-full px-3 py-2.5 bg-slate-900 border border-slate-800 rounded-xl text-sm text-white focus:outline-none focus:border-amber-500 leading-relaxed"
+              className="w-full px-3 py-2.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl text-sm text-slate-900 dark:text-white focus:outline-none focus:border-amber-500 leading-relaxed"
             />
           </div>
 
@@ -176,15 +176,15 @@ const CreateNoticePage = () => {
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2 border-t border-amber-500/20 text-xs">
                 <div>
                   <span className="text-[10px] uppercase font-bold text-slate-400 block">Date</span>
-                  <span className="text-white">{preview.event_date}</span>
+                  <span className="text-slate-900 dark:text-white">{preview.event_date}</span>
                 </div>
                 <div>
                   <span className="text-[10px] uppercase font-bold text-slate-400 block">Time</span>
-                  <span className="text-white">{preview.event_time}</span>
+                  <span className="text-slate-900 dark:text-white">{preview.event_time}</span>
                 </div>
                 <div>
                   <span className="text-[10px] uppercase font-bold text-slate-400 block">Venue</span>
-                  <span className="text-white">{preview.venue}</span>
+                  <span className="text-slate-900 dark:text-white">{preview.venue}</span>
                 </div>
                 <div>
                   <span className="text-[10px] uppercase font-bold text-slate-400 block">Deadline</span>

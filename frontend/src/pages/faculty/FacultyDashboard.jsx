@@ -51,7 +51,7 @@ const FacultyDashboard = () => {
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs font-semibold mb-3">
               Faculty Command Portal
             </div>
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+            <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
               Welcome, {user?.full_name}
             </h1>
             <p className="text-sm text-slate-300 mt-1">
@@ -101,9 +101,9 @@ const FacultyDashboard = () => {
       </div>
 
       {/* Quick Notices Feed */}
-      <div className="glass-panel p-6 rounded-3xl border border-slate-800 space-y-4">
+      <div className="glass-panel p-6 rounded-3xl border border-slate-200 dark:border-slate-800 space-y-4">
         <div className="flex items-center justify-between">
-          <h3 className="font-bold text-lg text-white">Recent Notices</h3>
+          <h3 className="font-bold text-lg text-slate-900 dark:text-white">Recent Notices</h3>
           <Link to="/faculty/notices/create" className="text-xs font-semibold text-amber-400 hover:underline">
             + Publish New
           </Link>
@@ -111,9 +111,9 @@ const FacultyDashboard = () => {
 
         <div className="space-y-3">
           {notices.slice(0, 4).map((n) => (
-            <div key={n.id} className="p-4 rounded-2xl bg-slate-900 border border-slate-800 flex items-center justify-between gap-4">
+            <div key={n.id} className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-between gap-4">
               <div>
-                <h4 className="font-bold text-sm text-white">{n.title}</h4>
+                <h4 className="font-bold text-sm text-slate-900 dark:text-white">{n.title}</h4>
                 <p className="text-xs text-slate-400 mt-1 line-clamp-1">{n.content}</p>
               </div>
               <StatusBadge status={n.priority} />

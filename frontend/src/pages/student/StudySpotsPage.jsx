@@ -65,7 +65,7 @@ const StudySpotsPage = () => {
             <BookOpen className="w-3.5 h-3.5" />
             Productivity & Focus Hubs
           </div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
             Study Spot Finder
           </h1>
           <p className="text-xs sm:text-sm text-slate-400 mt-0.5">
@@ -75,7 +75,7 @@ const StudySpotsPage = () => {
       </div>
 
       {/* Filter Toolbar */}
-      <div className="glass-panel p-4 rounded-2xl border border-slate-800 flex flex-wrap items-center justify-between gap-4">
+      <div className="glass-panel p-4 rounded-2xl border border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-4">
         {/* Noise Filter */}
         <div className="flex items-center gap-2">
           <span className="text-xs text-slate-400 font-semibold uppercase tracking-wider">Noise Level:</span>
@@ -86,7 +86,7 @@ const StudySpotsPage = () => {
               className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-all ${
                 noiseFilter === lvl
                   ? 'bg-purple-600 text-white shadow-glow-sm'
-                  : 'bg-slate-900 text-slate-400 hover:text-white'
+                  : 'bg-white dark:bg-slate-900 text-slate-400 hover:text-slate-900 dark:text-white'
               }`}
             >
               {lvl}
@@ -101,7 +101,7 @@ const StudySpotsPage = () => {
               type="checkbox"
               checked={reqWifi}
               onChange={(e) => setReqWifi(e.target.checked)}
-              className="w-4 h-4 rounded text-purple-600 bg-slate-900 border-slate-700"
+              className="w-4 h-4 rounded text-purple-600 bg-white dark:bg-slate-900 border-slate-700"
             />
             <Wifi className="w-3.5 h-3.5 text-cyan-400" />
             <span>High-Speed Wi-Fi</span>
@@ -112,7 +112,7 @@ const StudySpotsPage = () => {
               type="checkbox"
               checked={reqCharging}
               onChange={(e) => setReqCharging(e.target.checked)}
-              className="w-4 h-4 rounded text-purple-600 bg-slate-900 border-slate-700"
+              className="w-4 h-4 rounded text-purple-600 bg-white dark:bg-slate-900 border-slate-700"
             />
             <BatteryCharging className="w-3.5 h-3.5 text-emerald-400" />
             <span>Charging Plugs</span>
@@ -123,7 +123,7 @@ const StudySpotsPage = () => {
               type="checkbox"
               checked={reqPc}
               onChange={(e) => setReqPc(e.target.checked)}
-              className="w-4 h-4 rounded text-purple-600 bg-slate-900 border-slate-700"
+              className="w-4 h-4 rounded text-purple-600 bg-white dark:bg-slate-900 border-slate-700"
             />
             <Laptop className="w-3.5 h-3.5 text-indigo-400" />
             <span>Computer Terminals</span>
@@ -145,7 +145,7 @@ const StudySpotsPage = () => {
           {spots.map((spot) => (
             <div
               key={spot.id}
-              className="glass-panel glass-panel-hover p-6 rounded-3xl border border-slate-800 flex flex-col justify-between space-y-4"
+              className="glass-panel glass-panel-hover p-6 rounded-3xl border border-slate-200 dark:border-slate-800 flex flex-col justify-between space-y-4"
             >
               <div>
                 <div className="flex items-start justify-between gap-2 mb-2">
@@ -162,13 +162,13 @@ const StudySpotsPage = () => {
                   </span>
                 </div>
 
-                <h3 className="text-lg font-bold text-white leading-snug">{spot.name}</h3>
+                <h3 className="text-lg font-bold text-slate-900 dark:text-white leading-snug">{spot.name}</h3>
                 <p className="text-xs text-slate-400 mt-1 flex items-center gap-1">
                   <MapPin className="w-3.5 h-3.5 text-slate-500 shrink-0" />
                   {spot.location_details}
                 </p>
 
-                <p className="text-xs text-indigo-300 font-medium mt-3 bg-indigo-950/20 p-2.5 rounded-xl border border-indigo-500/20">
+                <p className="text-xs text-indigo-700 dark:text-indigo-300 font-medium mt-3 bg-indigo-50 dark:bg-indigo-950/20 p-2.5 rounded-xl border border-indigo-200 dark:border-indigo-500/20">
                   🎯 Best for: {spot.best_for}
                 </p>
                 {spot.description && (
@@ -177,7 +177,7 @@ const StudySpotsPage = () => {
               </div>
 
               {/* Amenities & Capacity */}
-              <div className="pt-3 border-t border-slate-800/80 flex items-center justify-between text-xs text-slate-400">
+              <div className="pt-3 border-t border-slate-200 dark:border-slate-800/80 flex items-center justify-between text-xs text-slate-400">
                 <div className="flex items-center gap-3">
                   {spot.has_wifi && <Wifi className="w-4 h-4 text-cyan-400" title="Wi-Fi Available" />}
                   {spot.has_charging && <BatteryCharging className="w-4 h-4 text-emerald-400" title="Power Plugs" />}

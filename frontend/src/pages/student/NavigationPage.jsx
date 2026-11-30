@@ -139,7 +139,7 @@ const NavigationPage = () => {
             <Compass className="w-3.5 h-3.5" />
             Dijkstra Shortest Path Engine
           </div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
             Smart Campus Navigation
           </h1>
           <p className="text-xs sm:text-sm text-slate-400 mt-0.5">
@@ -153,8 +153,8 @@ const NavigationPage = () => {
         {/* Left Column (5 Cols): Route Selector & Turn-by-Turn Steps */}
         <div className="lg:col-span-5 space-y-5">
           {/* Navigation Controls */}
-          <div className="glass-panel p-6 rounded-3xl border border-slate-800 space-y-4 shadow-glow-sm">
-            <h3 className="font-bold text-base text-white flex items-center gap-2">
+          <div className="glass-panel p-6 rounded-3xl border border-slate-200 dark:border-slate-800 space-y-4 shadow-glow-sm">
+            <h3 className="font-bold text-base text-slate-900 dark:text-white flex items-center gap-2">
               <Navigation className="w-4 h-4 text-indigo-400" />
               Route Planner
             </h3>
@@ -167,7 +167,7 @@ const NavigationPage = () => {
                 <select
                   value={sourceNodeId}
                   onChange={(e) => setSourceNodeId(e.target.value)}
-                  className="w-full px-3 py-2 bg-slate-900 border border-slate-800 rounded-xl text-xs text-white focus:outline-none focus:border-indigo-500"
+                  className="w-full px-3 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl text-xs text-slate-900 dark:text-white focus:outline-none focus:border-indigo-500"
                 >
                   {nodes.map((node) => (
                     <option key={node.id} value={node.id}>
@@ -184,7 +184,7 @@ const NavigationPage = () => {
                 <select
                   value={destNodeId}
                   onChange={(e) => setDestNodeId(e.target.value)}
-                  className="w-full px-3 py-2 bg-slate-900 border border-slate-800 rounded-xl text-xs text-white focus:outline-none focus:border-indigo-500"
+                  className="w-full px-3 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl text-xs text-slate-900 dark:text-white focus:outline-none focus:border-indigo-500"
                 >
                   {nodes.map((node) => (
                     <option key={node.id} value={node.id}>
@@ -200,7 +200,7 @@ const NavigationPage = () => {
                     type="checkbox"
                     checked={accessibleOnly}
                     onChange={(e) => setAccessibleOnly(e.target.checked)}
-                    className="w-4 h-4 rounded text-indigo-600 focus:ring-0 bg-slate-900 border-slate-700"
+                    className="w-4 h-4 rounded text-indigo-600 focus:ring-0 bg-white dark:bg-slate-900 border-slate-700"
                   />
                   <Accessibility className="w-4 h-4 text-indigo-400" />
                   <span>Accessible Path (Elevator / Ramps)</span>
@@ -226,11 +226,11 @@ const NavigationPage = () => {
 
           {/* Route Summary & Steps */}
           {pathResult && (
-            <div className="glass-panel p-6 rounded-3xl border border-indigo-500/30 bg-slate-900/90 space-y-4">
-              <div className="flex items-center justify-between border-b border-slate-800 pb-3">
+            <div className="glass-panel p-6 rounded-3xl border border-indigo-500/30 bg-white dark:bg-slate-900/90 space-y-4">
+              <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
                 <div>
                   <span className="text-[10px] uppercase font-bold text-indigo-400">Optimal Route Found</span>
-                  <h4 className="font-extrabold text-white text-base">
+                  <h4 className="font-extrabold text-slate-900 dark:text-white text-base">
                     {pathResult.total_distance_meters} meters
                   </h4>
                 </div>
@@ -266,7 +266,7 @@ const NavigationPage = () => {
         </div>
 
         {/* Right Column (7 Cols): Leaflet Map */}
-        <div className="lg:col-span-7 glass-panel rounded-3xl border border-slate-800 overflow-hidden shadow-2xl h-[550px] relative z-0">
+        <div className="lg:col-span-7 glass-panel rounded-3xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-2xl h-[550px] relative z-0">
           {loading ? (
             <div className="h-full flex items-center justify-center text-slate-400 text-xs">
               Loading OpenStreetMap data...

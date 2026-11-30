@@ -9,6 +9,7 @@ from app.models.team import Team, TeamRequirement, TeamMember
 from app.models.navigation import CampusLocation, NavigationNode, NavigationEdge
 from app.models.emergency import EmergencyContact
 from app.models.notification import Notification
+from app.models.maintenance import CampusAsset, MaintenanceComplaint, MaintenanceHistory, PreventiveMaintenance
 
 __all__ = [
     "Base",
@@ -40,4 +41,8 @@ __all__ = [
     "NavigationEdge",
     "EmergencyContact",
     "Notification",
+    "CampusAsset",
+    "MaintenanceComplaint",
+    "MaintenanceHistory",
+    "PreventiveMaintenance",
 ]

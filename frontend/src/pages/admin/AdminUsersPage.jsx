@@ -72,7 +72,7 @@ const AdminUsersPage = () => {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
             User Directory & Access Control
           </h1>
           <p className="text-xs sm:text-sm text-slate-400 mt-0.5">
@@ -89,7 +89,7 @@ const AdminUsersPage = () => {
       )}
 
       {/* Toolbar */}
-      <div className="glass-panel p-4 rounded-2xl border border-slate-800 flex flex-wrap items-center justify-between gap-4">
+      <div className="glass-panel p-4 rounded-2xl border border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-4">
         <div className="relative flex-1 max-w-sm">
           <Search className="w-3.5 h-3.5 text-slate-500 absolute left-3 top-3" />
           <input
@@ -97,7 +97,7 @@ const AdminUsersPage = () => {
             placeholder="Search by name or email..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full pl-8 pr-3 py-2 bg-slate-900 border border-slate-800 rounded-xl text-xs text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500"
+            className="w-full pl-8 pr-3 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl text-xs text-slate-900 dark:text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500"
           />
         </div>
 
@@ -109,7 +109,7 @@ const AdminUsersPage = () => {
               className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-all ${
                 roleFilter === r
                   ? 'bg-indigo-600 text-white shadow-glow-sm'
-                  : 'bg-slate-900 text-slate-400 hover:text-white'
+                  : 'bg-white dark:bg-slate-900 text-slate-400 hover:text-slate-900 dark:text-white'
               }`}
             >
               {r}
@@ -122,10 +122,10 @@ const AdminUsersPage = () => {
       {loading ? (
         <LoadingSkeleton count={4} type="table" />
       ) : (
-        <div className="glass-panel rounded-3xl border border-slate-800 overflow-hidden shadow-2xl">
+        <div className="glass-panel rounded-3xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-2xl">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs text-slate-300">
-              <thead className="bg-slate-900/80 text-slate-400 uppercase font-bold text-[11px] border-b border-slate-800">
+              <thead className="bg-white/90 dark:bg-slate-900/80 text-slate-400 uppercase font-bold text-[11px] border-b border-slate-200 dark:border-slate-800">
                 <tr>
                   <th className="py-4 px-6">User / Identity</th>
                   <th className="py-4 px-4">Role</th>
@@ -134,9 +134,9 @@ const AdminUsersPage = () => {
                   <th className="py-4 px-6 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-800/60">
+              <tbody className="divide-y divide-slate-200 dark:divide-slate-800/60">
                 {filteredUsers.map((u) => (
-                  <tr key={u.id} className="hover:bg-slate-900/50 transition-colors">
+                  <tr key={u.id} className="hover:bg-white dark:bg-slate-900/50 transition-colors">
                     <td className="py-4 px-6">
                       <div className="flex items-center gap-3">
                         <img
@@ -145,7 +145,7 @@ const AdminUsersPage = () => {
                           className="w-9 h-9 rounded-xl object-cover border border-slate-700 shrink-0"
                         />
                         <div>
-                          <div className="font-bold text-white text-sm">{u.full_name}</div>
+                          <div className="font-bold text-slate-900 dark:text-white text-sm">{u.full_name}</div>
                           <div className="text-[11px] text-slate-400">{u.email}</div>
                         </div>
                       </div>

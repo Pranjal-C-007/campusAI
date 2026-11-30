@@ -200,3 +200,78 @@ export const adminService = {
     return res.data;
   }
 };
+
+export const maintenanceService = {
+  getDashboard: async () => {
+    const res = await api.get('/maintenance/dashboard');
+    return res.data;
+  },
+  getAnalytics: async () => {
+    const res = await api.get('/maintenance/analytics');
+    return res.data;
+  },
+  getTechnicians: async () => {
+    const res = await api.get('/maintenance/technicians');
+    return res.data;
+  },
+  getAssets: async (params) => {
+    const res = await api.get('/maintenance/assets', { params });
+    return res.data;
+  },
+  getAssetDetail: async (assetId) => {
+    const res = await api.get(`/maintenance/assets/${assetId}`);
+    return res.data;
+  },
+  lookupAsset: async (code) => {
+    const res = await api.get('/maintenance/assets/lookup', { params: { code } });
+    return res.data;
+  },
+  createAsset: async (data) => {
+    const res = await api.post('/maintenance/assets', data);
+    return res.data;
+  },
+  updateAsset: async (assetId, data) => {
+    const res = await api.put(`/maintenance/assets/${assetId}`, data);
+    return res.data;
+  },
+  schedulePreventive: async (assetId, data) => {
+    const res = await api.post(`/maintenance/assets/${assetId}/preventive`, data);
+    return res.data;
+  },
+  completePreventive: async (scheduleId) => {
+    const res = await api.put(`/maintenance/preventive/${scheduleId}/complete`);
+    return res.data;
+  },
+  uploadComplaintImage: async (file) => {
+    const formData = new FormData();
+    formData.append('file', file);
+    const res = await api.post('/maintenance/upload-image', formData, {
+      headers: { 'Content-Type': 'multipart/form-data' }
+    });
+    return res.data;
+  },
+  analyzeComplaintAI: async (data) => {
+    const res = await api.post('/maintenance/ai/analyze', data);
+    return res.data;
+  },
+  getComplaints: async (params) => {
+    const res = await api.get('/maintenance/complaints', { params });
+    return res.data;
+  },
+  getComplaintDetail: async (complaintId) => {
+    const res = await api.get(`/maintenance/complaints/${complaintId}`);
+    return res.data;
+  },
+  submitComplaint: async (data) => {
+    const res = await api.post('/maintenance/complaints', data);
+    return res.data;
+  },
+  assignComplaint: async (complaintId, data) => {
+    const res = await api.put(`/maintenance/complaints/${complaintId}/assign`, data);
+    return res.data;
+  },
+  updateComplaintStatus: async (complaintId, data) => {
+    const res = await api.put(`/maintenance/complaints/${complaintId}/status`, data);
+    return res.data;
+  }
+};

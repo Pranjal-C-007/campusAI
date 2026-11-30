@@ -551,6 +551,8 @@ Action Required: Students must carry their valid physical Campus ID cards into e
     db.commit()
 
     print("Database seeding completed successfully with all realistic models!")
+    from app.database.maintenance_seed import seed_maintenance_data
+    seed_maintenance_data(db)
     db.close()
 
 

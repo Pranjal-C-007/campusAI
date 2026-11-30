@@ -120,7 +120,7 @@ const TeamBuilderPage = () => {
             <Sparkles className="w-3.5 h-3.5" />
             AI Compatibility & Skill Match Algorithm
           </div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
             AI Team Builder
           </h1>
           <p className="text-xs sm:text-sm text-slate-400 mt-0.5">
@@ -171,8 +171,8 @@ const TeamBuilderPage = () => {
                   onClick={() => handleSelectTeam(team)}
                   className={`glass-panel p-5 rounded-3xl border transition-all cursor-pointer ${
                     isSelected
-                      ? 'border-indigo-500/80 bg-slate-900 shadow-glow-sm'
-                      : 'border-slate-800 hover:border-slate-700 bg-slate-900/60'
+                      ? 'border-indigo-500/80 bg-white dark:bg-slate-900 shadow-glow-sm'
+                      : 'border-slate-200 dark:border-slate-800 hover:border-slate-700 bg-white/80 dark:bg-slate-900/60'
                   }`}
                 >
                   <div className="flex items-start justify-between gap-2 mb-2">
@@ -182,11 +182,11 @@ const TeamBuilderPage = () => {
                     </span>
                   </div>
 
-                  <h4 className="font-bold text-white text-base leading-snug">{team.title}</h4>
+                  <h4 className="font-bold text-slate-900 dark:text-white text-base leading-snug">{team.title}</h4>
                   <p className="text-xs text-slate-400 mt-1 line-clamp-2">{team.description}</p>
 
                   {team.requirements && (
-                    <div className="mt-3 pt-3 border-t border-slate-800/80 flex flex-wrap gap-1.5">
+                    <div className="mt-3 pt-3 border-t border-slate-200 dark:border-slate-800/80 flex flex-wrap gap-1.5">
                       {team.requirements.required_skills.split(',').map((skill, idx) => (
                         <span
                           key={idx}
@@ -218,14 +218,14 @@ const TeamBuilderPage = () => {
 
         {/* Right Column (7 cols): AI Matching Teammate Recommendations */}
         <div className="lg:col-span-7 space-y-4">
-          <div className="glass-panel p-6 rounded-3xl border border-indigo-500/30 bg-slate-900/90 shadow-glow-sm">
-            <div className="flex items-center justify-between border-b border-slate-800 pb-4 mb-4">
+          <div className="glass-panel p-6 rounded-3xl border border-indigo-500/30 bg-white dark:bg-slate-900/90 shadow-glow-sm">
+            <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-4 mb-4">
               <div>
                 <span className="text-[10px] uppercase font-bold text-indigo-400 flex items-center gap-1">
                   <Sparkles className="w-3.5 h-3.5" />
                   AI Teammate Recommendations
                 </span>
-                <h3 className="font-extrabold text-white text-lg mt-0.5">
+                <h3 className="font-extrabold text-slate-900 dark:text-white text-lg mt-0.5">
                   Top Candidates for "{selectedTeam?.title || 'Selected Team'}"
                 </h3>
               </div>
@@ -242,12 +242,12 @@ const TeamBuilderPage = () => {
                 {recommendations.map((rec) => (
                   <div
                     key={rec.user_id}
-                    className="p-4 rounded-2xl bg-slate-950/70 border border-slate-800 hover:border-indigo-500/40 transition-all space-y-3"
+                    className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 hover:border-indigo-500/40 transition-all space-y-3"
                   >
                     <div className="flex items-start justify-between gap-3">
                       <div>
                         <div className="flex items-center gap-2">
-                          <h4 className="font-bold text-sm text-white">{rec.full_name}</h4>
+                          <h4 className="font-bold text-sm text-slate-900 dark:text-white">{rec.full_name}</h4>
                           <span className="text-xs text-slate-400">• {rec.department}</span>
                           <span className="text-xs text-slate-500">• Sem {rec.semester}</span>
                         </div>
@@ -297,7 +297,7 @@ const TeamBuilderPage = () => {
               value={createForm.title}
               onChange={(e) => setCreateForm({ ...createForm, title: e.target.value })}
               placeholder="e.g., Campus Autonomous Drone Navigation System"
-              className="w-full px-3 py-2 bg-slate-950 border border-slate-800 rounded-xl text-sm text-white focus:outline-none focus:border-indigo-500"
+              className="w-full px-3 py-2 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-sm text-slate-900 dark:text-white focus:outline-none focus:border-indigo-500"
             />
           </div>
 
@@ -309,7 +309,7 @@ const TeamBuilderPage = () => {
               value={createForm.description}
               onChange={(e) => setCreateForm({ ...createForm, description: e.target.value })}
               placeholder="Describe what you are building and goals..."
-              className="w-full px-3 py-2 bg-slate-950 border border-slate-800 rounded-xl text-sm text-white focus:outline-none focus:border-indigo-500"
+              className="w-full px-3 py-2 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-sm text-slate-900 dark:text-white focus:outline-none focus:border-indigo-500"
             />
           </div>
 
@@ -323,7 +323,7 @@ const TeamBuilderPage = () => {
               value={createForm.required_skills}
               onChange={(e) => setCreateForm({ ...createForm, required_skills: e.target.value })}
               placeholder="e.g., React, Python, Machine Learning, UI/UX"
-              className="w-full px-3 py-2 bg-slate-950 border border-slate-800 rounded-xl text-sm text-white focus:outline-none focus:border-indigo-500"
+              className="w-full px-3 py-2 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-sm text-slate-900 dark:text-white focus:outline-none focus:border-indigo-500"
             />
           </div>
 
@@ -333,7 +333,7 @@ const TeamBuilderPage = () => {
               <select
                 value={createForm.target_semester}
                 onChange={(e) => setCreateForm({ ...createForm, target_semester: e.target.value })}
-                className="w-full px-3 py-2 bg-slate-950 border border-slate-800 rounded-xl text-sm text-white focus:outline-none focus:border-indigo-500"
+                className="w-full px-3 py-2 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-sm text-slate-900 dark:text-white focus:outline-none focus:border-indigo-500"
               >
                 {[1, 2, 3, 4, 5, 6, 7, 8].map(s => (
                   <option key={s} value={s}>Semester {s}</option>
@@ -348,7 +348,7 @@ const TeamBuilderPage = () => {
                 max="10"
                 value={createForm.spots_available}
                 onChange={(e) => setCreateForm({ ...createForm, spots_available: e.target.value })}
-                className="w-full px-3 py-2 bg-slate-950 border border-slate-800 rounded-xl text-sm text-white focus:outline-none focus:border-indigo-500"
+                className="w-full px-3 py-2 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-sm text-slate-900 dark:text-white focus:outline-none focus:border-indigo-500"
               />
             </div>
           </div>

@@ -7,14 +7,15 @@ const DashboardLayout = () => {
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
   return (
-    <div className="min-h-screen bg-slate-950 flex flex-col">
-      <Navbar toggleSidebar={() => setSidebarOpen(!sidebarOpen)} />
+    <div className="min-h-screen bg-[#f6f8fd] dark:bg-slate-950 text-slate-800 dark:text-slate-100 flex transition-colors duration-200">
+      {/* Sidebar fixed full-height on the left */}
+      <Sidebar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
       
-      <div className="flex flex-1">
-        <Sidebar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
+      {/* Main Content & Header Area */}
+      <div className="flex-1 lg:pl-64 flex flex-col min-w-0">
+        <Navbar toggleSidebar={() => setSidebarOpen(!sidebarOpen)} />
         
-        {/* Main Content Area: offset by sidebar width on lg screens */}
-        <main className="flex-1 lg:pl-64 p-4 lg:p-8 max-w-7xl mx-auto w-full transition-all">
+        <main className="flex-1 p-4 sm:p-6 lg:p-7 max-w-[1440px] w-full mx-auto transition-all">
           <Outlet />
         </main>
       </div>

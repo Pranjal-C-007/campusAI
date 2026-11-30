@@ -9,12 +9,12 @@ const EmptyState = ({
   onAction
 }) => {
   return (
-    <div className="glass-panel rounded-2xl p-10 border border-slate-800 text-center flex flex-col items-center justify-center my-6">
+    <div className="glass-panel rounded-2xl p-10 border border-slate-200 dark:border-slate-800 text-center flex flex-col items-center justify-center my-6">
       <div className="w-16 h-16 rounded-2xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-indigo-400 mb-4 shadow-glow-sm">
         <Icon className="w-8 h-8" />
       </div>
-      <h3 className="text-lg font-semibold text-white mb-1">{title}</h3>
-      <p className="text-slate-400 text-sm max-w-md mb-6">{description}</p>
+      <h3 className="text-lg font-semibold text-slate-800 dark:text-white mb-1">{title}</h3>
+      <p className="text-slate-500 dark:text-slate-400 text-sm max-w-md mb-6">{description}</p>
       {actionText && onAction && (
         <button
           onClick={onAction}
