@@ -14,6 +14,10 @@ import RegisterPage from './pages/auth/RegisterPage';
 import StudentDashboard from './pages/student/StudentDashboard';
 import LostFoundPage from './pages/student/LostFoundPage';
 import NoticesPage from './pages/student/NoticesPage';
+import NoticeDetailPage from './pages/student/NoticeDetailPage';
+import EventsPage from './pages/student/EventsPage';
+import AIAssistantPage from './pages/student/AIAssistantPage';
+import AISummariesPage from './pages/student/AISummariesPage';
 import ClassroomsPage from './pages/student/ClassroomsPage';
 import NavigationPage from './pages/student/NavigationPage';
 import TeamBuilderPage from './pages/student/TeamBuilderPage';
@@ -63,6 +67,10 @@ function App() {
         <Route path="dashboard" element={<StudentDashboard />} />
         <Route path="lost-found" element={<LostFoundPage />} />
         <Route path="notices" element={<NoticesPage />} />
+        <Route path="notices/:noticeId" element={<NoticeDetailPage />} />
+        <Route path="events" element={<EventsPage />} />
+        <Route path="assistant" element={<AIAssistantPage />} />
+        <Route path="summaries" element={<AISummariesPage />} />
         <Route path="rooms" element={<ClassroomsPage />} />
         <Route path="navigation" element={<NavigationPage />} />
         <Route path="team-builder" element={<TeamBuilderPage />} />
@@ -84,6 +92,10 @@ function App() {
       >
         <Route path="dashboard" element={<FacultyDashboard />} />
         <Route path="notices" element={<NoticesPage />} />
+        <Route path="notices/:noticeId" element={<NoticeDetailPage />} />
+        <Route path="events" element={<EventsPage />} />
+        <Route path="assistant" element={<AIAssistantPage />} />
+        <Route path="summaries" element={<AISummariesPage />} />
         <Route path="notices/create" element={<CreateNoticePage />} />
         <Route path="rooms" element={<ClassroomsPage />} />
       </Route>
@@ -102,6 +114,10 @@ function App() {
         <Route path="users" element={<AdminUsersPage />} />
         <Route path="rooms" element={<ClassroomsPage />} />
         <Route path="notices" element={<NoticesPage />} />
+        <Route path="notices/:noticeId" element={<NoticeDetailPage />} />
+        <Route path="events" element={<EventsPage />} />
+        <Route path="assistant" element={<AIAssistantPage />} />
+        <Route path="summaries" element={<AISummariesPage />} />
         <Route path="lost-found" element={<LostFoundPage />} />
         <Route path="buses" element={<BusesPage />} />
         <Route path="study-spots" element={<StudySpotsPage />} />

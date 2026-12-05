@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Search, MapPin, Bell, BookOpen, Bus, DoorOpen, Building, X, ExternalLink } from 'lucide-react';
+import { Search, MapPin, Bell, BookOpen, Bus, DoorOpen, Building, X, ExternalLink, Calendar, Users } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { searchService } from '../services/campusService';
 
@@ -58,6 +58,8 @@ const SearchBar = ({ placeholder = "Search rooms, notices, buses, buildings...",
       case 'notice': return <Bell className="w-4 h-4 text-amber-400" />;
       case 'bus': return <Bus className="w-4 h-4 text-cyan-400" />;
       case 'study_spot': return <BookOpen className="w-4 h-4 text-purple-400" />;
+      case 'event': return <Calendar className="w-4 h-4 text-indigo-400" />;
+      case 'team': return <Users className="w-4 h-4 text-emerald-400" />;
       default: return <MapPin className="w-4 h-4 text-rose-400" />;
     }
   };

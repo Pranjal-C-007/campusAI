@@ -313,10 +313,13 @@ Venue: Seminar Hall, Science & Technology Complex (Room A-302).
 Registration Deadline: Register before 18 October 2026.
 Teams must consist of 3-4 students. Cash prizes worth Rs. 1,00,000 to be won.
 Action Required: Fill out the online registration form through the student portal before the deadline.""",
+        category="Events",
         publisher_id=fac_sharma.id,
         department_id=dept_cs.id,
         target_audience="Third and Final Year Students",
+        target_group="THIRD_FINAL_YEAR",
         priority="IMPORTANT",
+        expiry_date=datetime.utcnow() + timedelta(days=45),
         is_published=True
     )
     db.add(n1)
@@ -342,10 +345,13 @@ Action Required: Fill out the online registration form through the student porta
 Timings: Morning session 10:00 AM - 12:00 PM, Afternoon session 02:00 PM - 04:00 PM.
 Venue: Respective assigned lecture halls in Central Academic Block.
 Action Required: Students must carry their valid physical Campus ID cards into exam halls. Hall tickets will be released on 10 November.""",
+        category="Examination",
         publisher_id=admin_user.id,
-        department_id=dept_cs.id,
+        department_id=None,
         target_audience="ALL",
+        target_group="ALL",
         priority="NORMAL",
+        expiry_date=datetime.utcnow() + timedelta(days=45),
         is_published=True
     )
     db.add(n2)

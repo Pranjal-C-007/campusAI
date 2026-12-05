@@ -7,6 +7,8 @@ from app.models.notice import Notice
 from app.models.bus import BusRoute
 from app.models.study_spot import StudySpot
 from app.models.navigation import CampusLocation
+from app.models.event import Event
+from app.models.team import Team
 
 router = APIRouter(prefix="/search", tags=["Global Campus Search"])
 
@@ -35,8 +37,10 @@ def global_campus_search(
     # 3. Search Notices
     notices = db.query(Notice).filter(
         Notice.is_published == True,
+        Notice.is_archived == False,
         (Notice.title.ilike(query_str)) |
-        (Notice.content.ilike(query_str))
+        (Notice.content.ilike(query_str)) |
+        (Notice.category.ilike(query_str))
     ).limit(5).all()
 
     # 4. Search Bus Routes
@@ -61,9 +65,26 @@ def global_campus_search(
         (CampusLocation.description.ilike(query_str))
     ).limit(5).all()
 
+    # 7. Search Campus Events
+    events = db.query(Event).filter(
+        Event.status != "CANCELLED",
+        (Event.title.ilike(query_str)) |
+        (Event.description.ilike(query_str)) |
+        (Event.venue.ilike(query_str)) |
+        (Event.category.ilike(query_str))
+    ).limit(5).all()
+
+    # 8. Search Open Team Builder Projects
+    teams = db.query(Team).filter(
+        (Team.title.ilike(query_str)) |
+        (Team.description.ilike(query_str)) |
+        (Team.category.ilike(query_str))
+    ).limit(5).all()
+
     total_results = (
         len(rooms) + len(buildings) + len(notices) +
-        len(buses) + len(study_spots) + len(locations)
+        len(buses) + len(study_spots) + len(locations) +
+        len(events) + len(teams)
     )
 
     return {
@@ -123,6 +144,24 @@ def global_campus_search(
                     "type": "location",
                     "link": "/student/navigation"
                 } for loc in locations
+            ],
+            "events": [
+                {
+                    "id": ev.id,
+                    "title": ev.title,
+                    "subtitle": f"{ev.category} • {ev.venue} ({ev.status})",
+                    "type": "event",
+                    "link": "/student/events"
+                } for ev in events
+            ],
+            "teams": [
+                {
+                    "id": tm.id,
+                    "title": tm.title,
+                    "subtitle": f"{tm.category} • Status: {tm.status}",
+                    "type": "team",
+                    "link": "/student/team-builder"
+                } for tm in teams
             ]
         }
     }

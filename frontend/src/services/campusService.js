@@ -76,6 +76,30 @@ export const noticeService = {
     const res = await api.post('/notices', data);
     return res.data;
   },
+  updateNotice: async (id, data) => {
+    const res = await api.put(`/notices/${id}`, data);
+    return res.data;
+  },
+  deleteNotice: async (id) => {
+    const res = await api.delete(`/notices/${id}`);
+    return res.data;
+  },
+  markRead: async (id, isRead) => {
+    const res = await api.post(`/notices/${id}/read`, { is_read: isRead });
+    return res.data;
+  },
+  toggleBookmark: async (id, isBookmarked = null) => {
+    const res = await api.post(`/notices/${id}/bookmark`, isBookmarked === null ? {} : { is_bookmarked: isBookmarked });
+    return res.data;
+  },
+  uploadAttachment: async (file) => {
+    const formData = new FormData();
+    formData.append('file', file);
+    const res = await api.post('/notices/upload-attachment', formData, {
+      headers: { 'Content-Type': 'multipart/form-data' }
+    });
+    return res.data;
+  },
   summarizeText: async (data) => {
     const res = await api.post('/notices/summarize-text', data);
     return res.data;
@@ -113,20 +137,28 @@ export const navigationService = {
 };
 
 export const teamService = {
-  getTeams: async () => {
-    const res = await api.get('/teams');
+  getTeams: async (params) => {
+    const res = await api.get('/teams', { params });
     return res.data;
   },
   createTeam: async (data) => {
     const res = await api.post('/teams', data);
     return res.data;
   },
+  updateTeam: async (teamId, data) => {
+    const res = await api.put(`/teams/${teamId}`, data);
+    return res.data;
+  },
   getRecommendations: async (teamId) => {
     const res = await api.get(`/teams/${teamId}/recommendations`);
     return res.data;
   },
-  joinTeam: async (teamId, role) => {
-    const res = await api.post(`/teams/${teamId}/join`, null, { params: { role } });
+  joinTeam: async (teamId, role = 'Project Contributor', message = '') => {
+    const res = await api.post(`/teams/${teamId}/join`, { role, message });
+    return res.data;
+  },
+  decideJoinRequest: async (teamId, memberId, action) => {
+    const res = await api.put(`/teams/${teamId}/requests/${memberId}`, { action });
     return res.data;
   }
 };
@@ -145,6 +177,49 @@ export const busService = {
 export const studySpotService = {
   getStudySpots: async (params) => {
     const res = await api.get('/study-spots', { params });
+    return res.data;
+  }
+};
+
+export const eventService = {
+  getEvents: async (params) => {
+    const res = await api.get('/events', { params });
+    return res.data;
+  },
+  getEventById: async (id) => {
+    const res = await api.get(`/events/${id}`);
+    return res.data;
+  },
+  createEvent: async (data) => {
+    const res = await api.post('/events', data);
+    return res.data;
+  },
+  updateEvent: async (id, data) => {
+    const res = await api.put(`/events/${id}`, data);
+    return res.data;
+  },
+  cancelEvent: async (id) => {
+    const res = await api.put(`/events/${id}/cancel`);
+    return res.data;
+  },
+  registerForEvent: async (id) => {
+    const res = await api.post(`/events/${id}/register`);
+    return res.data;
+  },
+  cancelRegistration: async (id) => {
+    const res = await api.delete(`/events/${id}/register`);
+    return res.data;
+  },
+  toggleReminder: async (id) => {
+    const res = await api.post(`/events/${id}/reminder`);
+    return res.data;
+  },
+  uploadFile: async (file) => {
+    const formData = new FormData();
+    formData.append('file', file);
+    const res = await api.post('/events/upload', formData, {
+      headers: { 'Content-Type': 'multipart/form-data' }
+    });
     return res.data;
   }
 };
@@ -178,6 +253,69 @@ export const notificationService = {
 export const searchService = {
   searchCampus: async (query) => {
     const res = await api.get('/search', { params: { q: query } });
+    return res.data;
+  }
+};
+
+export const assistantService = {
+  getConversations: async () => {
+    const res = await api.get('/assistant/conversations');
+    return res.data;
+  },
+  createConversation: async (title = 'New Campus Conversation') => {
+    const res = await api.post('/assistant/conversations', { title });
+    return res.data;
+  },
+  getConversation: async (conversationId) => {
+    const res = await api.get(`/assistant/conversations/${conversationId}`);
+    return res.data;
+  },
+  deleteConversation: async (conversationId) => {
+    const res = await api.delete(`/assistant/conversations/${conversationId}`);
+    return res.data;
+  },
+  sendMessage: async (message, conversationId = null) => {
+    const res = await api.post('/assistant/chat', {
+      message,
+      conversation_id: conversationId
+    });
+    return res.data;
+  }
+};
+
+export const summaryService = {
+  getHistory: async () => {
+    const res = await api.get('/summaries');
+    return res.data;
+  },
+  getSummary: async (summaryId) => {
+    const res = await api.get(`/summaries/${summaryId}`);
+    return res.data;
+  },
+  summarizeNotice: async (noticeId, length = 'medium') => {
+    const res = await api.post(`/summaries/notice/${noticeId}`, { length });
+    return res.data;
+  },
+  summarizeText: async (data) => {
+    const res = await api.post('/summaries/text', data);
+    return res.data;
+  },
+  uploadAndSummarize: async (file, length = 'medium', title = '') => {
+    const formData = new FormData();
+    formData.append('file', file);
+    formData.append('length', length);
+    if (title) formData.append('title', title);
+    const res = await api.post('/summaries/upload', formData, {
+      headers: { 'Content-Type': 'multipart/form-data' }
+    });
+    return res.data;
+  },
+  regenerateSummary: async (summaryId, length = 'medium') => {
+    const res = await api.post(`/summaries/${summaryId}/regenerate`, { length });
+    return res.data;
+  },
+  deleteSummary: async (summaryId) => {
+    const res = await api.delete(`/summaries/${summaryId}`);
     return res.data;
   }
 };

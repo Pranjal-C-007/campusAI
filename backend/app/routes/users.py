@@ -31,13 +31,24 @@ def update_profile(
         current_user.phone = req.phone
     if req.avatar_url:
         current_user.avatar_url = req.avatar_url
+    if req.department_id is not None:
+        dept = db.query(Department).filter(Department.id == req.department_id).first()
+        if not dept:
+            raise HTTPException(status_code=404, detail="Selected department not found")
+        current_user.department_id = req.department_id
 
     if current_user.role == "STUDENT" and current_user.student_profile:
         sp = current_user.student_profile
+        if req.department_id is not None:
+            sp.department_id = req.department_id
+        if req.semester is not None and 1 <= req.semester <= 8:
+            sp.semester = req.semester
         if req.bio is not None:
             sp.bio = req.bio
         if req.interests is not None:
             sp.interests = req.interests
+        if req.project_experience is not None:
+            sp.project_experience = req.project_experience
         if req.availability is not None:
             sp.availability = req.availability
         
