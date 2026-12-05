@@ -61,6 +61,7 @@ class StudentProfile(Base):
     cgpa = Column(Float, nullable=True)
     bio = Column(Text, nullable=True)
     interests = Column(Text, nullable=True)  # comma-separated or text
+    project_experience = Column(Text, nullable=True)
     availability = Column(String(100), default="Flexible", nullable=True)
     created_at = Column(DateTime, default=datetime.utcnow)
 

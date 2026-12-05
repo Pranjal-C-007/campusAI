@@ -17,7 +17,10 @@ import {
   ChevronRight,
   PlusCircle,
   DoorOpen,
-  User as UserIcon
+  User as UserIcon,
+  Calendar,
+  Bot,
+  Sparkles
 } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 
@@ -27,11 +30,14 @@ const Sidebar = ({ isOpen, onClose }) => {
 
   const studentLinks = [
     { name: 'Home', path: '/student/dashboard', icon: Home },
+    { name: 'AI Assistant', path: '/student/assistant', icon: Bot },
+    { name: 'AI Summaries', path: '/student/summaries', icon: Sparkles },
     { name: 'Lost & Found', path: '/student/lost-found', icon: HelpCircle },
     { name: 'Navigation', path: '/student/navigation', icon: MapPin },
     { name: 'Bus Information', path: '/student/buses', icon: Bus },
     { name: 'Canteen', path: '/student/canteen', icon: Utensils },
     { name: 'Notices', path: '/student/notices', icon: FileText },
+    { name: 'Events', path: '/student/events', icon: Calendar },
     { name: 'Team Builder', path: '/student/team-builder', icon: Users },
     { name: 'Study Spot Finder', path: '/student/study-spots', icon: Compass },
     { name: 'Emergency SOS', path: '/student/sos', icon: ShieldAlert },
@@ -42,7 +48,10 @@ const Sidebar = ({ isOpen, onClose }) => {
 
   const facultyLinks = [
     { name: 'Home', path: '/faculty/dashboard', icon: Home },
+    { name: 'AI Assistant', path: '/faculty/assistant', icon: Bot },
+    { name: 'AI Summaries', path: '/faculty/summaries', icon: Sparkles },
     { name: 'Campus Notices', path: '/faculty/notices', icon: FileText },
+    { name: 'Campus Events', path: '/faculty/events', icon: Calendar },
     { name: 'Publish Notice (AI)', path: '/faculty/notices/create', icon: PlusCircle },
     { name: 'Room Availability', path: '/faculty/rooms', icon: DoorOpen },
     { name: 'Navigation', path: '/student/navigation', icon: MapPin },
@@ -53,11 +62,14 @@ const Sidebar = ({ isOpen, onClose }) => {
 
   const adminLinks = [
     { name: 'Home', path: '/admin/dashboard', icon: Home },
+    { name: 'AI Assistant', path: '/admin/assistant', icon: Bot },
+    { name: 'AI Summaries', path: '/admin/summaries', icon: Sparkles },
     { name: 'Analytics', path: '/admin/dashboard', icon: BarChart3 },
     { name: 'Smart Maintenance', path: '/student/maintenance', icon: Wrench },
     { name: 'Manage Users', path: '/admin/users', icon: Users },
     { name: 'Manage Rooms', path: '/admin/rooms', icon: DoorOpen },
     { name: 'Manage Notices', path: '/admin/notices', icon: FileText },
+    { name: 'Manage Events', path: '/admin/events', icon: Calendar },
     { name: 'Lost & Found Vault', path: '/admin/lost-found', icon: HelpCircle },
     { name: 'Manage Buses', path: '/admin/buses', icon: Bus },
     { name: 'Manage Study Spots', path: '/admin/study-spots', icon: Compass },
@@ -68,6 +80,7 @@ const Sidebar = ({ isOpen, onClose }) => {
     { name: 'Smart Maintenance', path: '/student/maintenance', icon: Wrench },
     { name: 'Navigation', path: '/student/navigation', icon: MapPin },
     { name: 'Notices', path: '/student/notices', icon: FileText },
+    { name: 'Events', path: '/student/events', icon: Calendar },
     { name: 'My Profile', path: '/student/profile', icon: UserIcon },
   ];
 

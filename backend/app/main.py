@@ -22,22 +22,35 @@ from app.routes.notifications import router as notifications_router
 from app.routes.search import router as search_router
 from app.routes.admin import router as admin_router
 from app.routes.maintenance import router as maintenance_router
+from app.routes.events import router as events_router
+from app.routes.assistant import router as assistant_router
+from app.routes.summaries import router as summaries_router
 from app.database.connection import SessionLocal
 from app.database.maintenance_seed import seed_maintenance_data
+from app.database.migrations import (
+    run_schema_migrations,
+    backfill_notice_defaults,
+    seed_events_defaults,
+    seed_team_defaults,
+)
 
-# Create all database tables
+# Create all database tables and apply safe column migrations
 Base.metadata.create_all(bind=engine)
+run_schema_migrations(engine)
 
 
-def _init_maintenance_data():
+def _init_app_data():
     db = SessionLocal()
     try:
         seed_maintenance_data(db)
+        backfill_notice_defaults(db)
+        seed_events_defaults(db)
+        seed_team_defaults(db)
     finally:
         db.close()
 
 
-_init_maintenance_data()
+_init_app_data()
 
 app = FastAPI(
     title="CampusPilot AI API",
@@ -73,6 +86,9 @@ app.include_router(notifications_router, prefix="/api")
 app.include_router(search_router, prefix="/api")
 app.include_router(admin_router, prefix="/api")
 app.include_router(maintenance_router, prefix="/api")
+app.include_router(events_router, prefix="/api")
+app.include_router(assistant_router, prefix="/api")
+app.include_router(summaries_router, prefix="/api")
 
 
 @app.get("/")

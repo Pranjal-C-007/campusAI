@@ -41,6 +41,7 @@ class StudentProfileOut(BaseModel):
     cgpa: Optional[float] = None
     bio: Optional[str] = None
     interests: Optional[str] = None
+    project_experience: Optional[str] = None
     availability: Optional[str] = "Flexible"
     skills: List[StudentSkillOut] = []
 
@@ -79,8 +80,11 @@ class UserUpdate(BaseModel):
     full_name: Optional[str] = None
     phone: Optional[str] = None
     avatar_url: Optional[str] = None
+    department_id: Optional[int] = None
+    semester: Optional[int] = None
     bio: Optional[str] = None
     interests: Optional[str] = None
+    project_experience: Optional[str] = None
     availability: Optional[str] = None
     cabin_location: Optional[str] = None
     office_hours: Optional[str] = None

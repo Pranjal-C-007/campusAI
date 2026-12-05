@@ -2,7 +2,10 @@ from app.database.connection import Base
 from app.models.user import User, Department, StudentProfile, FacultyProfile, Skill, StudentSkill
 from app.models.room import Building, Floor, Room, RoomSchedule, RoomReservation
 from app.models.lost_found import LostItem, FoundItem, LostFoundMatch
-from app.models.notice import Notice, NoticeSummary
+from app.models.notice import Notice, NoticeSummary, NoticeUserState
+from app.models.event import Event, EventRegistration
+from app.models.assistant import AssistantConversation, AssistantMessage
+from app.models.summary import DocumentSummary
 from app.models.bus import Bus, BusRoute, BusStop
 from app.models.study_spot import StudySpot
 from app.models.team import Team, TeamRequirement, TeamMember
@@ -29,6 +32,12 @@ __all__ = [
     "LostFoundMatch",
     "Notice",
     "NoticeSummary",
+    "NoticeUserState",
+    "Event",
+    "EventRegistration",
+    "AssistantConversation",
+    "AssistantMessage",
+    "DocumentSummary",
     "Bus",
     "BusRoute",
     "BusStop",

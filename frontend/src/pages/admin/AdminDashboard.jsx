@@ -78,16 +78,28 @@ const AdminDashboard = () => {
             </p>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-2">
+            <Link
+              to="/admin/notices"
+              className="px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-semibold text-xs transition-all"
+            >
+              Manage Notices
+            </Link>
+            <Link
+              to="/admin/events"
+              className="px-3.5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-xs transition-all"
+            >
+              Manage Events
+            </Link>
             <Link
               to="/admin/users"
-              className="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-900 dark:text-white font-semibold text-xs transition-all"
+              className="px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-semibold text-xs transition-all"
             >
               Manage Users
             </Link>
             <Link
               to="/admin/emergency"
-              className="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-semibold text-xs transition-all shadow-glow-sm flex items-center gap-1.5"
+              className="px-3.5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-semibold text-xs transition-all shadow-glow-sm flex items-center gap-1.5"
             >
               <ShieldAlert className="w-4 h-4" />
               Emergency Dispatch

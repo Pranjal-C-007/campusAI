@@ -18,11 +18,15 @@ import {
   X,
   ShoppingBag,
   Heart,
-  Send
+  Send,
+  Bot,
+  ExternalLink
 } from 'lucide-react';
 import { useAuth } from '../../contexts/AuthContext';
 import {
   noticeService,
+  eventService,
+  assistantService,
   lostFoundService,
   busService
 } from '../../services/campusService';
@@ -34,10 +38,14 @@ const StudentDashboard = () => {
   const [aiAssistantOpen, setAiAssistantOpen] = useState(false);
   const [aiQuery, setAiQuery] = useState('');
   const [aiResponse, setAiResponse] = useState('');
+  const [aiLinks, setAiLinks] = useState([]);
+  const [aiConvId, setAiConvId] = useState(null);
+  const [aiError, setAiError] = useState('');
   const [isAsking, setIsAsking] = useState(false);
 
-  // Live data fallbacks
+  // Live data states
   const [notices, setNotices] = useState([]);
+  const [events, setEvents] = useState([]);
   const [buses, setBuses] = useState([]);
   const [stats, setStats] = useState({
     students: '1,248',
@@ -49,13 +57,15 @@ const StudentDashboard = () => {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const [noticesData, busesData, matchesData] = await Promise.all([
+        const [noticesData, eventsData, busesData, matchesData] = await Promise.all([
           noticeService.getNotices().catch(() => []),
+          eventService.getEvents().catch(() => []),
           busService.getBusRoutes().catch(() => []),
           lostFoundService.getMatches().catch(() => [])
         ]);
 
-        if (noticesData?.length) setNotices(noticesData);
+        if (Array.isArray(noticesData)) setNotices(noticesData);
+        if (Array.isArray(eventsData)) setEvents(eventsData);
         if (busesData?.length) {
           setBuses(busesData);
           setStats(prev => ({ ...prev, busRoutes: busesData.length.toString() }));
@@ -166,56 +176,32 @@ const StudentDashboard = () => {
     }
   ];
 
-  // Upcoming Events list
-  const upcomingEvents = [
-    {
-      day: '18',
-      month: 'Oct',
-      title: 'Workshop on Web Development',
-      time: '10:00 AM - 12:00 PM',
-      venue: 'Seminar Hall',
-      link: '/student/notices'
-    },
-    {
-      day: '21',
-      month: 'Oct',
-      title: 'Hackathon - TechFest 2025',
-      time: '9:00 AM - 5:00 PM',
-      venue: 'College Ground',
-      link: '/student/notices'
-    },
-    {
-      day: '26',
-      month: 'Oct',
-      title: 'Placement Drive - TCS',
-      time: '10:00 AM - 1:00 PM',
-      venue: 'Auditorium',
-      link: '/student/notices'
-    }
-  ];
+  // Live upcoming / ongoing events derived from backend
+  const upcomingEvents = events
+    .filter((ev) => ev.status === 'UPCOMING' || ev.status === 'ONGOING')
+    .slice(0, 3);
 
-  const handleAiAssistantSubmit = (e) => {
+  const latestNotice = notices[0] || null;
+
+  const handleAiAssistantSubmit = async (e, overrideQuery = null) => {
     e?.preventDefault();
-    if (!aiQuery.trim()) return;
+    const qText = (overrideQuery ?? aiQuery).trim();
+    if (!qText || isAsking) return;
 
+    if (overrideQuery) setAiQuery(overrideQuery);
     setIsAsking(true);
-    const q = aiQuery.toLowerCase();
-    setTimeout(() => {
-      if (q.includes('bus') || q.includes('kalyan') || q.includes('route')) {
-        setAiResponse('The next bus to Kalyan departs from Gate 1 in 15 minutes (Route 1). Evening return runs until 7:40 PM.');
-      } else if (q.includes('library') || q.includes('study') || q.includes('quiet')) {
-        setAiResponse('Central Library Floor 2 (Quiet Study Zone) currently has 28 free seats available with high-speed Wi-Fi and power outlets.');
-      } else if (q.includes('lost') || q.includes('found') || q.includes('item')) {
-        setAiResponse('You can report or search lost belongings instantly in the AI Lost & Found section. We currently have 18 recovered items verified in the campus vault.');
-      } else if (q.includes('canteen') || q.includes('food') || q.includes('lunch')) {
-        setAiResponse("Today's Canteen Special: Pav Bhaji, Veg Thali, and Cold Coffee. Current token wait time is under 5 minutes!");
-      } else if (q.includes('fest') || q.includes('techvibe') || q.includes('event')) {
-        setAiResponse('TechVibe 2025 registrations are active until Oct 25. Themes include AI, Robotics, and Web3 in the College Auditorium.');
-      } else {
-        setAiResponse('CampusPilot AI recommendation: Based on your schedule, check the free rooms on Floor 3 or visit the Library quiet zone!');
-      }
+    setAiError('');
+
+    try {
+      const res = await assistantService.sendMessage(qText, aiConvId);
+      setAiConvId(res.conversation_id);
+      setAiResponse(res.assistant_message?.content || '');
+      setAiLinks(res.assistant_message?.links || []);
+    } catch (err) {
+      setAiError(err.response?.data?.detail || 'Failed to get AI response. Please try again.');
+    } finally {
       setIsAsking(false);
-    }, 400);
+    }
   };
 
   return (
@@ -240,6 +226,26 @@ const StudentDashboard = () => {
               <p className="text-xs text-slate-600 dark:text-slate-400">
                 Explore, connect, navigate and stay updated — all in one place.
               </p>
+              <div className="flex flex-wrap items-center gap-2 pt-1">
+                <Link
+                  to="/student/assistant"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-[11px] font-semibold transition-colors"
+                >
+                  <Bot className="w-3.5 h-3.5" /> AI Assistant
+                </Link>
+                <Link
+                  to="/student/summaries"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/90 dark:bg-slate-800 border border-indigo-200 dark:border-slate-700 text-indigo-700 dark:text-indigo-300 text-[11px] font-semibold hover:border-indigo-400 transition-colors"
+                >
+                  <Sparkles className="w-3.5 h-3.5" /> AI Summaries
+                </Link>
+                <Link
+                  to="/student/events"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/90 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 text-[11px] font-semibold hover:border-indigo-400 transition-colors"
+                >
+                  <Calendar className="w-3.5 h-3.5" /> Campus Events
+                </Link>
+              </div>
             </div>
 
             {/* Campus Building Vector Illustration */}
@@ -450,7 +456,7 @@ const StudentDashboard = () => {
                 </h3>
               </div>
               <Link
-                to="/student/notices"
+                to="/student/events"
                 className="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline flex items-center gap-1"
               >
                 View All <ArrowRight className="w-3 h-3" />
@@ -459,36 +465,49 @@ const StudentDashboard = () => {
 
             {/* Events List */}
             <div className="space-y-3">
-              {upcomingEvents.map((evt, idx) => (
-                <Link
-                  key={idx}
-                  to={evt.link}
-                  className="flex items-center justify-between p-3 rounded-xl bg-slate-50/80 dark:bg-slate-800/40 border border-slate-100 dark:border-slate-800/80 hover:border-indigo-200 dark:hover:border-indigo-900/50 transition-colors group"
-                >
-                  <div className="flex items-center gap-3 truncate">
-                    {/* Date Badge */}
-                    <div className="w-11 h-12 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-100/80 dark:border-indigo-900/50 flex flex-col items-center justify-center text-center shrink-0">
-                      <span className="text-xs font-extrabold text-indigo-600 dark:text-indigo-400 leading-none">
-                        {evt.day}
-                      </span>
-                      <span className="text-[10px] font-semibold text-slate-500 dark:text-slate-400 uppercase mt-0.5">
-                        {evt.month}
-                      </span>
-                    </div>
+              {upcomingEvents.length === 0 ? (
+                <p className="text-xs text-slate-400 py-4 text-center">No upcoming events right now.</p>
+              ) : (
+                upcomingEvents.map((evt) => {
+                  const dt = new Date(evt.start_datetime);
+                  const day = dt.getDate();
+                  const month = dt.toLocaleString('en-US', { month: 'short' });
+                  const timeStr = dt.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+                  return (
+                    <Link
+                      key={evt.id}
+                      to="/student/events"
+                      className="flex items-center justify-between p-3 rounded-xl bg-slate-50/80 dark:bg-slate-800/40 border border-slate-100 dark:border-slate-800/80 hover:border-indigo-200 dark:hover:border-indigo-900/50 transition-colors group"
+                    >
+                      <div className="flex items-center gap-3 truncate">
+                        {/* Date Badge */}
+                        <div className="w-11 h-12 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-100/80 dark:border-indigo-900/50 flex flex-col items-center justify-center text-center shrink-0">
+                          <span className="text-xs font-extrabold text-indigo-600 dark:text-indigo-400 leading-none">
+                            {day}
+                          </span>
+                          <span className="text-[10px] font-semibold text-slate-500 dark:text-slate-400 uppercase mt-0.5">
+                            {month}
+                          </span>
+                        </div>
 
-                    <div className="truncate">
-                      <h4 className="text-xs font-bold text-slate-900 dark:text-slate-200 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors truncate">
-                        {evt.title}
-                      </h4>
-                      <p className="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5 truncate">
-                        {evt.time} | {evt.venue}
-                      </p>
-                    </div>
-                  </div>
+                        <div className="truncate">
+                          <h4 className="text-xs font-bold text-slate-900 dark:text-slate-200 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors truncate">
+                            {evt.title}
+                          </h4>
+                          <p className="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5 truncate">
+                            {timeStr} | {evt.venue}
+                          </p>
+                          <p className="text-[10px] text-indigo-600 dark:text-indigo-400 font-semibold mt-0.5">
+                            {evt.seats_available} seats open • {evt.category}
+                          </p>
+                        </div>
+                      </div>
 
-                  <ChevronRight className="w-4 h-4 text-slate-400 group-hover:text-indigo-500 transition-colors shrink-0" />
-                </Link>
-              ))}
+                      <ChevronRight className="w-4 h-4 text-slate-400 group-hover:text-indigo-500 transition-colors shrink-0" />
+                    </Link>
+                  );
+                })
+              )}
             </div>
           </div>
         </div>
@@ -499,7 +518,7 @@ const StudentDashboard = () => {
           <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-100 dark:border-slate-800 shadow-[0_1px_4px_rgba(0,0,0,0.02)] space-y-3">
             <div className="flex items-center justify-between">
               <h3 className="font-bold text-sm text-slate-900 dark:text-white">
-                Today's Notice
+                Latest Notice
               </h3>
               <Link
                 to="/student/notices"
@@ -509,50 +528,65 @@ const StudentDashboard = () => {
               </Link>
             </div>
 
-            {/* Main Item */}
-            <Link
-              to="/student/notices"
-              className="block p-3 rounded-xl bg-slate-50/80 dark:bg-slate-800/40 border border-slate-100 dark:border-slate-800/80 hover:border-slate-200 group transition-all"
-            >
-              <div className="flex items-start justify-between gap-2">
-                <div className="flex items-start gap-2.5">
-                  <div className="p-1 rounded-lg bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 shrink-0 mt-0.5">
-                    <FileText className="w-3.5 h-3.5" />
+            {latestNotice ? (
+              <>
+                <Link
+                  to={`/student/notices/${latestNotice.id}`}
+                  className="block p-3 rounded-xl bg-slate-50/80 dark:bg-slate-800/40 border border-slate-100 dark:border-slate-800/80 hover:border-slate-200 group transition-all"
+                >
+                  <div className="flex items-start justify-between gap-2">
+                    <div className="flex items-start gap-2.5">
+                      <div className="p-1 rounded-lg bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 shrink-0 mt-0.5">
+                        <FileText className="w-3.5 h-3.5" />
+                      </div>
+                      <div>
+                        <h4 className="text-xs font-bold text-slate-900 dark:text-slate-100 group-hover:text-indigo-600 transition-colors line-clamp-1">
+                          {latestNotice.title}
+                        </h4>
+                        <p className="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5 leading-snug line-clamp-2">
+                          {latestNotice.summary?.summary || latestNotice.content}
+                        </p>
+                        <span className="text-[10px] text-slate-400 mt-1 inline-block">
+                          {latestNotice.category} • {new Date(latestNotice.created_at).toLocaleDateString()}
+                        </span>
+                      </div>
+                    </div>
+                    <ChevronRight className="w-4 h-4 text-slate-400 shrink-0 mt-1" />
                   </div>
-                  <div>
-                    <h4 className="text-xs font-bold text-slate-900 dark:text-slate-100 group-hover:text-indigo-600 transition-colors">
-                      College Fest - TechVibe 2025
-                    </h4>
-                    <p className="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5 leading-snug">
-                      Registrations are now open for TechVibe 2025. Last date: 25 Oct 2025.
-                    </p>
-                    <span className="text-[10px] text-slate-400 mt-1 inline-block">
-                      2 hours ago
-                    </span>
-                  </div>
-                </div>
-                <ChevronRight className="w-4 h-4 text-slate-400 shrink-0 mt-1" />
-              </div>
-            </Link>
+                </Link>
 
-            {/* AI Summary Card */}
-            <div className="p-3.5 rounded-xl bg-[#f7f5ff] dark:bg-indigo-950/30 border border-indigo-100 dark:border-indigo-900/40 space-y-2">
-              <div className="flex items-center gap-1.5 text-purple-700 dark:text-purple-300 font-bold text-xs">
-                <Sparkles className="w-3.5 h-3.5 text-purple-600 dark:text-purple-400" />
-                <span>AI Summary</span>
-              </div>
-              <ul className="text-[11px] text-slate-700 dark:text-slate-300 space-y-1 pl-1">
-                <li>• Event: TechVibe 2025</li>
-                <li>• Last Date: 25 Oct 2025</li>
-                <li>• Theme: Innovation & Technology</li>
-              </ul>
-              <Link
-                to="/student/notices"
-                className="text-[11px] font-semibold text-purple-600 dark:text-purple-400 hover:underline flex items-center gap-1 pt-1"
-              >
-                View Full Notice <ArrowRight className="w-3 h-3" />
-              </Link>
-            </div>
+                {/* Live AI Summary Card */}
+                {latestNotice.summary && (
+                  <div className="p-3.5 rounded-xl bg-[#f7f5ff] dark:bg-indigo-950/30 border border-indigo-100 dark:border-indigo-900/40 space-y-2">
+                    <div className="flex items-center gap-1.5 text-purple-700 dark:text-purple-300 font-bold text-xs">
+                      <Sparkles className="w-3.5 h-3.5 text-purple-600 dark:text-purple-400" />
+                      <span>AI Summary Highlights</span>
+                    </div>
+                    <ul className="text-[11px] text-slate-700 dark:text-slate-300 space-y-1 pl-1">
+                      <li>• Date: {latestNotice.summary.event_date || 'Not specified'}</li>
+                      <li>• Deadline: {latestNotice.summary.deadline || 'None specified'}</li>
+                      <li>• Venue: {latestNotice.summary.venue || 'Not specified'}</li>
+                    </ul>
+                    <div className="flex items-center justify-between pt-1">
+                      <Link
+                        to={`/student/notices/${latestNotice.id}`}
+                        className="text-[11px] font-semibold text-purple-600 dark:text-purple-400 hover:underline flex items-center gap-1"
+                      >
+                        Full Notice <ArrowRight className="w-3 h-3" />
+                      </Link>
+                      <Link
+                        to={`/student/summaries?notice_id=${latestNotice.id}`}
+                        className="text-[11px] font-semibold text-indigo-600 dark:text-indigo-400 hover:underline"
+                      >
+                        AI Studio →
+                      </Link>
+                    </div>
+                  </div>
+                )}
+              </>
+            ) : (
+              <p className="text-xs text-slate-400 py-4 text-center">No active notices found.</p>
+            )}
           </div>
 
           {/* Quick Stats 2x2 Grid */}
@@ -804,34 +838,62 @@ const StudentDashboard = () => {
               </button>
             </form>
 
+            {aiError && (
+              <div className="p-3 rounded-xl bg-rose-50 dark:bg-rose-500/10 border border-rose-200 dark:border-rose-500/30 text-xs text-rose-700 dark:text-rose-300">
+                {aiError}
+              </div>
+            )}
+
             {aiResponse && (
-              <div className="p-4 rounded-2xl bg-indigo-50/70 dark:bg-indigo-950/40 border border-indigo-100 dark:border-indigo-900/50 text-xs text-slate-800 dark:text-slate-200 leading-relaxed">
-                <p className="font-semibold text-indigo-600 dark:text-indigo-400 mb-1 flex items-center gap-1.5">
+              <div className="p-4 rounded-2xl bg-indigo-50/70 dark:bg-indigo-950/40 border border-indigo-100 dark:border-indigo-900/50 text-xs text-slate-800 dark:text-slate-200 leading-relaxed space-y-3 max-h-64 overflow-y-auto">
+                <p className="font-semibold text-indigo-600 dark:text-indigo-400 flex items-center gap-1.5">
                   <Sparkles className="w-3.5 h-3.5" /> CampusPilot Response:
                 </p>
-                {aiResponse}
+                <div className="whitespace-pre-wrap">{aiResponse}</div>
+                {aiLinks.length > 0 && (
+                  <div className="flex flex-wrap gap-1.5 pt-2 border-t border-indigo-200/60 dark:border-indigo-900/40">
+                    {aiLinks.map((lnk, idx) => (
+                      <Link
+                        key={idx}
+                        to={lnk.path}
+                        onClick={() => setAiAssistantOpen(false)}
+                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-indigo-200 dark:border-indigo-500/30 text-[11px] font-semibold text-indigo-600 dark:text-indigo-400"
+                      >
+                        {lnk.label} <ExternalLink className="w-3 h-3" />
+                      </Link>
+                    ))}
+                  </div>
+                )}
               </div>
             )}
 
             <div className="flex flex-wrap gap-2 pt-1">
-              <span
-                onClick={() => setAiQuery("When is the next bus to Kalyan?")}
-                className="px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-indigo-50 text-[11px] text-slate-700 dark:text-slate-300 cursor-pointer"
+              {[
+                "Show today's notices.",
+                "What events are coming up?",
+                "Where is the computer laboratory?",
+                "Show bus timings.",
+                "Help me find a project teammate."
+              ].map((prompt) => (
+                <button
+                  key={prompt}
+                  type="button"
+                  onClick={() => handleAiAssistantSubmit(null, prompt)}
+                  className="px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-indigo-50 dark:hover:bg-indigo-950/50 text-[11px] text-slate-700 dark:text-slate-300 cursor-pointer"
+                >
+                  {prompt}
+                </button>
+              ))}
+            </div>
+
+            <div className="flex justify-end pt-1">
+              <Link
+                to="/student/assistant"
+                onClick={() => setAiAssistantOpen(false)}
+                className="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline flex items-center gap-1"
               >
-                🚌 Next bus to Kalyan?
-              </span>
-              <span
-                onClick={() => setAiQuery("Where are quiet study spots right now?")}
-                className="px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-indigo-50 text-[11px] text-slate-700 dark:text-slate-300 cursor-pointer"
-              >
-                📚 Quiet study spots?
-              </span>
-              <span
-                onClick={() => setAiQuery("What is today's canteen menu?")}
-                className="px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-indigo-50 text-[11px] text-slate-700 dark:text-slate-300 cursor-pointer"
-              >
-                🥪 Canteen menu?
-              </span>
+                Open Full Conversation History <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
             </div>
           </div>
         </div>

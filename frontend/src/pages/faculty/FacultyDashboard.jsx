@@ -111,13 +111,17 @@ const FacultyDashboard = () => {
 
         <div className="space-y-3">
           {notices.slice(0, 4).map((n) => (
-            <div key={n.id} className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-between gap-4">
+            <Link
+              key={n.id}
+              to={`/faculty/notices/${n.id}`}
+              className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-amber-400/50 flex items-center justify-between gap-4 transition-colors"
+            >
               <div>
                 <h4 className="font-bold text-sm text-slate-900 dark:text-white">{n.title}</h4>
-                <p className="text-xs text-slate-400 mt-1 line-clamp-1">{n.content}</p>
+                <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 line-clamp-1">{n.content}</p>
               </div>
               <StatusBadge status={n.priority} />
-            </div>
+            </Link>
           ))}
         </div>
       </div>
