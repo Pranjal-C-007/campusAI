@@ -1,0 +1,227 @@
+import React, { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
+import {
+  Users,
+  DoorOpen,
+  FileText,
+  HelpCircle,
+  Bus,
+  BookOpen,
+  ShieldAlert,
+  BarChart3,
+  TrendingUp,
+  Activity,
+  ArrowRight
+} from 'lucide-react';
+import {
+  BarChart,
+  Bar,
+  XAxis,
+  YAxis,
+  Tooltip,
+  ResponsiveContainer,
+  PieChart,
+  Pie,
+  Cell,
+  Legend
+} from 'recharts';
+import { adminService } from '../../services/campusService';
+import DashboardCard from '../../components/DashboardCard';
+import LoadingSkeleton from '../../components/LoadingSkeleton';
+
+const AdminDashboard = () => {
+  const [stats, setStats] = useState(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchStats = async () => {
+      setLoading(true);
+      try {
+        const data = await adminService.getStats();
+        setStats(data);
+      } catch (err) {
+        console.error('Error fetching admin statistics:', err);
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetchStats();
+  }, []);
+
+  if (loading) return <LoadingSkeleton count={4} />;
+
+  // Prepare chart data
+  const roomChartData = stats?.rooms_by_status
+    ? Object.entries(stats.rooms_by_status).map(([name, value]) => ({ name, value }))
+    : [];
+
+  const categoryChartData = stats?.items_by_category
+    ? Object.entries(stats.items_by_category).map(([name, value]) => ({ name, value }))
+    : [];
+
+  const COLORS = ['#10b981', '#f43f5e', '#f59e0b', '#6366f1', '#8b5cf6', '#06b6d4', '#e11d48'];
+
+  return (
+    <div className="space-y-8 pb-12">
+      {/* Header */}
+      <div className="glass-panel p-6 sm:p-8 rounded-3xl border border-rose-500/20 bg-gradient-to-r from-slate-900 via-rose-950/20 to-slate-900">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs font-semibold mb-3">
+              Campus Central Control & Governance
+            </div>
+            <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+              Administrative Command Center
+            </h1>
+            <p className="text-sm text-slate-300 mt-1">
+              Real-time monitoring across student activity, classroom allocation, and incident response.
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2">
+            <Link
+              to="/admin/notices"
+              className="px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-semibold text-xs transition-all"
+            >
+              Manage Notices
+            </Link>
+            <Link
+              to="/admin/events"
+              className="px-3.5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-xs transition-all"
+            >
+              Manage Events
+            </Link>
+            <Link
+              to="/admin/users"
+              className="px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-semibold text-xs transition-all"
+            >
+              Manage Users
+            </Link>
+            <Link
+              to="/admin/emergency"
+              className="px-3.5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-semibold text-xs transition-all shadow-glow-sm flex items-center gap-1.5"
+            >
+              <ShieldAlert className="w-4 h-4" />
+              Emergency Dispatch
+            </Link>
+          </div>
+        </div>
+      </div>
+
+      {/* Top Metrics Row */}
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6">
+        <DashboardCard
+          title="Total Students"
+          value={stats?.total_students || 0}
+          subtitle="Enrolled active students"
+          icon={Users}
+          color="indigo"
+          link="/admin/users"
+        />
+        <DashboardCard
+          title="Campus Faculty"
+          value={stats?.total_faculty || 0}
+          subtitle="Teaching & research staff"
+          icon={Users}
+          color="amber"
+          link="/admin/users"
+        />
+        <DashboardCard
+          title="Available Rooms"
+          value={stats?.available_rooms || 0}
+          subtitle="Immediate open classrooms"
+          icon={DoorOpen}
+          color="emerald"
+          link="/admin/rooms"
+        />
+        <DashboardCard
+          title="Resolved Matches"
+          value={stats?.resolved_matches || 0}
+          subtitle="Lost & Found successful claims"
+          icon={HelpCircle}
+          color="cyan"
+          link="/admin/lost-found"
+        />
+      </div>
+
+      {/* Analytics Charts Row */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        {/* Room Status Breakdown */}
+        <div className="glass-panel p-6 rounded-3xl border border-slate-200 dark:border-slate-800 space-y-4">
+          <h3 className="font-bold text-base text-slate-900 dark:text-white flex items-center gap-2">
+            <DoorOpen className="w-4 h-4 text-emerald-400" />
+            Classroom Occupancy Status
+          </h3>
+          <div className="h-64 w-full">
+            <ResponsiveContainer width="100%" height="100%">
+              <BarChart data={roomChartData}>
+                <XAxis dataKey="name" stroke="#94a3b8" fontSize={11} />
+                <YAxis stroke="#94a3b8" fontSize={11} allowDecimals={false} />
+                <Tooltip
+                  contentStyle={{ backgroundColor: '#0f172a', borderColor: '#334155', borderRadius: '12px', fontSize: '12px' }}
+                />
+                <Bar dataKey="value" fill="#6366f1" radius={[8, 8, 0, 0]} />
+              </BarChart>
+            </ResponsiveContainer>
+          </div>
+        </div>
+
+        {/* Lost & Found by Category */}
+        <div className="glass-panel p-6 rounded-3xl border border-slate-200 dark:border-slate-800 space-y-4">
+          <h3 className="font-bold text-base text-slate-900 dark:text-white flex items-center gap-2">
+            <HelpCircle className="w-4 h-4 text-rose-400" />
+            Lost & Found Categories Distribution
+          </h3>
+          <div className="h-64 w-full">
+            <ResponsiveContainer width="100%" height="100%">
+              <PieChart>
+                <Pie
+                  data={categoryChartData}
+                  cx="50%"
+                  cy="50%"
+                  innerRadius={50}
+                  outerRadius={80}
+                  paddingAngle={5}
+                  dataKey="value"
+                >
+                  {categoryChartData.map((entry, index) => (
+                    <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
+                  ))}
+                </Pie>
+                <Tooltip
+                  contentStyle={{ backgroundColor: '#0f172a', borderColor: '#334155', borderRadius: '12px', fontSize: '12px' }}
+                />
+                <Legend wrapperStyle={{ fontSize: '11px', color: '#cbd5e1' }} />
+              </PieChart>
+            </ResponsiveContainer>
+          </div>
+        </div>
+      </div>
+
+      {/* Recent Campus Activity */}
+      <div className="glass-panel p-6 rounded-3xl border border-slate-200 dark:border-slate-800 space-y-4">
+        <h3 className="font-bold text-base text-slate-900 dark:text-white flex items-center gap-2">
+          <Activity className="w-4 h-4 text-indigo-400" />
+          Recent Real-Time Activity Feed
+        </h3>
+
+        <div className="space-y-3">
+          {stats?.recent_activity?.map((act, idx) => (
+            <div
+              key={idx}
+              className="p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-between text-xs"
+            >
+              <div className="flex items-center gap-3">
+                <span className="w-2 h-2 rounded-full bg-indigo-500"></span>
+                <span className="text-slate-200 font-medium">{act.title}</span>
+              </div>
+              <span className="text-slate-500">{act.time}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default AdminDashboard;
