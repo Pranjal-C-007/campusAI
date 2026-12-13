@@ -144,25 +144,18 @@ const StudentDashboard = () => {
   // College Bus list
   const busRoutesList = [
     {
-      num: 1,
+      num: 117,
       badgeColor: 'bg-amber-500',
-      name: 'Kalyan',
-      time: '7:00 AM - 7:40 PM',
-      stops: ['College Gate 1', 'Shivaji Chowk', 'Kalyan Station West', 'Birla Mandir']
+      name: 'Vidyalankar College → Wadala Station',
+      time: 'Bus No. 117',
+      stops: ['Vidyalankar College', 'Wadala Station']
     },
     {
-      num: 2,
+      num: 110,
       badgeColor: 'bg-emerald-500',
-      name: 'Dombivli',
-      time: '7:15 AM - 7:55 PM',
-      stops: ['College Gate 1', 'Pendharkar College', 'Manpada Road', 'Dombivli Station East']
-    },
-    {
-      num: 3,
-      badgeColor: 'bg-blue-500',
-      name: 'Bhiwandi',
-      time: '7:30 AM - 8:10 PM',
-      stops: ['College Gate 2', 'Kalyan Naka', 'Vanjar Patti Naka', 'Bhiwandi Depot']
+      name: 'Vidyalankar College → Dadar',
+      time: 'Bus No. 110',
+      stops: ['Vidyalankar College', 'Dadar']
     }
   ];
 
@@ -201,8 +194,8 @@ const StudentDashboard = () => {
     setIsAsking(true);
     const q = aiQuery.toLowerCase();
     setTimeout(() => {
-      if (q.includes('bus') || q.includes('kalyan') || q.includes('route')) {
-        setAiResponse('The next bus to Kalyan departs from Gate 1 in 15 minutes (Route 1). Evening return runs until 7:40 PM.');
+      if (q.includes('bus') || q.includes('route') || q.includes('wadala') || q.includes('dadar') || q.includes('117') || q.includes('110')) {
+        setAiResponse('BUS 1 (117): Vidyalankar College to Wadala Station. BUS 2 (110): Vidyalankar College to Dadar.');
       } else if (q.includes('library') || q.includes('study') || q.includes('quiet')) {
         setAiResponse('Central Library Floor 2 (Quiet Study Zone) currently has 28 free seats available with high-speed Wi-Fi and power outlets.');
       } else if (q.includes('lost') || q.includes('found') || q.includes('item')) {
@@ -396,10 +389,10 @@ const StudentDashboard = () => {
               </div>
               <div>
                 <p className="text-xs font-bold text-slate-900 dark:text-slate-100 leading-snug">
-                  Next Bus to Kalyan
+                  College Bus Routes
                 </p>
                 <p className="text-[11px] text-purple-700 dark:text-purple-400 font-medium">
-                  Departs in 15 min • Route 1
+                  Bus 117: Wadala Station | Bus 110: Dadar
                 </p>
               </div>
             </div>
@@ -791,7 +784,7 @@ const StudentDashboard = () => {
                 type="text"
                 value={aiQuery}
                 onChange={(e) => setAiQuery(e.target.value)}
-                placeholder="Ask e.g. When is the next bus to Kalyan? Or where can I study?"
+                placeholder="Ask about bus routes, Wadala Station, Dadar, or study spots."
                 className="w-full pl-4 pr-12 py-3 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:border-indigo-500"
                 autoFocus
               />
@@ -815,10 +808,10 @@ const StudentDashboard = () => {
 
             <div className="flex flex-wrap gap-2 pt-1">
               <span
-                onClick={() => setAiQuery("When is the next bus to Kalyan?")}
+                onClick={() => setAiQuery("Show me the college bus routes")}
                 className="px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-indigo-50 text-[11px] text-slate-700 dark:text-slate-300 cursor-pointer"
               >
-                🚌 Next bus to Kalyan?
+                🚌 College bus routes?
               </span>
               <span
                 onClick={() => setAiQuery("Where are quiet study spots right now?")}

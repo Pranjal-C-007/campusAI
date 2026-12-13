@@ -106,7 +106,7 @@ const BusesPage = () => {
                   <div className="mt-3 pt-3 border-t border-slate-200 dark:border-slate-800/80 flex items-center justify-between text-xs text-slate-600 dark:text-slate-400">
                     <span className="flex items-center gap-1 text-slate-700 dark:text-slate-300">
                       <Clock className="w-3.5 h-3.5 text-cyan-600 dark:text-cyan-400" />
-                      Morning: {route.morning_departure || '07:45 AM'}
+                      Morning: {route.morning_departure || 'Not announced'}
                     </span>
                     <span>{route.stops?.length || 4} Stops</span>
                   </div>
@@ -133,10 +133,10 @@ const BusesPage = () => {
                 {selectedRoute.bus && (
                   <div className="p-3 rounded-2xl bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 text-xs text-right shrink-0">
                     <div className="font-bold text-slate-900 dark:text-white">{selectedRoute.bus.bus_number}</div>
-                    <div className="text-slate-600 dark:text-slate-400">Driver: {selectedRoute.bus.driver_name}</div>
+                    <div className="text-slate-600 dark:text-slate-400">Driver: {selectedRoute.bus.driver_name || 'Not assigned'}</div>
                     <div className="text-cyan-700 dark:text-cyan-400 font-semibold flex items-center justify-end gap-1 mt-1">
                       <Phone className="w-3 h-3" />
-                      {selectedRoute.bus.driver_phone}
+                      {selectedRoute.bus.driver_phone || 'Not provided'}
                     </div>
                   </div>
                 )}
@@ -176,8 +176,8 @@ const BusesPage = () => {
                         </div>
 
                         <div className="text-right">
-                          <span className="text-cyan-700 dark:text-cyan-400 font-semibold block">{stop.pickup_time}</span>
-                          <span className="text-[10px] text-slate-500">Drop: {stop.drop_time}</span>
+                          <span className="text-cyan-700 dark:text-cyan-400 font-semibold block">{stop.pickup_time || 'Not announced'}</span>
+                          <span className="text-[10px] text-slate-500">Drop: {stop.drop_time || 'Not announced'}</span>
                         </div>
                       </div>
                     </div>
