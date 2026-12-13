@@ -7,6 +7,8 @@ from app.models.notification import Notification
 from app.models.user import User
 from app.schemas.notice import NoticeCreate, NoticeOut, SummarizeTextInput, NoticeSummaryOut
 from app.auth.deps import get_current_user, require_role
+from app.schemas.notification import NotificationCreate
+from app.services import notification_service
 from app.services.notice_parser import extract_notice_details
 
 router = APIRouter(prefix="/notices", tags=["Notices & AI Summarizer"])
@@ -38,7 +40,7 @@ def get_notice(notice_id: int, db: Session = Depends(get_db)):
 
 
 @router.post("", response_model=NoticeOut)
-def create_notice(
+async def create_notice(
     req: NoticeCreate,
     current_user: User = Depends(require_role(["FACULTY", "ADMIN"])),
     db: Session = Depends(get_db)
@@ -74,20 +76,22 @@ def create_notice(
         )
         db.add(summary)
 
-        # Notify campus users about important notices
-        if notice.priority in ["IMPORTANT", "URGENT"]:
-            users = db.query(User).filter(User.is_active == True).limit(20).all()
-            for u in users:
-                db.add(Notification(
-                    user_id=u.id,
-                    title=f"New Notice: {notice.title[:40]}...",
-                    message=parsed["summary"][:120],
-                    notification_type="NOTICE",
-                    link_url=f"/student/notices/{notice.id}"
-                ))
-
         db.commit()
         db.refresh(notice)
+
+        # Notify campus users about important notices via realtime notification service
+        if notice.priority in ["IMPORTANT", "URGENT"]:
+            notif_req = NotificationCreate(
+                title=f"New Notice: {notice.title[:80]}",
+                message=parsed["summary"][:200],
+                notification_type="NOTICE",
+                priority=notice.priority,
+                target_type="DEPARTMENT" if req.department_id else "ALL",
+                target_id=req.department_id,
+                link_url="/student/notices",
+            )
+            await notification_service.create_and_dispatch_notifications(db, notif_req, sender=current_user)
+            db.refresh(notice)
 
     return notice
 
