@@ -1,5 +1,7 @@
 from app.database.connection import Base
 from app.models.user import User, Department, StudentProfile, FacultyProfile, Skill, StudentSkill
+from app.models.course import Course, CourseEnrollment
+from app.models.event import CampusEvent
 from app.models.room import Building, Floor, Room, RoomSchedule, RoomReservation
 from app.models.lost_found import LostItem, FoundItem, LostFoundMatch
 from app.models.notice import Notice, NoticeSummary
@@ -19,6 +21,9 @@ __all__ = [
     "FacultyProfile",
     "Skill",
     "StudentSkill",
+    "Course",
+    "CourseEnrollment",
+    "CampusEvent",
     "Building",
     "Floor",
     "Room",
