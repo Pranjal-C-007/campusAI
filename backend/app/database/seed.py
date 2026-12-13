@@ -1,7 +1,8 @@
 from datetime import datetime, time, timedelta
-from app.database.connection import SessionLocal, Base, engine
+from app.database.connection import SessionLocal, Base, engine, init_db
 from app.models import (
     User, Department, StudentProfile, FacultyProfile, Skill, StudentSkill,
+    Course, CourseEnrollment, CampusEvent,
     Building, Floor, Room, RoomSchedule, RoomReservation,
     LostItem, FoundItem, LostFoundMatch,
     Notice, NoticeSummary,
@@ -15,14 +16,152 @@ from app.auth.security import get_password_hash
 from app.services.ai_matching import compute_match_score
 
 
+def seed_courses_and_events(db):
+    """Idempotently seed courses, enrollments, and upcoming campus events."""
+    if db.query(Course).count() == 0:
+        dept_cs = db.query(Department).filter(Department.code == "CSE").first()
+        dept_it = db.query(Department).filter(Department.code == "IT").first()
+        dept_ece = db.query(Department).filter(Department.code == "ECE").first()
+        fac_sharma = db.query(User).filter(User.email == "sharma@campus.edu").first()
+        fac_gupta = db.query(User).filter(User.email == "gupta@campus.edu").first()
+        stud_rahul = db.query(User).filter(User.email == "rahul@campus.edu").first()
+        stud_priya = db.query(User).filter(User.email == "priya@campus.edu").first()
+        stud_amit = db.query(User).filter(User.email == "amit@campus.edu").first()
+        stud_sneha = db.query(User).filter(User.email == "sneha@campus.edu").first()
+
+        c_ai = Course(
+            code="CS601",
+            title="Artificial Intelligence & Machine Learning",
+            description="Core ML algorithms, neural networks, and smart campus AI applications.",
+            department_id=dept_cs.id if dept_cs else None,
+            faculty_id=fac_sharma.id if fac_sharma else None,
+            semester=6,
+            credits=4,
+            schedule_info="Mon / Wed / Fri • 10:00 AM - 11:00 AM",
+            room_code="A-204",
+        )
+        c_ds = Course(
+            code="CS602",
+            title="Distributed Systems & Cloud Architecture",
+            description="Fault-tolerant services, consensus protocols, and cloud deployments.",
+            department_id=dept_cs.id if dept_cs else None,
+            faculty_id=fac_sharma.id if fac_sharma else None,
+            semester=6,
+            credits=4,
+            schedule_info="Tue / Thu • 11:30 AM - 01:00 PM",
+            room_code="A-301",
+        )
+        c_web = Course(
+            code="IT601",
+            title="Full-Stack Web Engineering",
+            description="React, FastAPI, WebSockets, and PostgreSQL production architectures.",
+            department_id=dept_it.id if dept_it else None,
+            faculty_id=fac_gupta.id if fac_gupta else None,
+            semester=6,
+            credits=3,
+            schedule_info="Mon / Thu • 02:00 PM - 03:30 PM",
+            room_code="B-105",
+        )
+        c_iot = Course(
+            code="EC402",
+            title="Embedded AI & IoT Systems",
+            description="Edge inference, sensor networks, and smart campus telemetry.",
+            department_id=dept_ece.id if dept_ece else None,
+            faculty_id=fac_gupta.id if fac_gupta else None,
+            semester=4,
+            credits=3,
+            schedule_info="Wed / Fri • 03:00 PM - 04:30 PM",
+            room_code="C-102",
+        )
+        db.add_all([c_ai, c_ds, c_web, c_iot])
+        db.commit()
+
+        enrollments = []
+        for student in [stud_rahul, stud_priya]:
+            if student:
+                enrollments.extend([
+                    CourseEnrollment(course_id=c_ai.id, student_id=student.id),
+                    CourseEnrollment(course_id=c_ds.id, student_id=student.id),
+                    CourseEnrollment(course_id=c_web.id, student_id=student.id),
+                ])
+        if stud_amit:
+            enrollments.extend([
+                CourseEnrollment(course_id=c_web.id, student_id=stud_amit.id),
+                CourseEnrollment(course_id=c_ds.id, student_id=stud_amit.id),
+            ])
+        if stud_sneha:
+            enrollments.append(CourseEnrollment(course_id=c_iot.id, student_id=stud_sneha.id))
+        if enrollments:
+            db.add_all(enrollments)
+            db.commit()
+
+    if db.query(CampusEvent).count() == 0:
+        dept_cs = db.query(Department).filter(Department.code == "CSE").first()
+        fac_sharma = db.query(User).filter(User.email == "sharma@campus.edu").first()
+        admin_user = db.query(User).filter(User.email == "admin@campus.edu").first()
+        c_ai = db.query(Course).filter(Course.code == "CS601").first()
+        now = datetime.utcnow()
+
+        events = [
+            CampusEvent(
+                title="Workshop on Web Development & Realtime APIs",
+                description="Hands-on session on FastAPI WebSockets, React dashboards, and Supabase PostgreSQL.",
+                event_type="WORKSHOP",
+                event_date=now + timedelta(days=2, hours=3),
+                end_date=now + timedelta(days=2, hours=5),
+                registration_deadline=now + timedelta(days=1, hours=12),
+                venue="Seminar Hall A",
+                department_id=dept_cs.id if dept_cs else None,
+                organizer_id=fac_sharma.id if fac_sharma else None,
+                target_audience="ALL",
+            ),
+            CampusEvent(
+                title="CS601 AI Lab Project Submission Deadline",
+                description="Final model evaluation report, notebook, and GitHub link submission for CS601.",
+                event_type="DEADLINE",
+                event_date=now + timedelta(days=4, hours=6),
+                registration_deadline=now + timedelta(days=4, hours=6),
+                venue="Online LMS & Room A-204",
+                department_id=dept_cs.id if dept_cs else None,
+                course_id=c_ai.id if c_ai else None,
+                organizer_id=fac_sharma.id if fac_sharma else None,
+                target_audience="CSE",
+            ),
+            CampusEvent(
+                title="CampusPilot Hackathon - TechFest 2026",
+                description="24-hour inter-department innovation challenge in AI, Robotics, and Campus Tech.",
+                event_type="HACKATHON",
+                event_date=now + timedelta(days=7),
+                end_date=now + timedelta(days=8),
+                registration_deadline=now + timedelta(days=5),
+                venue="Grand University Auditorium",
+                organizer_id=admin_user.id if admin_user else None,
+                target_audience="ALL",
+            ),
+            CampusEvent(
+                title="Placement Drive - TechCorp & CloudScale",
+                description="Pre-placement talk and technical screening for final & pre-final year students.",
+                event_type="PLACEMENT",
+                event_date=now + timedelta(days=11, hours=2),
+                registration_deadline=now + timedelta(days=9),
+                venue="Main Auditorium",
+                organizer_id=admin_user.id if admin_user else None,
+                target_audience="STUDENT",
+            ),
+        ]
+        db.add_all(events)
+        db.commit()
+
+
 def seed_database():
-    # Ensure tables are created
-    Base.metadata.create_all(bind=engine)
+    # Ensure tables and columns are created
+    init_db()
     db = SessionLocal()
 
     # Check if database is already seeded
     if db.query(User).filter(User.email == "admin@campus.edu").first():
-        print("Database already seeded.")
+        seed_courses_and_events(db)
+        print("Database already seeded (courses/events verified).")
         db.close()
         return
 
@@ -521,34 +660,76 @@ Action Required: Students must carry their valid physical Campus ID cards into e
     ])
     db.commit()
 
-    # 12. Smart Notifications for Rahul
+    # 12. Smart Notifications for Rahul, Faculty, and Admin
     db.add_all([
         Notification(
             user_id=stud_rahul.id,
+            sender_id=admin_user.id,
             title="Lost & Found Match Detected!",
             message=f"AI detected a {int(score)}% match for your 'Black Leather Wallet' found in Central Library!",
             notification_type="LOST_FOUND_MATCH",
+            priority="IMPORTANT",
+            target_type="USER",
+            target_id=stud_rahul.id,
+            target_label="Rahul Verma",
             link_url="/student/lost-found",
             is_read=False
         ),
         Notification(
             user_id=stud_rahul.id,
+            sender_id=fac_sharma.id,
             title="New Hackathon Announcement",
             message="Campus Hackathon 2026 registration is now open! Check dates and venue.",
             notification_type="NOTICE",
+            priority="IMPORTANT",
+            target_type="ALL",
+            target_label="ALL",
             link_url="/student/notices",
             is_read=False
         ),
         Notification(
             user_id=stud_rahul.id,
+            sender_id=admin_user.id,
             title="Bus Update: Route R-1",
             message="Bus 04 is currently approaching Science Block Stop.",
             notification_type="BUS_UPDATE",
+            priority="NORMAL",
+            target_type="USER",
+            target_id=stud_rahul.id,
+            target_label="Rahul Verma",
             link_url="/student/buses",
             is_read=True
-        )
+        ),
+        Notification(
+            user_id=fac_sharma.id,
+            sender_id=admin_user.id,
+            title="Mid-Semester Room Allocation Updated",
+            message="Science Block Room A-204 schedule has been synced for CS601.",
+            notification_type="COURSE_UPDATE",
+            priority="NORMAL",
+            target_type="ROLE",
+            target_label="FACULTY",
+            link_url="/faculty/rooms",
+            is_read=False
+        ),
+        Notification(
+            user_id=admin_user.id,
+            sender_id=fac_sharma.id,
+            title="System Health & Maintenance Sync",
+            message="Campus maintenance audit logs and AI matching service are active.",
+            notification_type="ANNOUNCEMENT",
+            priority="NORMAL",
+            target_type="USER",
+            target_id=admin_user.id,
+            target_label="Campus Administrator",
+            link_url="/admin/dashboard",
+            is_read=False
+        ),
     ])
     db.commit()
+
+    # 13. Courses, Enrollments & Upcoming Campus Events
+    seed_courses_and_events(db)
 
     print("Database seeding completed successfully with all realistic models!")
     db.close()
