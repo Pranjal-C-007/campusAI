@@ -161,8 +161,20 @@ export const emergencyService = {
 };
 
 export const notificationService = {
-  getNotifications: async () => {
-    const res = await api.get('/notifications');
+  getNotifications: async (params) => {
+    const res = await api.get('/notifications', { params });
+    return res.data;
+  },
+  getUnreadCount: async () => {
+    const res = await api.get('/notifications/unread-count');
+    return res.data;
+  },
+  getTargets: async () => {
+    const res = await api.get('/notifications/targets');
+    return res.data;
+  },
+  createNotification: async (data) => {
+    const res = await api.post('/notifications', data);
     return res.data;
   },
   markAsRead: async (id) => {
@@ -171,6 +183,47 @@ export const notificationService = {
   },
   markAllAsRead: async () => {
     const res = await api.put('/notifications/read-all');
+    return res.data;
+  },
+  deleteNotification: async (id) => {
+    const res = await api.delete(`/notifications/${id}`);
+    return res.data;
+  },
+  clearRead: async () => {
+    const res = await api.delete('/notifications');
+    return res.data;
+  }
+};
+
+export const dashboardService = {
+  getSummary: async () => {
+    const res = await api.get('/dashboard/summary');
+    return res.data;
+  }
+};
+
+export const courseService = {
+  getCourses: async (enrolledOnly = false) => {
+    const res = await api.get('/courses', { params: { enrolled_only: enrolledOnly } });
+    return res.data;
+  },
+  createCourse: async (data) => {
+    const res = await api.post('/courses', data);
+    return res.data;
+  },
+  enrollCourse: async (courseId) => {
+    const res = await api.post(`/courses/${courseId}/enroll`);
+    return res.data;
+  }
+};
+
+export const eventService = {
+  getEvents: async (params) => {
+    const res = await api.get('/events', { params });
+    return res.data;
+  },
+  createEvent: async (data) => {
+    const res = await api.post('/events', data);
     return res.data;
   }
 };
