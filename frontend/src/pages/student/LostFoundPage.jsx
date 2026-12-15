@@ -156,14 +156,14 @@ const LostFoundPage = () => {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 text-xs font-semibold mb-2">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-600 dark:text-indigo-400 text-xs font-semibold mb-2">
             <Sparkles className="w-3.5 h-3.5" />
             AI Multi-Factor Matching Algorithm
           </div>
           <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
             AI Campus Lost & Found
           </h1>
-          <p className="text-xs sm:text-sm text-slate-400 mt-0.5">
+          <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">
             Report lost items or turned-in belongings. AI automatically calculates similarity scores.
           </p>
         </div>
@@ -187,9 +187,9 @@ const LostFoundPage = () => {
       </div>
 
       {successMsg && (
-        <div className="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-between text-emerald-300 text-xs">
+        <div className="p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/30 flex items-center justify-between text-emerald-800 dark:text-emerald-300 text-xs">
           <div className="flex items-center gap-2">
-            <Check className="w-4 h-4 text-emerald-400" />
+            <Check className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
             <span>{successMsg}</span>
           </div>
           <button onClick={() => setSuccessMsg('')} className="text-emerald-400 hover:text-slate-900 dark:text-white">✕</button>
@@ -228,7 +228,7 @@ const LostFoundPage = () => {
                 : 'bg-white dark:bg-slate-900 text-purple-300 hover:text-slate-900 dark:text-white hover:bg-slate-800'
             }`}
           >
-            <Sparkles className="w-3.5 h-3.5 text-purple-300" />
+            <Sparkles className={`w-3.5 h-3.5 ${activeTab === 'matches' ? 'text-white' : 'text-purple-600 dark:text-purple-300'}`} />
             AI Matches ({matches.length})
           </button>
         </div>
@@ -236,7 +236,7 @@ const LostFoundPage = () => {
         {/* Filter & Search */}
         <div className="flex items-center gap-3">
           <div className="relative">
-            <Search className="w-3.5 h-3.5 text-slate-500 absolute left-3 top-3" />
+            <Search className="w-3.5 h-3.5 text-slate-400 dark:text-slate-500 absolute left-3 top-2.5" />
             <input
               type="text"
               placeholder="Search items, places..."
@@ -278,7 +278,7 @@ const LostFoundPage = () => {
               >
                 <div className="space-y-3 flex-1">
                   <div className="flex items-center gap-3">
-                    <span className="px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 flex items-center gap-1.5">
+                    <span className="px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-50 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-500/30 flex items-center gap-1.5">
                       <Sparkles className="w-3.5 h-3.5" />
                       {m.score}% AI Match Confidence
                     </span>
@@ -308,9 +308,9 @@ const LostFoundPage = () => {
                   </div>
 
                   {/* Why it matched */}
-                  <div className="p-3 rounded-xl bg-indigo-950/20 border border-indigo-500/20 text-xs">
-                    <strong className="text-indigo-300 block mb-1">Why this matched:</strong>
-                    <ul className="list-disc list-inside space-y-0.5 text-slate-300 text-[11px]">
+                  <div className="p-3 rounded-xl bg-indigo-50/70 dark:bg-indigo-950/20 border border-indigo-100 dark:border-indigo-500/20 text-xs">
+                    <strong className="text-indigo-700 dark:text-indigo-300 block mb-1">Why this matched:</strong>
+                    <ul className="list-disc list-inside space-y-0.5 text-slate-700 dark:text-slate-300 text-[11px]">
                       {m.reasons?.map((reason, i) => (
                         <li key={i}>{reason}</li>
                       ))}
@@ -328,7 +328,7 @@ const LostFoundPage = () => {
                       Confirm & Claim
                     </button>
                   ) : (
-                    <div className="text-emerald-400 text-xs font-bold flex items-center gap-1.5 p-2 bg-emerald-500/10 rounded-xl">
+                    <div className="text-emerald-700 dark:text-emerald-400 text-xs font-bold flex items-center gap-1.5 p-2 bg-emerald-50 dark:bg-emerald-500/10 rounded-xl border border-emerald-200 dark:border-transparent">
                       <CheckCircle className="w-4 h-4" />
                       Resolved & Claimed
                     </div>
@@ -361,7 +361,7 @@ const LostFoundPage = () => {
               >
                 <div>
                   <div className="flex items-start justify-between gap-2 mb-2">
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-indigo-400 bg-indigo-500/10 px-2.5 py-0.5 rounded-full border border-indigo-500/20">
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 bg-indigo-500/10 px-2.5 py-0.5 rounded-full border border-indigo-500/20">
                       {item.category}
                     </span>
                     <StatusBadge status={item.status} />
@@ -373,15 +373,15 @@ const LostFoundPage = () => {
 
                 <div className="pt-3 border-t border-slate-200 dark:border-slate-800/80 space-y-1.5 text-xs text-slate-400">
                   <div className="flex items-center gap-2">
-                    <MapPin className="w-3.5 h-3.5 text-slate-500" />
+                    <MapPin className="w-3.5 h-3.5 text-slate-400 dark:text-slate-500" />
                     <span>{item.location}</span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <Calendar className="w-3.5 h-3.5 text-slate-500" />
+                    <Calendar className="w-3.5 h-3.5 text-slate-400 dark:text-slate-500" />
                     <span>{item.date_lost || item.date_found || 'Today'}</span>
                   </div>
                   {item.current_storage_location && (
-                    <div className="text-[11px] text-amber-300 font-medium">
+                    <div className="text-[11px] text-amber-600 dark:text-amber-300 font-medium">
                       Holding at: {item.current_storage_location}
                     </div>
                   )}
@@ -400,7 +400,7 @@ const LostFoundPage = () => {
       >
         <form onSubmit={handleReportLost} className="space-y-4">
           <div>
-            <label className="block text-xs font-semibold text-slate-300 mb-1">Item Title</label>
+            <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Item Title</label>
             <input
               type="text"
               required
@@ -413,7 +413,7 @@ const LostFoundPage = () => {
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="block text-xs font-semibold text-slate-300 mb-1">Category</label>
+              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Category</label>
               <select
                 value={lostForm.category}
                 onChange={(e) => setLostForm({ ...lostForm, category: e.target.value })}
@@ -425,7 +425,7 @@ const LostFoundPage = () => {
               </select>
             </div>
             <div>
-              <label className="block text-xs font-semibold text-slate-300 mb-1">Color</label>
+              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Color</label>
               <input
                 type="text"
                 value={lostForm.color}
@@ -438,7 +438,7 @@ const LostFoundPage = () => {
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="block text-xs font-semibold text-slate-300 mb-1">Last Seen Location</label>
+              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Last Seen Location</label>
               <input
                 type="text"
                 required
@@ -449,7 +449,7 @@ const LostFoundPage = () => {
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-slate-300 mb-1">Date Lost</label>
+              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Date Lost</label>
               <input
                 type="date"
                 value={lostForm.date_lost}
@@ -460,7 +460,7 @@ const LostFoundPage = () => {
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-300 mb-1">Detailed Description</label>
+            <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Detailed Description</label>
             <textarea
               required
               rows={3}
@@ -489,7 +489,7 @@ const LostFoundPage = () => {
       >
         <form onSubmit={handleReportFound} className="space-y-4">
           <div>
-            <label className="block text-xs font-semibold text-slate-300 mb-1">Item Title</label>
+            <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Item Title</label>
             <input
               type="text"
               required
@@ -502,7 +502,7 @@ const LostFoundPage = () => {
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="block text-xs font-semibold text-slate-300 mb-1">Category</label>
+              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Category</label>
               <select
                 value={foundForm.category}
                 onChange={(e) => setFoundForm({ ...foundForm, category: e.target.value })}
@@ -514,7 +514,7 @@ const LostFoundPage = () => {
               </select>
             </div>
             <div>
-              <label className="block text-xs font-semibold text-slate-300 mb-1">Found Location</label>
+              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Found Location</label>
               <input
                 type="text"
                 required
@@ -527,7 +527,7 @@ const LostFoundPage = () => {
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-300 mb-1">Current Storage Desk</label>
+            <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Current Storage Desk</label>
             <input
               type="text"
               required
@@ -539,7 +539,7 @@ const LostFoundPage = () => {
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-300 mb-1">Description</label>
+            <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Description</label>
             <textarea
               required
               rows={3}

@@ -35,7 +35,7 @@ class User(Base):
     department = relationship("Department", back_populates="users")
     student_profile = relationship("StudentProfile", back_populates="user", uselist=False, cascade="all, delete-orphan")
     faculty_profile = relationship("FacultyProfile", back_populates="user", uselist=False, cascade="all, delete-orphan")
-    notifications = relationship("Notification", back_populates="user", cascade="all, delete-orphan")
+    notifications = relationship("Notification", foreign_keys="Notification.user_id", back_populates="user", cascade="all, delete-orphan")
     lost_items = relationship("LostItem", back_populates="user")
     found_items = relationship("FoundItem", back_populates="user")
 

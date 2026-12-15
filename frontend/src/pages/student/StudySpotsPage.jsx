@@ -61,14 +61,14 @@ const StudySpotsPage = () => {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-purple-500/10 border border-purple-500/20 text-purple-400 text-xs font-semibold mb-2">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-purple-500/10 border border-purple-500/20 text-purple-600 dark:text-purple-400 text-xs font-semibold mb-2">
             <BookOpen className="w-3.5 h-3.5" />
             Productivity & Focus Hubs
           </div>
           <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
             Study Spot Finder
           </h1>
-          <p className="text-xs sm:text-sm text-slate-400 mt-0.5">
+          <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">
             Discover ideal campus spots by noise tolerance, Wi-Fi speed, charging availability, and crowd levels.
           </p>
         </div>
@@ -78,7 +78,7 @@ const StudySpotsPage = () => {
       <div className="glass-panel p-4 rounded-2xl border border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-4">
         {/* Noise Filter */}
         <div className="flex items-center gap-2">
-          <span className="text-xs text-slate-400 font-semibold uppercase tracking-wider">Noise Level:</span>
+          <span className="text-xs text-slate-500 dark:text-slate-400 font-semibold uppercase tracking-wider">Noise Level:</span>
           {['ALL', 'SILENT', 'QUIET', 'MODERATE'].map((lvl) => (
             <button
               key={lvl}
@@ -95,7 +95,7 @@ const StudySpotsPage = () => {
         </div>
 
         {/* Feature Checkboxes */}
-        <div className="flex items-center gap-4 text-xs text-slate-300">
+        <div className="flex items-center gap-4 text-xs text-slate-700 dark:text-slate-300">
           <label className="flex items-center gap-1.5 cursor-pointer">
             <input
               type="checkbox"
@@ -103,7 +103,7 @@ const StudySpotsPage = () => {
               onChange={(e) => setReqWifi(e.target.checked)}
               className="w-4 h-4 rounded text-purple-600 bg-white dark:bg-slate-900 border-slate-700"
             />
-            <Wifi className="w-3.5 h-3.5 text-cyan-400" />
+            <Wifi className="w-3.5 h-3.5 text-cyan-600 dark:text-cyan-400" />
             <span>High-Speed Wi-Fi</span>
           </label>
 
@@ -114,7 +114,7 @@ const StudySpotsPage = () => {
               onChange={(e) => setReqCharging(e.target.checked)}
               className="w-4 h-4 rounded text-purple-600 bg-white dark:bg-slate-900 border-slate-700"
             />
-            <BatteryCharging className="w-3.5 h-3.5 text-emerald-400" />
+            <BatteryCharging className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
             <span>Charging Plugs</span>
           </label>
 
@@ -125,7 +125,7 @@ const StudySpotsPage = () => {
               onChange={(e) => setReqPc(e.target.checked)}
               className="w-4 h-4 rounded text-purple-600 bg-white dark:bg-slate-900 border-slate-700"
             />
-            <Laptop className="w-3.5 h-3.5 text-indigo-400" />
+            <Laptop className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
             <span>Computer Terminals</span>
           </label>
         </div>
@@ -149,14 +149,14 @@ const StudySpotsPage = () => {
             >
               <div>
                 <div className="flex items-start justify-between gap-2 mb-2">
-                  <span className="flex items-center gap-1 text-[11px] font-bold uppercase tracking-wider text-purple-300 bg-purple-500/10 px-2.5 py-0.5 rounded-full border border-purple-500/20">
+                  <span className="flex items-center gap-1 text-[11px] font-bold uppercase tracking-wider text-purple-700 dark:text-purple-300 bg-purple-50 dark:bg-purple-500/10 px-2.5 py-0.5 rounded-full border border-purple-200 dark:border-purple-500/20">
                     {getNoiseIcon(spot.noise_level)}
                     {spot.noise_level}
                   </span>
                   <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
                     spot.crowd_status === 'LOW'
-                      ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/30'
-                      : 'bg-amber-500/10 text-amber-400 border border-amber-500/30'
+                      ? 'bg-emerald-50 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-500/30'
+                      : 'bg-amber-50 dark:bg-amber-500/10 text-amber-700 dark:text-amber-400 border border-amber-200 dark:border-amber-500/30'
                   }`}>
                     {spot.crowd_status} CROWD
                   </span>
@@ -172,20 +172,20 @@ const StudySpotsPage = () => {
                   🎯 Best for: {spot.best_for}
                 </p>
                 {spot.description && (
-                  <p className="text-xs text-slate-400 mt-2 line-clamp-2">{spot.description}</p>
+                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-2 line-clamp-2">{spot.description}</p>
                 )}
               </div>
 
               {/* Amenities & Capacity */}
               <div className="pt-3 border-t border-slate-200 dark:border-slate-800/80 flex items-center justify-between text-xs text-slate-400">
                 <div className="flex items-center gap-3">
-                  {spot.has_wifi && <Wifi className="w-4 h-4 text-cyan-400" title="Wi-Fi Available" />}
-                  {spot.has_charging && <BatteryCharging className="w-4 h-4 text-emerald-400" title="Power Plugs" />}
-                  {spot.has_computers && <Laptop className="w-4 h-4 text-indigo-400" title="Workstations" />}
+                  {spot.has_wifi && <Wifi className="w-4 h-4 text-cyan-600 dark:text-cyan-400" title="Wi-Fi Available" />}
+                  {spot.has_charging && <BatteryCharging className="w-4 h-4 text-emerald-600 dark:text-emerald-400" title="Power Plugs" />}
+                  {spot.has_computers && <Laptop className="w-4 h-4 text-indigo-600 dark:text-indigo-400" title="Workstations" />}
                 </div>
 
-                <div className="flex items-center gap-1 font-semibold text-slate-300">
-                  <Users className="w-3.5 h-3.5 text-slate-500" />
+                <div className="flex items-center gap-1 font-semibold text-slate-700 dark:text-slate-300">
+                  <Users className="w-3.5 h-3.5 text-slate-400 dark:text-slate-500" />
                   <span>Cap: {spot.capacity}</span>
                 </div>
               </div>

@@ -116,14 +116,14 @@ const TeamBuilderPage = () => {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 text-xs font-semibold mb-2">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-600 dark:text-indigo-400 text-xs font-semibold mb-2">
             <Sparkles className="w-3.5 h-3.5" />
             AI Compatibility & Skill Match Algorithm
           </div>
           <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
             AI Team Builder
           </h1>
-          <p className="text-xs sm:text-sm text-slate-400 mt-0.5">
+          <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">
             Discover ideal project partners based on verified skills, semester proximity, and availability.
           </p>
         </div>
@@ -138,9 +138,9 @@ const TeamBuilderPage = () => {
       </div>
 
       {toastMsg && (
-        <div className="p-4 rounded-2xl bg-indigo-500/10 border border-indigo-500/30 flex items-center justify-between text-indigo-300 text-xs">
+        <div className="p-4 rounded-2xl bg-indigo-50 dark:bg-indigo-500/10 border border-indigo-200 dark:border-indigo-500/30 flex items-center justify-between text-indigo-800 dark:text-indigo-300 text-xs">
           <span>{toastMsg}</span>
-          <button onClick={() => setToastMsg('')} className="text-indigo-400">✕</button>
+          <button onClick={() => setToastMsg('')} className="text-indigo-600 dark:text-indigo-400">✕</button>
         </div>
       )}
 
@@ -148,7 +148,7 @@ const TeamBuilderPage = () => {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Left Column (5 cols): Teams List */}
         <div className="lg:col-span-5 space-y-4">
-          <h3 className="font-bold text-sm uppercase tracking-wider text-slate-400 px-1">
+          <h3 className="font-bold text-sm uppercase tracking-wider text-slate-500 dark:text-slate-400 px-1">
             Active Projects ({teams.length})
           </h3>
 
@@ -177,8 +177,8 @@ const TeamBuilderPage = () => {
                 >
                   <div className="flex items-start justify-between gap-2 mb-2">
                     <StatusBadge status={team.status} />
-                    <span className="text-[11px] text-slate-400">
-                      Created by <strong className="text-slate-200">{team.creator_name}</strong>
+                    <span className="text-[11px] text-slate-500 dark:text-slate-400">
+                      Created by <strong className="text-slate-800 dark:text-slate-200">{team.creator_name}</strong>
                     </span>
                   </div>
 
@@ -190,7 +190,7 @@ const TeamBuilderPage = () => {
                       {team.requirements.required_skills.split(',').map((skill, idx) => (
                         <span
                           key={idx}
-                          className="px-2 py-0.5 rounded-lg bg-indigo-500/10 text-indigo-300 text-[10px] font-medium border border-indigo-500/20"
+                          className="px-2 py-0.5 rounded-lg bg-indigo-50 dark:bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 text-[10px] font-medium border border-indigo-200 dark:border-indigo-500/20"
                         >
                           {skill.trim()}
                         </span>
@@ -198,14 +198,14 @@ const TeamBuilderPage = () => {
                     </div>
                   )}
 
-                  <div className="mt-3 flex items-center justify-between text-xs text-slate-400">
+                  <div className="mt-3 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
                     <span>{team.members.length} member(s)</span>
                     <button
                       onClick={(e) => {
                         e.stopPropagation();
                         handleJoin(team.id);
                       }}
-                      className="text-xs font-semibold text-indigo-400 hover:underline flex items-center gap-1"
+                      className="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline flex items-center gap-1"
                     >
                       Apply / Join <ArrowRight className="w-3.5 h-3.5" />
                     </button>
@@ -221,7 +221,7 @@ const TeamBuilderPage = () => {
           <div className="glass-panel p-6 rounded-3xl border border-indigo-500/30 bg-white dark:bg-slate-900/90 shadow-glow-sm">
             <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-4 mb-4">
               <div>
-                <span className="text-[10px] uppercase font-bold text-indigo-400 flex items-center gap-1">
+                <span className="text-[10px] uppercase font-bold text-indigo-600 dark:text-indigo-400 flex items-center gap-1">
                   <Sparkles className="w-3.5 h-3.5" />
                   AI Teammate Recommendations
                 </span>
@@ -234,7 +234,7 @@ const TeamBuilderPage = () => {
             {loadingRecs ? (
               <LoadingSkeleton count={3} />
             ) : recommendations.length === 0 ? (
-              <p className="text-center text-xs text-slate-400 py-8">
+              <p className="text-center text-xs text-slate-500 dark:text-slate-400 py-8">
                 No matching students found. Try broadening the team's skill requirements.
               </p>
             ) : (
@@ -251,11 +251,11 @@ const TeamBuilderPage = () => {
                           <span className="text-xs text-slate-400">• {rec.department}</span>
                           <span className="text-xs text-slate-500">• Sem {rec.semester}</span>
                         </div>
-                        <p className="text-xs text-indigo-300 font-medium mt-1">{rec.reason}</p>
+                        <p className="text-xs text-indigo-600 dark:text-indigo-300 font-medium mt-1">{rec.reason}</p>
                       </div>
 
                       <div className="shrink-0 text-right">
-                        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 font-extrabold text-xs">
+                        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/30 text-emerald-700 dark:text-emerald-400 font-extrabold text-xs">
                           <Sparkles className="w-3 h-3" />
                           {rec.compatibility_score}%
                         </span>
@@ -264,11 +264,11 @@ const TeamBuilderPage = () => {
 
                     {/* Matched skills pill badges */}
                     <div className="flex flex-wrap items-center gap-1.5 pt-1">
-                      <span className="text-[11px] text-slate-400 font-medium mr-1">Matching Skills:</span>
+                      <span className="text-[11px] text-slate-500 dark:text-slate-400 font-medium mr-1">Matching Skills:</span>
                       {rec.matched_skills.map((skill, sIdx) => (
                         <span
                           key={sIdx}
-                          className="px-2 py-0.5 rounded-lg bg-indigo-950/60 text-indigo-300 border border-indigo-500/20 text-[10px] font-semibold"
+                          className="px-2 py-0.5 rounded-lg bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-500/20 text-[10px] font-semibold"
                         >
                           ✓ {skill}
                         </span>
@@ -290,7 +290,7 @@ const TeamBuilderPage = () => {
       >
         <form onSubmit={handleCreateTeam} className="space-y-4">
           <div>
-            <label className="block text-xs font-semibold text-slate-300 mb-1">Project Title</label>
+            <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Project Title</label>
             <input
               type="text"
               required
@@ -302,7 +302,7 @@ const TeamBuilderPage = () => {
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-300 mb-1">Project Description</label>
+            <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Project Description</label>
             <textarea
               required
               rows={3}
@@ -314,7 +314,7 @@ const TeamBuilderPage = () => {
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-300 mb-1">
+            <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
               Required Skills (comma separated)
             </label>
             <input
@@ -329,7 +329,7 @@ const TeamBuilderPage = () => {
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="block text-xs font-semibold text-slate-300 mb-1">Target Semester</label>
+              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Target Semester</label>
               <select
                 value={createForm.target_semester}
                 onChange={(e) => setCreateForm({ ...createForm, target_semester: e.target.value })}
@@ -341,7 +341,7 @@ const TeamBuilderPage = () => {
               </select>
             </div>
             <div>
-              <label className="block text-xs font-semibold text-slate-300 mb-1">Spots Available</label>
+              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Spots Available</label>
               <input
                 type="number"
                 min="1"

@@ -169,16 +169,16 @@ const NoticesPage = () => {
           <div className="space-y-5">
             <div className="flex items-center gap-3 pb-3 border-b border-slate-200 dark:border-slate-800">
               <StatusBadge status={selectedNotice.priority} />
-              <span className="text-xs text-slate-400">
-                Audience: <strong className="text-slate-200">{selectedNotice.target_audience}</strong>
+              <span className="text-xs text-slate-500 dark:text-slate-400">
+                Audience: <strong className="text-slate-800 dark:text-slate-200">{selectedNotice.target_audience}</strong>
               </span>
             </div>
 
             {/* AI Structured Data Cards */}
             {selectedNotice.summary && (
-              <div className="p-4 rounded-2xl bg-indigo-950/30 border border-indigo-500/30 space-y-3">
-                <div className="flex items-center gap-2 text-indigo-300 font-bold text-sm">
-                  <Sparkles className="w-4 h-4 text-indigo-400" />
+              <div className="p-4 rounded-2xl bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-500/30 space-y-3">
+                <div className="flex items-center gap-2 text-indigo-700 dark:text-indigo-300 font-bold text-sm">
+                  <Sparkles className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
                   AI Structured Snapshot
                 </div>
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs">

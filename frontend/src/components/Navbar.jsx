@@ -16,16 +16,31 @@ import { useAuth } from '../contexts/AuthContext';
 import { useNotifications } from '../contexts/NotificationContext';
 import { useTheme } from '../contexts/ThemeContext';
 import SearchBar from './SearchBar';
+import SendNotificationModal from './SendNotificationModal';
 
 const Navbar = ({ toggleSidebar }) => {
   const { user, logout } = useAuth();
   const { theme, toggleTheme } = useTheme();
   const { notifications, unreadCount, markRead, markAllRead } = useNotifications();
   const [notifOpen, setNotifOpen] = useState(false);
+  const [notifTab, setNotifTab] = useState('ALL');
+  const [sendModalOpen, setSendModalOpen] = useState(false);
   const [userMenuOpen, setUserMenuOpen] = useState(false);
   const notifRef = useRef(null);
   const userRef = useRef(null);
   const navigate = useNavigate();
+
+  const canBroadcast = user?.role === 'FACULTY' || user?.role === 'ADMIN';
+  const displayedNotifications = notifTab === 'UNREAD'
+    ? notifications.filter((n) => !n.is_read)
+    : notifications;
+
+  const formatNotifTime = (iso) => {
+    if (!iso) return '';
+    const date = new Date(iso);
+    if (Number.isNaN(date.getTime())) return '';
+    return date.toLocaleString(undefined, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+  };
 
   useEffect(() => {
     const handleClickOutside = (e) => {
@@ -145,8 +160,67 @@ const Navbar = ({ toggleSidebar }) => {
                     onClick={markAllRead}
                     className="text-xs text-indigo-600 dark:text-indigo-400 hover:underline flex items-center gap-1"
                   >
-                    <CheckCheck className="w-3.5 h-3.5" />
-                    Mark all read
+                    <Wifi className="w-2.5 h-2.5" />
+                    {wsConnected ? 'Live' : 'Sync'}
+                  </span>
+                </div>
+
+                <div className="flex items-center gap-2">
+                  {canBroadcast && (
+                    <button
+                      onClick={() => {
+                        setNotifOpen(false);
+                        setSendModalOpen(true);
+                      }}
+                      className="text-xs px-2 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-300 hover:bg-indigo-100 font-semibold flex items-center gap-1"
+                    >
+                      <Send className="w-3 h-3" />
+                      Send
+                    </button>
+                  )}
+                  {unreadCount > 0 && (
+                    <button
+                      onClick={markAllRead}
+                      className="text-xs text-indigo-600 dark:text-indigo-400 hover:underline flex items-center gap-1"
+                    >
+                      <CheckCheck className="w-3.5 h-3.5" />
+                      Read all
+                    </button>
+                  )}
+                </div>
+              </div>
+
+              {/* Filter Tabs & Clear Read */}
+              <div className="flex items-center justify-between pt-2.5 pb-1">
+                <div className="flex items-center gap-1 bg-slate-100 dark:bg-slate-800 p-0.5 rounded-xl">
+                  <button
+                    onClick={() => setNotifTab('ALL')}
+                    className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-colors ${
+                      notifTab === 'ALL'
+                        ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm'
+                        : 'text-slate-500 dark:text-slate-400'
+                    }`}
+                  >
+                    All ({notifications.length})
+                  </button>
+                  <button
+                    onClick={() => setNotifTab('UNREAD')}
+                    className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-colors ${
+                      notifTab === 'UNREAD'
+                        ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm'
+                        : 'text-slate-500 dark:text-slate-400'
+                    }`}
+                  >
+                    Unread ({unreadCount})
+                  </button>
+                </div>
+
+                {notifications.some((n) => n.is_read) && (
+                  <button
+                    onClick={clearRead}
+                    className="text-[11px] text-slate-500 hover:text-rose-600 dark:text-slate-400 dark:hover:text-rose-400 transition-colors"
+                  >
+                    Clear read
                   </button>
                 )}
               </div>
@@ -155,11 +229,11 @@ const Navbar = ({ toggleSidebar }) => {
                 {notifications.length === 0 ? (
                   <p className="text-center text-xs text-slate-400 py-6">No notifications yet.</p>
                 ) : (
-                  notifications.map((n) => (
+                  displayedNotifications.map((n) => (
                     <div
                       key={n.id}
                       onClick={() => {
-                        markRead(n.id);
+                        if (!n.is_read) markRead(n.id);
                         if (n.link_url) {
                           setNotifOpen(false);
                           navigate(n.link_url);
@@ -237,6 +311,32 @@ const Navbar = ({ toggleSidebar }) => {
           )}
         </div>
       </div>
+
+      {/* Realtime Notification Toast */}
+      {latestToast && (
+        <div className="fixed bottom-5 right-5 z-50 max-w-sm bg-white dark:bg-slate-900 border border-indigo-200 dark:border-indigo-800 rounded-2xl shadow-2xl p-4 flex items-start gap-3">
+          <div className="w-8 h-8 rounded-xl bg-indigo-100 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-300 flex items-center justify-center shrink-0">
+            <Bell className="w-4 h-4" />
+          </div>
+          <div className="min-w-0 flex-1">
+            <p className="text-xs font-bold text-slate-900 dark:text-white truncate">{latestToast.title}</p>
+            <p className="text-[11px] text-slate-600 dark:text-slate-300 mt-0.5 line-clamp-2">{latestToast.message}</p>
+          </div>
+          <button
+            onClick={dismissToast}
+            aria-label="Dismiss toast"
+            className="text-slate-400 hover:text-slate-700 dark:hover:text-white"
+          >
+            <X className="w-4 h-4" />
+          </button>
+        </div>
+      )}
+
+      {/* Send Notification Modal for Faculty / Admin */}
+      <SendNotificationModal
+        isOpen={sendModalOpen}
+        onClose={() => setSendModalOpen(false)}
+      />
     </header>
   );
 };

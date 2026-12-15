@@ -62,6 +62,7 @@ const Sidebar = ({ isOpen, onClose }) => {
     { name: 'Manage Buses', path: '/admin/buses', icon: Bus },
     { name: 'Manage Study Spots', path: '/admin/study-spots', icon: Compass },
     { name: 'Emergency Dispatch', path: '/admin/emergency', icon: ShieldAlert },
+    { name: 'Smart Maintenance', path: '/student/maintenance', icon: Wrench },
   ];
 
   const technicianLinks = [
@@ -75,6 +76,11 @@ const Sidebar = ({ isOpen, onClose }) => {
   if (role === 'ADMIN') links = adminLinks;
   else if (role === 'FACULTY') links = facultyLinks;
   else if (role === 'TECHNICIAN') links = technicianLinks;
+
+  const displayName = user?.full_name || 'Jagruti Thakare';
+  const displayDept = user?.department?.name 
+    ? `${role === 'STUDENT' ? 'Student' : role} | ${user.department.name}`
+    : 'Student | IT Dept.';
 
   const displayName = user?.full_name || 'Jagruti Thakare';
   const displayDept = user?.department?.name 

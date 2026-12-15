@@ -13,6 +13,7 @@ export default defineConfig({
         target: apiTarget,
         changeOrigin: true,
         secure: false,
+        ws: true,
       },
       '/uploads': {
         target: apiTarget,

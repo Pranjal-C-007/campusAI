@@ -86,15 +86,15 @@ const ProfilePage = () => {
         <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
           Campus Profile & Skills
         </h1>
-        <p className="text-xs sm:text-sm text-slate-400 mt-0.5">
+        <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">
           Manage your student identity, verified skills, and project collaboration preferences.
         </p>
       </div>
 
       {successMsg && (
-        <div className="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-between text-emerald-300 text-xs">
+        <div className="p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/30 flex items-center justify-between text-emerald-800 dark:text-emerald-300 text-xs">
           <span>{successMsg}</span>
-          <button onClick={() => setSuccessMsg('')} className="text-emerald-400">✕</button>
+          <button onClick={() => setSuccessMsg('')} className="text-emerald-600 dark:text-emerald-400">✕</button>
         </div>
       )}
 
@@ -114,8 +114,8 @@ const ProfilePage = () => {
                 {user?.role}
               </span>
             </div>
-            <p className="text-xs text-slate-400 mt-1">{user?.email}</p>
-            <p className="text-xs text-slate-300 font-medium mt-1">
+            <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">{user?.email}</p>
+            <p className="text-xs text-slate-700 dark:text-slate-300 font-medium mt-1">
               {user?.department?.name} • Sem {user?.student_profile?.semester || 1} • Roll: {user?.student_profile?.roll_number || 'N/A'}
             </p>
           </div>
@@ -124,7 +124,7 @@ const ProfilePage = () => {
         <form onSubmit={handleSubmit} className="space-y-5">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-semibold text-slate-300 mb-1">Full Name</label>
+              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Full Name</label>
               <input
                 type="text"
                 required
@@ -135,7 +135,7 @@ const ProfilePage = () => {
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-300 mb-1">Contact Phone</label>
+              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Contact Phone</label>
               <input
                 type="text"
                 value={formData.phone}
@@ -147,7 +147,7 @@ const ProfilePage = () => {
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-300 mb-1">Student Bio</label>
+            <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Student Bio</label>
             <textarea
               rows={3}
               value={formData.bio}
@@ -159,7 +159,7 @@ const ProfilePage = () => {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-semibold text-slate-300 mb-1">Research & Project Interests</label>
+              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Research & Project Interests</label>
               <input
                 type="text"
                 value={formData.interests}
@@ -170,7 +170,7 @@ const ProfilePage = () => {
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-300 mb-1">Collaboration Availability</label>
+              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Collaboration Availability</label>
               <select
                 value={formData.availability}
                 onChange={(e) => setFormData({ ...formData, availability: e.target.value })}
@@ -187,7 +187,7 @@ const ProfilePage = () => {
           {/* Verified Skills Selector */}
           <div>
             <div className="flex items-center justify-between mb-2">
-              <label className="block text-xs font-bold uppercase tracking-wider text-slate-400">
+              <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                 Verified Technical Skills
               </label>
               <span className="text-[11px] text-slate-500">Click to toggle skills on your profile</span>

@@ -72,14 +72,14 @@ const SOSPage = () => {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-500/10 border border-rose-500/20 text-rose-400 text-xs font-semibold mb-2">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-500/10 border border-rose-500/20 text-rose-600 dark:text-rose-400 text-xs font-semibold mb-2">
             <ShieldAlert className="w-3.5 h-3.5 animate-pulse" />
             Rapid Campus Emergency Dispatch
           </div>
           <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
             Emergency SOS Assistance
           </h1>
-          <p className="text-xs sm:text-sm text-slate-400 mt-0.5">
+          <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">
             One-tap emergency signal broadcasted directly to Campus Security & Medical Response Teams.
           </p>
         </div>
@@ -89,7 +89,7 @@ const SOSPage = () => {
       <div className="p-4 rounded-2xl bg-amber-50 dark:bg-amber-500/10 border border-amber-300 dark:border-amber-500/20 flex items-start gap-3 text-xs text-amber-900 dark:text-amber-300">
         <AlertTriangle className="w-4 h-4 shrink-0 text-amber-600 dark:text-amber-400 mt-0.5" />
         <div>
-          <strong className="block font-semibold">Campus Protocol Notice:</strong>
+          <strong className="block font-semibold text-amber-900 dark:text-amber-200">Campus Protocol Notice:</strong>
           This system connects directly to campus internal security and medical desks. For national life-threatening emergencies off-campus, dial official emergency services (112) immediately.
         </div>
       </div>
@@ -98,7 +98,7 @@ const SOSPage = () => {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Left Column (6 cols): One-Tap Dispatch Trigger */}
         <div className="lg:col-span-6 space-y-5">
-          <div className="glass-panel p-6 sm:p-8 rounded-3xl border border-rose-500/30 bg-gradient-to-b from-slate-900 to-rose-950/20 shadow-glow-sm space-y-6">
+          <div className="glass-panel p-6 sm:p-8 rounded-3xl border border-rose-200 dark:border-rose-500/30 bg-gradient-to-b from-white to-rose-50/40 dark:from-slate-900 dark:to-rose-950/20 shadow-glow-sm space-y-6">
             <div className="text-center">
               <span className="text-xs font-bold uppercase tracking-wider text-rose-400">Distress Broadcast</span>
               <h3 className="text-xl font-extrabold text-slate-900 dark:text-white mt-1">Select Emergency Nature</h3>
@@ -134,9 +134,9 @@ const SOSPage = () => {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-300 mb-1">Current Campus Location</label>
+                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Current Campus Location</label>
                 <div className="relative">
-                  <MapPin className="w-4 h-4 text-slate-500 absolute left-3 top-3" />
+                  <MapPin className="w-4 h-4 text-slate-400 dark:text-slate-500 absolute left-3 top-3" />
                   <input
                     type="text"
                     required
@@ -149,7 +149,7 @@ const SOSPage = () => {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-300 mb-1">Additional Note (Optional)</label>
+                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Additional Note (Optional)</label>
                 <input
                   type="text"
                   value={note}
@@ -163,7 +163,7 @@ const SOSPage = () => {
               <button
                 type="submit"
                 disabled={dispatching}
-                className="w-full py-4 rounded-2xl bg-rose-600 hover:bg-rose-500 active:bg-rose-700 text-white font-extrabold text-sm uppercase tracking-wider transition-all duration-200 shadow-lg shadow-rose-900/50 flex items-center justify-center gap-2"
+                className="w-full py-4 rounded-2xl bg-rose-600 hover:bg-rose-500 active:bg-rose-700 text-white font-extrabold text-sm uppercase tracking-wider transition-all duration-200 shadow-lg shadow-rose-500/25 dark:shadow-rose-900/50 flex items-center justify-center gap-2"
               >
                 {dispatching ? (
                   <span>TRANSMITTING SIGNAL...</span>
@@ -178,8 +178,8 @@ const SOSPage = () => {
 
             {/* Broadcast Confirmation */}
             {dispatchResult && (
-              <div className="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs space-y-2 animate-fadeIn">
-                <div className="flex items-center gap-2 font-bold text-sm text-emerald-400">
+              <div className="p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/30 text-emerald-800 dark:text-emerald-300 text-xs space-y-2 animate-fadeIn">
+                <div className="flex items-center gap-2 font-bold text-sm text-emerald-700 dark:text-emerald-400">
                   <CheckCircle2 className="w-5 h-5" />
                   Signal Dispatched ({dispatchResult.alert_id})
                 </div>
@@ -195,7 +195,7 @@ const SOSPage = () => {
 
         {/* Right Column (6 cols): Direct Contact Helplines */}
         <div className="lg:col-span-6 space-y-4">
-          <h3 className="font-bold text-sm uppercase tracking-wider text-slate-400 px-1">
+          <h3 className="font-bold text-sm uppercase tracking-wider text-slate-500 dark:text-slate-400 px-1">
             24/7 Campus Emergency Directory
           </h3>
 
@@ -228,7 +228,7 @@ const SOSPage = () => {
                       {contact.phone_number}
                     </a>
                     {contact.is_24_7 && (
-                      <span className="block text-[10px] text-emerald-400 font-bold mt-1">24/7 Available</span>
+                      <span className="block text-[10px] text-emerald-600 dark:text-emerald-400 font-bold mt-1">24/7 Available</span>
                     )}
                   </div>
                 </div>

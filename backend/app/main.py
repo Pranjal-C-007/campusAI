@@ -1,11 +1,15 @@
+from contextlib import asynccontextmanager
+import logging
+import os
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
-import os
+from sqlalchemy import text
 
 from app.config import settings
-from app.database.connection import engine, Base
+from app.database.connection import SessionLocal, init_db
 import app.models  # Register all models for SQLAlchemy
+from app.middleware import RequestLoggingMiddleware, register_exception_handlers
 
 # Import all routers
 from app.routes.auth import router as auth_router
@@ -25,8 +29,6 @@ from app.routes.maintenance import router as maintenance_router
 from app.database.connection import SessionLocal
 from app.database.maintenance_seed import seed_maintenance_data
 
-# Create all database tables
-Base.metadata.create_all(bind=engine)
 
 
 def _init_maintenance_data():
@@ -42,10 +44,12 @@ _init_maintenance_data()
 app = FastAPI(
     title="CampusPilot AI API",
     description="Unified Backend API for CampusPilot AI – Your Smart Campus Companion",
-    version="1.0.0"
+    version="1.1.0",
+    lifespan=lifespan,
 )
 
-# CORS Middleware
+# Middleware & Global Exception Handlers
+app.add_middleware(RequestLoggingMiddleware)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.CORS_ORIGINS,
@@ -53,6 +57,7 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+register_exception_handlers(app)
 
 # Static Uploads directory
 os.makedirs(settings.UPLOAD_DIR, exist_ok=True)
@@ -80,12 +85,27 @@ def root():
     return {
         "project": "CampusPilot AI",
         "tagline": "Your Smart Campus Companion",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "status": "operational",
-        "docs_url": "/docs"
+        "docs_url": "/docs",
     }
 
 
 @app.get("/api/health")
 def health_check():
-    return {"status": "healthy", "service": "CampusPilot AI Backend"}
+    db_status = "connected"
+    db = SessionLocal()
+    try:
+        db.execute(text("SELECT 1"))
+    except Exception as exc:
+        logger.warning("Health check database probe failed: %s", exc)
+        db_status = "unavailable"
+    finally:
+        db.close()
+
+    return {
+        "status": "healthy",
+        "service": "CampusPilot AI Backend",
+        "database": db_status,
+        "environment": settings.ENV,
+    }
