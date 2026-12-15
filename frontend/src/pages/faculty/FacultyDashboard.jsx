@@ -146,6 +146,7 @@ const FacultyDashboard = () => {
                 <h4 className="font-bold text-sm text-slate-900 dark:text-white">{n.title}</h4>
                 <p className="text-xs text-slate-400 mt-1 line-clamp-1">{n.content}</p>
               </div>
+            </div>
             ))}
           </div>
         </div>
@@ -200,7 +201,6 @@ const FacultyDashboard = () => {
             </div>
           </div>
         </div>
-      </div>
 
       <SendNotificationModal isOpen={sendModalOpen} onClose={() => setSendModalOpen(false)} />
     </div>

@@ -20,12 +20,7 @@ import {
   Send,
   Bell,
   BookOpen,
-  Clock,
-  Mic,
-  X,
-  ShoppingBag,
-  Heart,
-  Send
+  Clock
 } from 'lucide-react';
 import { useAuth } from '../../contexts/AuthContext';
 import {

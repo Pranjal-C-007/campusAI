@@ -162,7 +162,8 @@ const Navbar = ({ toggleSidebar }) => {
                   >
                     <Wifi className="w-2.5 h-2.5" />
                     {wsConnected ? 'Live' : 'Sync'}
-                  </span>
+                  </button>
+                )}
                 </div>
 
                 <div className="flex items-center gap-2">
@@ -188,7 +189,6 @@ const Navbar = ({ toggleSidebar }) => {
                     </button>
                   )}
                 </div>
-              </div>
 
               {/* Filter Tabs & Clear Read */}
               <div className="flex items-center justify-between pt-2.5 pb-1">

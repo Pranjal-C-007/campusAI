@@ -45,7 +45,6 @@ app = FastAPI(
     title="CampusPilot AI API",
     description="Unified Backend API for CampusPilot AI – Your Smart Campus Companion",
     version="1.1.0",
-    lifespan=lifespan,
 )
 
 # Middleware & Global Exception Handlers

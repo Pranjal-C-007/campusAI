@@ -82,11 +82,6 @@ const Sidebar = ({ isOpen, onClose }) => {
     ? `${role === 'STUDENT' ? 'Student' : role} | ${user.department.name}`
     : 'Student | IT Dept.';
 
-  const displayName = user?.full_name || 'Jagruti Thakare';
-  const displayDept = user?.department?.name 
-    ? `${role === 'STUDENT' ? 'Student' : role} | ${user.department.name}`
-    : 'Student | IT Dept.';
-
   return (
     <>
       {/* Mobile Backdrop */}

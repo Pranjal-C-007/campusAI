@@ -219,8 +219,9 @@ const AdminDashboard = () => {
             >
               <div className="flex items-center gap-3">
                 <span className="w-2 h-2 rounded-full bg-indigo-500"></span>
-                <span className="text-slate-200 font-medium">{act.title}</span>
+                <span className="text-slate-900 dark:text-slate-200 font-medium">{act.title}</span>
               </div>
+            </div>
             ))}
           </div>
         </div>
@@ -251,7 +252,6 @@ const AdminDashboard = () => {
             )}
           </div>
         </div>
-      </div>
 
       <SendNotificationModal isOpen={sendModalOpen} onClose={() => setSendModalOpen(false)} />
     </div>
