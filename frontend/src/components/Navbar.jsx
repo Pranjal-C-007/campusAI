@@ -21,7 +21,7 @@ import SendNotificationModal from './SendNotificationModal';
 const Navbar = ({ toggleSidebar }) => {
   const { user, logout } = useAuth();
   const { theme, toggleTheme } = useTheme();
-  const { notifications, unreadCount, markRead, markAllRead } = useNotifications();
+  const { notifications, unreadCount, markRead, markAllRead, clearRead, wsConnected, latestToast, dismissToast } = useNotifications();
   const [notifOpen, setNotifOpen] = useState(false);
   const [notifTab, setNotifTab] = useState('ALL');
   const [sendModalOpen, setSendModalOpen] = useState(false);
